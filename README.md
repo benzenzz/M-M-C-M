@@ -9,7 +9,7 @@ npm.cmd install --include=dev
 npm.cmd run dev
 ```
 
-Open `http://127.0.0.1:5173/`.
+Open `http://127.0.0.1:5173/M-M-C-M/`.
 
 ## Build
 
@@ -33,9 +33,11 @@ The app uses hash routing for static-host compatibility:
 - `/#/bep/bep-nang-demo`
 - `/#/mon/ca-kho-demo`
 - `/#/gio-hang`
+- `/#/xac-nhan-don`
+- `/#/don-minh-hoa/demo-order`
 
 ## Deployment
 
-The project builds to `dist/` with relative asset paths, so the hash-routed app can be hosted at a domain root or a GitHub Pages project path. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and deploys `dist/` on pushes to `main` or `master`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+The project builds to `dist/` with the `/M-M-C-M/` base path for GitHub Pages. The published site is `https://benzenzz.github.io/M-M-C-M/`. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and deploys `dist/` on pushes to `master`. Repository Pages source should be **GitHub Actions**.
 
-Publishing still requires a GitHub repository and authenticated access to push this project. The current workspace has no configured remote.
+The app uses hash routing, so refreshes on its nested app routes stay on the static-host index page.
