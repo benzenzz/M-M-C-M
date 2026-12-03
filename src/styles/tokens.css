@@ -1,26 +1,46 @@
 :root {
-  /* Brand & surface palette (Interaction - quin!A6:B11) */
-  --color-rice-cream: #FAF3E3;
-  --color-rice-cream-deep: #F2E7CF;
-  --color-porcelain: #FFFDF9;
-  --color-brick-red: #C8452F;
-  --color-brick-red-hover: #AC3724;
-  --color-brick-red-soft: rgba(200, 69, 47, 0.10);
-  --color-deep-brown: #4A2E22;
-  --color-brown-muted: #6E5245;
-  --color-brown-subtle: rgba(74, 46, 34, 0.68);
-  --color-border: rgba(74, 46, 34, 0.14);
-  --color-border-strong: rgba(74, 46, 34, 0.28);
-  --color-vegetable-green: #5E8C4A;
-  --color-green-soft: rgba(94, 140, 74, 0.13);
-  --color-turmeric-yellow: #F2B544;
-  --color-turmeric-soft: rgba(242, 181, 68, 0.24);
-  --color-danger: #9F291A;
-  --color-disabled: #B8ABA2;
+  /* Art direction v3 — "Cơm nhà, Vietnamese local art".
+     Colours taken from the subject: aged paper, gạch bông tile (brick, ochre, charcoal, beige),
+     Bát Tràng ceramic blue, and the roasted brown of a clay pot. Token names kept so the
+     not-yet-redesigned sections recolour from here. */
+  --color-rice-cream: #F3EADB;        /* aged paper ground */
+  --color-rice-cream-deep: #E8D9BE;   /* tile beige, second ground */
+  --color-porcelain: #FBF6EC;         /* bright paper, labels */
+  --color-brick-red: #B5392A;         /* gạch bông red: the one action colour */
+  --color-brick-red-hover: #962C1F;
+  --color-brick-red-soft: rgba(181, 57, 42, 0.10);
+  --color-deep-brown: #2A1C13;        /* roasted ink */
+  --color-brown-muted: #6A5546;
+  --color-brown-subtle: rgba(42, 28, 19, 0.72);
+  --color-border: rgba(42, 28, 19, 0.16);
+  --color-border-strong: rgba(42, 28, 19, 0.38);
+  --color-vegetable-green: #3E5530;   /* botanical olive */
+  --color-green-soft: rgba(62, 85, 48, 0.12);
+  --color-turmeric-yellow: #C98B2B;   /* tile ochre */
+  --color-turmeric-soft: rgba(201, 139, 43, 0.20);
+  --color-ceramic-blue: #2E4C78;      /* chén sứ rim, detail only */
+  --color-charcoal: #2B2320;          /* tile cabochon */
+  --color-danger: #8E2A19;
+  --color-disabled: #B3A894;
+  --color-roasted: #33241A;           /* clay-pot brown field */
+  --color-roasted-deep: #261A12;
+  --color-text-success: #3C6A41;
 
-  /* Typography */
-  --font-heading: 'Lora', Georgia, 'Times New Roman', serif;
-  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Typography: Fraunces (soft editorial serif) for headings, Be Vietnam Pro (Vietnamese foundry)
+     for body and interface. --font-display stays condensed until the remaining sections are redone. */
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Big Shoulders Display', 'Oswald', Impact, sans-serif;
+  --font-hero: 'Fraunces', Georgia, serif;
+  /* Broad-nib pen hand. No Vietnamese subset: Chrome builds ỏ, ế, ộ… from base letter + combining marks (checked). */
+  --font-ink: 'Eagle Lake', 'Fraunces', Georgia, serif;
+  --color-paper-raw: #E8D5A6;        /* nostalgic yellow, multiplied with the paper texture */
+  --color-ink-brown: #573720;        /* brown ink lettering; 8.6:1 on paper-raw */
+  --paper-texture: url('../assets/paper-mirror-tile.jpg'); /* 2×2 mirror tile of owner's scan — seams match when repeated */
+
+  /* Materials */
+  --tile-gach-bong: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'120'%20viewBox%3D'0%200%20120%20120'%3E%20%3Crect%20width%3D'120'%20height%3D'120'%20fill%3D'%23E8D9BE'%2F%3E%20%3Cpath%20d%3D'M0%200H24L0%2024Z%20M120%200V24L96%200Z%20M0%20120V96L24%20120Z%20M120%20120H96L120%2096Z'%20fill%3D'%236B5C52'%2F%3E%20%3Cpath%20d%3D'M28%206H92L114%2028V92L92%20114H28L6%2092V28Z'%20fill%3D'none'%20stroke%3D'%23CC907D'%20stroke-width%3D'2'%2F%3E%20%3Cg%20fill%3D'%23DDBD8A'%20transform%3D'rotate(45%2060%2060)'%3E%3Cellipse%20cx%3D'60'%20cy%3D'38'%20rx%3D'5'%20ry%3D'11'%2F%3E%3Cellipse%20cx%3D'60'%20cy%3D'82'%20rx%3D'5'%20ry%3D'11'%2F%3E%3Cellipse%20cx%3D'38'%20cy%3D'60'%20rx%3D'11'%20ry%3D'5'%2F%3E%3Cellipse%20cx%3D'82'%20cy%3D'60'%20rx%3D'11'%20ry%3D'5'%2F%3E%3C%2Fg%3E%20%3Cg%20fill%3D'%23CC907D'%3E%3Cellipse%20cx%3D'60'%20cy%3D'38'%20rx%3D'9'%20ry%3D'17'%2F%3E%3Cellipse%20cx%3D'60'%20cy%3D'82'%20rx%3D'9'%20ry%3D'17'%2F%3E%3Cellipse%20cx%3D'38'%20cy%3D'60'%20rx%3D'17'%20ry%3D'9'%2F%3E%3Cellipse%20cx%3D'82'%20cy%3D'60'%20rx%3D'17'%20ry%3D'9'%2F%3E%3C%2Fg%3E%20%3Ccircle%20cx%3D'60'%20cy%3D'60'%20r%3D'8'%20fill%3D'%23E8D9BE'%2F%3E%3Ccircle%20cx%3D'60'%20cy%3D'60'%20r%3D'4'%20fill%3D'%236F84A3'%2F%3E%20%3C%2Fsvg%3E");
+  --tile-frieze: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'12'%20viewBox%3D'0%200%2024%2012'%3E%20%3Crect%20width%3D'24'%20height%3D'12'%20fill%3D'%23E8D9BE'%2F%3E%20%3Cpath%20d%3D'M12%201L17%206L12%2011L7%206Z'%20fill%3D'%23B5392A'%2F%3E%20%3Ccircle%20cx%3D'0'%20cy%3D'6'%20r%3D'2'%20fill%3D'%232B2320'%2F%3E%3Ccircle%20cx%3D'24'%20cy%3D'6'%20r%3D'2'%20fill%3D'%232B2320'%2F%3E%20%3C%2Fsvg%3E");
 
   /* Spacing scale (px) */
   --space-1: 4px;
@@ -34,19 +54,19 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* Layout & geometry */
+  /* Layout & geometry: square corners everywhere, decided once */
   --container-max: 1200px;
   --gutter: clamp(16px, 4vw, 48px);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
   --radius-pill: 999px;
   --stroke-brand: 1.75px;
 
-  /* Elevation */
-  --shadow-sm: 0 2px 10px rgba(74, 46, 34, 0.06);
-  --shadow-md: 0 10px 28px rgba(74, 46, 34, 0.10);
-  --shadow-lg: 0 24px 60px rgba(40, 24, 16, 0.22);
+  /* Elevation: only for things that float (dialogs, menus) */
+  --shadow-sm: 0 1px 0 rgba(42, 28, 19, 0.10);
+  --shadow-md: 0 6px 18px rgba(42, 28, 19, 0.12);
+  --shadow-lg: 0 14px 36px rgba(42, 28, 19, 0.18);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

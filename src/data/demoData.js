@@ -377,8 +377,7 @@ export const products = [
 export const HERO_DIRECTION = {
   eyebrow: 'MÂM NHÀ · Bản dựng thử nghiệm',
   headline: 'Ăn ngon khỏi nghĩ, gom đủ vị nhà.',
-  description:
-    'Nhiều bếp góp vị, một Mâm kết nối. Chọn món cơm nhà từ nhiều căn bếp minh họa.',
+  description: 'Nhiều bếp góp vị, một Mâm kết nối - Trưa nay ăn cơm nhà!',
   primaryCta: 'Khám phá thực đơn',
   secondaryCta: 'Xem các căn bếp',
   rationale:

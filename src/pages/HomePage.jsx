@@ -8,13 +8,13 @@ import {
   categories,
   getProductsForCategory,
   kitchens,
-  money,
   products,
 } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
-import { DemoBadge } from '../components/DesignSystem';
-import { DishCard, KitchenCard } from '../components/CatalogCards';
-import { FoodIllustration } from '../components/FoodIllustration';
+import { KitchenCard } from '../components/CatalogCards';
+import { MenuSpread } from '../components/MenuSpread';
+// Owner-supplied Vietnamese watercolour of a home-style mâm cơm (rice bowl, veg, braise, dipping sauce).
+import heroPainting from '../assets/tranh-mam-com-watercolor.png';
 import styles from '../styles/App.module.css';
 
 export function HomePage() {
@@ -22,16 +22,11 @@ export function HomePage() {
   const [quickQuery, setQuickQuery] = useState('');
   const navigate = useNavigate();
 
-  const featuredKitchens = kitchens.slice(0, 3);
-  const featuredDishes = [
-    products.find((p) => p.id === 'ca-kho-demo'),
-    products.find((p) => p.id === 'dau-hu-demo'),
-    products.find((p) => p.id === 'ga-rim-demo'),
-    products.find((p) => p.id === 'thit-kho-trung-demo'),
-    products.find((p) => p.id === 'canh-chua-demo'),
-    products.find((p) => p.id === 'ca-loc-kho-to-hue-demo'),
-  ].filter(Boolean);
+  // Approved headline, broken after the comma so it always sets in two lines.
+  const [heroLineOne, heroLineTwo] = HERO_DIRECTION.headline.split(/(?<=,)\s/);
+  const [heroLeadOne, heroLeadTwo] = HERO_DIRECTION.description.split(' - ');
 
+  const featuredKitchens = kitchens.slice(0, 3);
   const handleQuickSearch = (event) => {
     event.preventDefault();
     const trimmed = quickQuery.trim();
@@ -42,75 +37,35 @@ export function HomePage() {
     <>
       <section className={styles.hero} aria-labelledby="hero-heading">
         <div className={styles.heroCopy}>
-          <h1 id="hero-heading">{HERO_DIRECTION.headline}</h1>
-          <p className={styles.heroLead}>{HERO_DIRECTION.description}</p>
-          <div className={styles.heroMeta}>
-            <DemoBadge />
-            <span className={styles.microcopy}>Bản dựng thử nghiệm, không phát sinh đơn thật</span>
-          </div>
+          <h1 id="hero-heading" className={styles.heroTitle}>
+            <span className={styles.heroLine}>{heroLineOne}</span>
+            <span className={styles.heroLine}>{heroLineTwo}</span>
+          </h1>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryButton} to="/kham-pha">
+            <Link className={styles.heroButton} to="/kham-pha">
               {HERO_DIRECTION.primaryCta}
             </Link>
-            <Link className={styles.secondaryButton} to="/kham-pha?view=kitchens">
+            <Link className={styles.heroLink} to="/kham-pha?view=kitchens">
               {HERO_DIRECTION.secondaryCta}
             </Link>
           </div>
-        </div>
-
-        {/* Multi-kitchen showcase composition beside copy (never overlaid behind text) */}
-        <div className={styles.heroVisual} aria-hidden="true">
-          <div className={styles.heroTrayCard}>
-            <div className={styles.heroTrayHeader}>
-              <span>Chiếc Mâm Kết Nối</span>
-              <span className={styles.heroTrayCount}>5 bếp mẫu · 16 món</span>
-            </div>
-            <div className={styles.heroTrayGrid}>
-              <div className={styles.heroMiniCard}>
-                <FoodIllustration
-                  accent="terracotta"
-                  motif="ca-kho"
-                  label="Minh họa Cá kho tiêu"
-                  compact
-                />
-                <div>
-                  <small>Bếp Nắng</small>
-                  <strong>Cá kho tiêu</strong>
-                  <span>{money(54000)}</span>
-                </div>
-              </div>
-              <div className={styles.heroMiniCard}>
-                <FoodIllustration
-                  accent="green"
-                  motif="dau-hu"
-                  label="Minh họa Đậu hũ sốt nấm"
-                  compact
-                />
-                <div>
-                  <small>Bếp Xanh</small>
-                  <strong>Đậu hũ sốt nấm</strong>
-                  <span>{money(48000)}</span>
-                </div>
-              </div>
-              <div className={styles.heroMiniCard}>
-                <FoodIllustration
-                  accent="yellow"
-                  motif="ga-rim"
-                  label="Minh họa Gà rim gừng"
-                  compact
-                />
-                <div>
-                  <small>Bếp Phố</small>
-                  <strong>Gà rim gừng</strong>
-                  <span>{money(59000)}</span>
-                </div>
-              </div>
-            </div>
-            <p className={styles.heroTrayCaption}>
-              Minh họa đồ họa nhiều căn bếp trên cùng một sàn · Chưa dùng ảnh chụp món thật
+          <div className={styles.heroFoot}>
+            <p className={styles.heroLead}>
+              <span className={styles.heroLeadLine}>{heroLeadOne} -{' '}</span>
+              <span className={styles.heroLeadLine}>{heroLeadTwo}</span>
             </p>
           </div>
         </div>
+
+        <figure className={styles.heroArt}>
+          <div className={styles.heroArtFrame}>
+            <img
+              src={heroPainting}
+              fetchPriority="high"
+              alt="Tranh màu nước mâm cơm Việt Nam: bát cơm trắng bốc hơi, thịt kho, canh, đĩa rau xào và chén nước chấm bày quanh mâm sứ"
+            />
+          </div>
+        </figure>
       </section>
 
       {/* Discovery entry strip */}
@@ -170,26 +125,23 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Featured Dishes */}
-      <section className={styles.section} aria-labelledby="featured-dishes-heading">
-        <div className={styles.sectionHeaderRow}>
-          <div className={styles.sectionHeading}>
-            <h2 id="featured-dishes-heading">Dọn một mâm hợp vị bạn.</h2>
-            <p>
-              Chọn món chính, thêm rau và canh từ căn bếp bạn thích trong bộ thực đơn minh họa dưới đây.
-            </p>
-          </div>
-          <Link className={styles.sectionActionLink} to="/kham-pha">
-            Xem tất cả {products.length} món <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+      {/* Menu spread — printed menu page */}
+      <MenuSpread
+        categoryId="mon-rau"
+        featuredId="rau-luoc-kho-quet-demo"
+        title="Món rau"
+        subtitle="Mâm Rau & Chay · thực đơn minh họa"
+        onAdd={add}
+      />
 
-        <div className={styles.productGrid}>
-          {featuredDishes.map((product) => (
-            <DishCard product={product} onAdd={add} key={product.id} />
-          ))}
-        </div>
-      </section>
+      {/* Menu spread — MÓN CANH */}
+      <MenuSpread
+        categoryId="mon-canh"
+        featuredId="canh-chua-demo"
+        title="Món canh"
+        subtitle="Mâm Canh · thực đơn minh họa"
+        onAdd={add}
+      />
 
       {/* Category Discovery */}
       <section className={styles.section} aria-labelledby="category-discovery-heading">

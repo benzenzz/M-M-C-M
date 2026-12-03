@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap');
+/* Fraunces (headings) + Be Vietnam Pro (body), both with Vietnamese coverage.
+   Big Shoulders Display is kept only for sections not yet moved to v3. */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Big+Shoulders+Display:wght@500;600;700&family=Eagle+Lake&display=swap');
 
 *,
 *::before,
@@ -18,6 +20,10 @@ body {
   line-height: 1.6;
   color: var(--color-deep-brown);
   background-color: var(--color-rice-cream);
+  /* Paper fibre: faint fractal grain over the whole sheet */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .10 0 0 0 0 .07 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-attachment: fixed;
   font-synthesis: none;
   overflow-x: clip;
 }
@@ -30,6 +36,7 @@ h4 {
   color: var(--color-deep-brown);
   margin-top: 0;
   text-wrap: balance;
+  font-optical-sizing: auto;
 }
 
 p {
@@ -61,7 +68,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--color-turmeric-yellow);
+  outline: 3px solid var(--color-brick-red);
   outline-offset: 2px;
 }
 

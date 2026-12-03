@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { BrandMark } from './BrandMark';
 import { DemoBadge, ToastBanner } from './DesignSystem';
@@ -30,20 +30,20 @@ export function Header() {
 
           {!isCheckoutFlow ? (
             <nav className={styles.desktopNav} aria-label="Điều hướng chính">
-              <NavLink
+              <Link
                 to="/kham-pha"
-                className={() => (isDishDiscovery ? styles.navLinkActive : styles.navLink)}
+                className={isDishDiscovery ? styles.navLinkActive : styles.navLink}
                 aria-current={isDishDiscovery ? 'page' : undefined}
               >
                 Khám phá món
-              </NavLink>
-              <NavLink
+              </Link>
+              <Link
                 to="/kham-pha?view=kitchens"
-                className={() => (isKitchensView ? styles.navLinkActive : styles.navLink)}
+                className={isKitchensView ? styles.navLinkActive : styles.navLink}
                 aria-current={isKitchensView ? 'page' : undefined}
               >
                 Các căn bếp
-              </NavLink>
+              </Link>
             </nav>
           ) : (
             <span className={styles.checkoutHeaderNote}>
