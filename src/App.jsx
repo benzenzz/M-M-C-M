@@ -1,26 +1,57 @@
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
-import { Footer, Header } from './components/UI';
-import { CartPage, CheckoutPage, ConfirmationPage, Discovery, Home, KitchenPage, NotFound, ProductPage } from './pages/Pages';
+import { Footer, Header } from './components/Layout';
+import { HomePage } from './pages/HomePage';
+import { DiscoveryPage } from './pages/DiscoveryPage';
+import { KitchenProfilePage } from './pages/KitchenProfilePage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { ConfirmationPage } from './pages/ConfirmationPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import styles from './styles/App.module.css';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
-  return <HashRouter><CartProvider><div className={styles.site}>
-    <a className={styles.skipLink} href="#main-content" onClick={(event) => {
-      event.preventDefault();
-      document.getElementById('main-content')?.focus();
-    }}>Bỏ qua đến nội dung chính</a>
-    <Header />
-    <main id="main-content" tabIndex="-1"><Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/kham-pha" element={<Discovery />} />
-      <Route path="/bep/:kitchenId" element={<KitchenPage />} />
-      <Route path="/mon/:productId" element={<ProductPage />} />
-      <Route path="/gio-hang" element={<CartPage />} />
-      <Route path="/xac-nhan-don" element={<CheckoutPage />} />
-      <Route path="/don-minh-hoa/:orderId" element={<ConfirmationPage />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes></main>
-    <Footer />
-  </div></CartProvider></HashRouter>;
+  return (
+    <HashRouter>
+      <ScrollToTop />
+      <CartProvider>
+        <div className={styles.site}>
+          <a
+            className="skipLink"
+            href="#main-content"
+            onClick={(event) => {
+              event.preventDefault();
+              document.getElementById('main-content')?.focus();
+            }}
+          >
+            Bỏ qua đến nội dung chính
+          </a>
+          <Header />
+          <main id="main-content" tabIndex={-1} className={styles.mainContent}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/kham-pha" element={<DiscoveryPage />} />
+              <Route path="/bep/:kitchenId" element={<KitchenProfilePage />} />
+              <Route path="/mon/:productId" element={<ProductDetailPage />} />
+              <Route path="/gio-hang" element={<CartPage />} />
+              <Route path="/xac-nhan-don" element={<CheckoutPage />} />
+              <Route path="/don-minh-hoa/:orderId" element={<ConfirmationPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </CartProvider>
+    </HashRouter>
+  );
 }
