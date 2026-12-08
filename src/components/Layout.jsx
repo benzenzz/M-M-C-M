@@ -1,14 +1,45 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { BrandMark } from './BrandMark';
 import { DemoBadge, ToastBanner } from './DesignSystem';
 import styles from '../styles/App.module.css';
+import hs from '../styles/SiteHeader.module.css';
+
+const iconProps = {
+  width: 22,
+  height: 22,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.75,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+};
+const SearchIcon = () => (
+  <svg {...iconProps}><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+);
+const UserIcon = () => (
+  <svg {...iconProps}><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></svg>
+);
+const TrayIcon = () => (
+  <svg {...iconProps}>
+    <ellipse cx="12" cy="15" rx="9" ry="4" />
+    <path d="M7.5 13.5c0-2.6 2-4.6 4.5-4.6s4.5 2 4.5 4.6" />
+    <path d="M12 8.9V7" />
+  </svg>
+);
+const MenuIcon = ({ open }) => (
+  <svg {...iconProps}>{open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
+);
 
 export function Header() {
-  const { itemCount, activeKitchen, toastMessage, dismissToast } = useCart();
+  const { itemCount, activeKitchen, toastMessage, dismissToast, showToast } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const location = useLocation();
+  const navigate = useNavigate();
   const isCheckoutFlow = location.pathname === '/xac-nhan-don';
 
   useEffect(() => {
@@ -19,96 +50,111 @@ export function Header() {
     location.pathname === '/kham-pha' &&
     new URLSearchParams(location.search).get('view') === 'kitchens';
   const isDishDiscovery = location.pathname === '/kham-pha' && !isKitchensView;
+  const navItems = [
+    { to: '/', label: 'Trang chủ', active: location.pathname === '/' },
+    { to: '/kham-pha', label: 'Khám phá món', active: isDishDiscovery },
+    { to: '/kham-pha?view=kitchens', label: 'Các căn bếp', active: isKitchensView },
+  ];
+
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const trimmed = query.trim();
+    navigate(trimmed ? `/kham-pha?q=${encodeURIComponent(trimmed)}` : '/kham-pha');
+  };
+
+  const searchForm = (id) => (
+    <form className={hs.search} role="search" onSubmit={submitSearch}>
+      <label htmlFor={id} className={hs.visuallyHidden}>
+        Tìm món hoặc căn bếp
+      </label>
+      <SearchIcon />
+      <input
+        id={id}
+        type="search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Tìm món, tên bếp…"
+      />
+    </form>
+  );
 
   return (
     <>
-      <header className={styles.header}>
-        <div className={styles.headerInner}>
-          <Link className={styles.brand} to="/" aria-label="MÂM NHÀ — Về trang chủ">
+      <header className={hs.header}>
+        <div className={hs.inner}>
+          <Link className={hs.brand} to="/" aria-label="MÂM NHÀ — Về trang chủ">
             <BrandMark />
           </Link>
 
           {!isCheckoutFlow ? (
-            <nav className={styles.desktopNav} aria-label="Điều hướng chính">
-              <Link
-                to="/kham-pha"
-                className={isDishDiscovery ? styles.navLinkActive : styles.navLink}
-                aria-current={isDishDiscovery ? 'page' : undefined}
-              >
-                Khám phá món
-              </Link>
-              <Link
-                to="/kham-pha?view=kitchens"
-                className={isKitchensView ? styles.navLinkActive : styles.navLink}
-                aria-current={isKitchensView ? 'page' : undefined}
-              >
-                Các căn bếp
-              </Link>
+            <nav className={hs.nav} aria-label="Điều hướng chính">
+              {navItems.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={item.active ? hs.navLinkActive : hs.navLink}
+                  aria-current={item.active ? 'page' : undefined}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </nav>
           ) : (
-            <span className={styles.checkoutHeaderNote}>
+            <span className={hs.checkoutNote}>
               <DemoBadge text="Xác nhận đơn minh họa" subtle />
             </span>
           )}
 
-          <div className={styles.headerRight}>
+          <div className={hs.actions}>
+            {!isCheckoutFlow && <div className={hs.searchDesktop}>{searchForm('header-search')}</div>}
             <Link
-              className={styles.cartLink}
+              className={hs.cart}
               to="/gio-hang"
               aria-label={`Mâm của tôi, hiện có ${itemCount} phần${activeKitchen ? ` từ ${activeKitchen.name}` : ''}`}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.9" />
-                <path d="M8 12.5C8 14.7 9.8 16.5 12 16.5C14.2 16.5 16 14.7 16 12.5H8Z" fill="currentColor" />
-              </svg>
-              <span className={styles.cartLabel}>Mâm của tôi</span>
-              <b className={styles.cartBadge}>{itemCount}</b>
+              <TrayIcon />
+              <span className={hs.cartLabel}>Mâm của tôi</span>
+              <b className={hs.cartBadge}>{itemCount}</b>
             </Link>
-
+            <button
+              type="button"
+              className={hs.account}
+              aria-label="Tài khoản"
+              onClick={() => showToast('Tài khoản và đăng nhập chưa có trong bản demo học thuật này.')}
+            >
+              <UserIcon />
+            </button>
             {!isCheckoutFlow && (
               <button
                 type="button"
-                className={styles.mobileMenuBtn}
+                className={hs.menuBtn}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav-panel"
                 aria-label={mobileMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
               >
-                <span className={styles.menuIcon} aria-hidden="true">
-                  {mobileMenuOpen ? '✕' : '☰'}
-                </span>
+                <MenuIcon open={mobileMenuOpen} />
               </button>
             )}
           </div>
         </div>
 
         {!isCheckoutFlow && mobileMenuOpen && (
-          <nav
-            id="mobile-nav-panel"
-            className={styles.mobileNavPanel}
-            aria-label="Điều hướng di động"
-          >
-            <Link
-              to="/"
-              className={location.pathname === '/' ? styles.mobileNavActive : ''}
-            >
-              Trang chủ
-            </Link>
-            <Link
-              to="/kham-pha"
-              className={isDishDiscovery ? styles.mobileNavActive : ''}
-            >
-              Khám phá món
-            </Link>
-            <Link
-              to="/kham-pha?view=kitchens"
-              className={isKitchensView ? styles.mobileNavActive : ''}
-            >
-              Các căn bếp minh họa
-            </Link>
+          <nav id="mobile-nav-panel" className={hs.mobilePanel} aria-label="Điều hướng di động">
+            {searchForm('mobile-search')}
+            {navItems.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={item.active ? hs.mobileLinkActive : hs.mobileLink}
+                aria-current={item.active ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
             <Link
               to="/gio-hang"
-              className={location.pathname === '/gio-hang' ? styles.mobileNavActive : ''}
+              className={location.pathname === '/gio-hang' ? hs.mobileLinkActive : hs.mobileLink}
             >
               Mâm của tôi ({itemCount})
             </Link>

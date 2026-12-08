@@ -1,44 +1,29 @@
-import styles from '../styles/App.module.css';
+import styles from '../styles/SiteHeader.module.css';
 
 /**
- * House-icon brand mark, engraved for the newsprint edition:
- * rust chevron roof (with left-side scroll), outlined cream house body whose window is a
- * drawn green frame rather than a white block, gold steam wisps, forest-green leaf swooshes.
+ * Approved MÂM NHÀ mark (Master Content §2): a top-view mâm đồng holding rice, a braise,
+ * greens and a bowl of canh, with chopsticks resting on the rim.
  */
 export function BrandMark({ compact = false, inverted = false }) {
-  const size = compact ? 36 : 42;
+  const size = compact ? 40 : 48;
   return (
     <span className={`${styles.brandLockup} ${inverted ? styles.brandInverted : ''}`}>
-      <svg
-        width={size}
-        height={Math.round(size * 1.1)}
-        viewBox="0 0 100 112"
-        fill="none"
-        aria-hidden="true"
-        className={styles.brandSvg}
-      >
-        {/* Forest-green leaf swooshes — behind everything else */}
-        <path d="M 4 80 Q 20 108 50 102 Q 80 96 95 78" fill="none" stroke="#2C4A33" strokeWidth="10" strokeLinecap="round" />
-        <path d="M 10 84 Q 28 110 54 104 Q 80 98 93 82" fill="none" stroke="#1E3524" strokeWidth="8" strokeLinecap="round" />
-        {/* Gold tray-rim highlight between the two leaves */}
-        <path d="M 17 87 Q 35 108 56 102 Q 77 97 91 83" fill="none" stroke="#C8954A" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
-
-        {/* House body — outlined, so it reads as a drawn house and not a white block */}
-        <rect x="34" y="52" width="32" height="30" fill="#FBF6EA" stroke="#2C4A33" strokeWidth="2.4" />
-
-        {/* Rust roof chevron */}
-        <path d="M 8 53 L 50 14 L 83 51 L 77 51 L 50 20 L 14 53 Z" fill="#B4472E" />
-        {/* Left scroll/curl — banner tail */}
-        <path d="M 8 53 Q 1 58 2 68 Q 3 76 13 73 Q 18 70 14 53 Z" fill="#B4472E" />
-
-        {/* Window — a drawn 2×2 frame in green, panes left as paper */}
-        <rect x="41" y="58" width="18" height="16" fill="none" stroke="#2C4A33" strokeWidth="2.4" />
-        <path d="M 50 58 V 74 M 41 66 H 59" stroke="#2C4A33" strokeWidth="2.4" />
-
-        {/* Gold steam wisps from upper-right shoulder */}
-        <path d="M 79 48 Q 89 36 82 24 Q 75 13 83 4" fill="none" stroke="#C8954A" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M 86 51 Q 95 39 88 27 Q 81 16 89 7" fill="none" stroke="#B4472E" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
-        <path d="M 72 45 Q 80 34 74 23 Q 69 14 76 6" fill="none" stroke="#C8954A" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true" className={styles.brandSvg}>
+        <circle cx="32" cy="32" r="29" fill="#FFFDF9" stroke="#4A2E22" strokeWidth="2.5" />
+        <circle cx="32" cy="32" r="24.5" stroke="#C8452F" strokeWidth="1.5" strokeDasharray="2.4 2.4" />
+        <circle cx="23" cy="23" r="7.5" fill="#FFFFFF" stroke="#4A2E22" strokeWidth="1.6" />
+        <path d="M19.5 24.6c1.6-2.4 5.4-2.4 7 0" stroke="#C9B79C" strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="41" cy="23" r="7.5" fill="#FFFFFF" stroke="#4A2E22" strokeWidth="1.6" />
+        <path d="M36.2 23c1.6-2 4.2-2.6 6.4-1.2l2.6-1.6v5.6l-2.6-1.6c-2.2 1.4-4.8.8-6.4-1.2z" fill="#8A4A2B" />
+        <circle cx="23" cy="41" r="7.5" fill="#FFFFFF" stroke="#4A2E22" strokeWidth="1.6" />
+        <ellipse cx="20.8" cy="40" rx="2.5" ry="1.5" transform="rotate(-25 20.8 40)" fill="#5E8C4A" />
+        <ellipse cx="25.2" cy="39.6" rx="2.5" ry="1.5" transform="rotate(25 25.2 39.6)" fill="#5E8C4A" />
+        <ellipse cx="23" cy="43.4" rx="2.5" ry="1.5" fill="#46703A" />
+        <circle cx="41" cy="41" r="7.5" fill="#FFFFFF" stroke="#4A2E22" strokeWidth="1.6" />
+        <circle cx="41" cy="41" r="5" fill="#F2B544" />
+        <circle cx="39.4" cy="40" r="0.9" fill="#C8452F" />
+        <circle cx="42.7" cy="42.1" r="0.9" fill="#C8452F" />
+        <path d="M22.5 53.2L43.5 49.4M23.2 55.2L44.2 51.4" stroke="#4A2E22" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
       <span className={styles.brandText}>
         <strong>MÂM NHÀ</strong>

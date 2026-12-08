@@ -2,29 +2,36 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   BRAND_STORY,
-  HERO_DIRECTION,
   HOW_IT_WORKS_STEPS,
   TRUST_DISCLOSURES,
   categories,
   getProductsForCategory,
   kitchens,
-  products,
 } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { KitchenCard } from '../components/CatalogCards';
 import { MenuSpread } from '../components/MenuSpread';
-// Owner-supplied Vietnamese watercolour of a home-style mâm cơm (rice bowl, veg, braise, dipping sauce).
-import heroPainting from '../assets/tranh-mam-com-watercolor.png';
+// Food photos: Wikimedia Commons, licences in docs/design/FOOD_IMAGE_ASSET_MANIFEST.md.
+import heroTray from '../assets/food/hero-mam-com-tray.jpg';
+import caKhoTo from '../assets/food/ca-kho-to.jpg';
+import thitKhoTrung from '../assets/food/thit-kho-trung.jpg';
+import tomRimThit from '../assets/food/tom-rim-thit.jpg';
+import rauMuongXaoToi from '../assets/food/rau-muong-xao-toi.jpg';
+import canhRongBien from '../assets/food/canh-rong-bien.jpg';
 import styles from '../styles/App.module.css';
+import hero from '../styles/HomeTop.module.css';
+
+const CATEGORY_ART = [
+  { id: 'mon-kho', tone: 'brick', image: thitKhoTrung, alt: 'Thịt kho trứng trong bát sứ, nước kho màu cánh gián' },
+  { id: 'mon-chien', tone: 'turmeric', image: tomRimThit, alt: 'Tôm rim thịt ba rọi trong nồi, tôm đỏ au' },
+  { id: 'mon-rau', tone: 'green', image: rauMuongXaoToi, alt: 'Đĩa rau muống xào tỏi xanh mướt' },
+  { id: 'mon-canh', tone: 'brown', image: canhRongBien, alt: 'Bát canh rong biển đậu hũ non rắc rau mùi' },
+];
 
 export function HomePage() {
   const { add, dialog } = useAddFlow();
   const [quickQuery, setQuickQuery] = useState('');
   const navigate = useNavigate();
-
-  // Approved headline, broken after the comma so it always sets in two lines.
-  const [heroLineOne, heroLineTwo] = HERO_DIRECTION.headline.split(/(?<=,)\s/);
-  const [heroLeadOne, heroLeadTwo] = HERO_DIRECTION.description.split(' - ');
 
   const featuredKitchens = kitchens.slice(0, 3);
   const handleQuickSearch = (event) => {
@@ -35,73 +42,137 @@ export function HomePage() {
 
   return (
     <>
-      <section className={styles.hero} aria-labelledby="hero-heading">
-        <div className={styles.heroCopy}>
-          <h1 id="hero-heading" className={styles.heroTitle}>
-            <span className={styles.heroLine}>{heroLineOne}</span>
-            <span className={styles.heroLine}>{heroLineTwo}</span>
-          </h1>
-          <div className={styles.heroActions}>
-            <Link className={styles.heroButton} to="/kham-pha">
-              {HERO_DIRECTION.primaryCta}
-            </Link>
-            <Link className={styles.heroLink} to="/kham-pha?view=kitchens">
-              {HERO_DIRECTION.secondaryCta}
-            </Link>
-          </div>
-          <div className={styles.heroFoot}>
-            <p className={styles.heroLead}>
-              <span className={styles.heroLeadLine}>{heroLeadOne} -{' '}</span>
-              <span className={styles.heroLeadLine}>{heroLeadTwo}</span>
+      <section className={hero.hero} aria-labelledby="hero-heading">
+        <div className={hero.inner}>
+          <div className={hero.copy}>
+            <p className={hero.eyebrow}>Sàn cơm nhà cho dân văn phòng</p>
+            <h1 id="hero-heading" className={hero.title}>
+              Trưa nay, <span className={hero.titleAccent}>muốn ăn mâm gì?</span>
+            </h1>
+            <p className={hero.lead}>
+              Nhiều bếp góp vị, một Mâm kết nối. Cơm nhà từ nhiều căn bếp, món nào cũng ghi rõ
+              bếp nấu.
             </p>
-          </div>
-        </div>
 
-        <figure className={styles.heroArt}>
-          <div className={styles.heroArtFrame}>
-            <img
-              src={heroPainting}
-              fetchPriority="high"
-              alt="Tranh màu nước mâm cơm Việt Nam: bát cơm trắng bốc hơi, thịt kho, canh, đĩa rau xào và chén nước chấm bày quanh mâm sứ"
-            />
+            <form className={hero.search} role="search" onSubmit={handleQuickSearch}>
+              <label htmlFor="home-quick-search" className={hero.visuallyHidden}>
+                Tìm món ăn hoặc tên căn bếp
+              </label>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="M16 16l4.5 4.5" />
+              </svg>
+              <input
+                id="home-quick-search"
+                type="search"
+                value={quickQuery}
+                onChange={(event) => setQuickQuery(event.target.value)}
+                placeholder="Cá kho, canh chua…"
+              />
+              <button type="submit" className={hero.searchSubmit}>
+                Tìm món
+              </button>
+            </form>
+
+            <div className={hero.actions}>
+              <Link className={hero.primary} to="/kham-pha">
+                Khám phá món hôm nay <span aria-hidden="true">→</span>
+              </Link>
+              <Link className={hero.secondary} to="/kham-pha?view=kitchens">
+                Xem {kitchens.length} căn bếp
+              </Link>
+            </div>
+
+            <div className={hero.roster}>
+              <p>{kitchens.length} căn bếp đang góp vị</p>
+              <ul>
+                {kitchens.map((kitchen) => (
+                  <li key={kitchen.id}>
+                    <Link to={`/bep/${kitchen.id}`}>{kitchen.name}</Link>
+                  </li>
+                ))}
+              </ul>
+              <small>Dữ liệu minh họa · không có đơn hàng thật</small>
+            </div>
           </div>
-        </figure>
+
+          <figure className={hero.art}>
+            <div className={hero.tile} aria-hidden="true" />
+            <svg className={hero.seal} viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="seal-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" />
+              </defs>
+              <circle cx="60" cy="60" r="58" fill="#C8452F" />
+              <circle cx="60" cy="60" r="31" fill="none" stroke="#FFFDF9" strokeWidth="1.5" strokeDasharray="2 3" />
+              <text fill="#FFFDF9" fontSize="9.6" fontWeight="700" letterSpacing="0.9">
+                <textPath href="#seal-ring">NHIỀU BẾP GÓP VỊ · MỘT MÂM KẾT NỐI ·</textPath>
+              </text>
+              <path d="M44 62h32a16 16 0 0 1-32 0z" fill="#FFFDF9" />
+              <path d="M52 76h16" stroke="#FFFDF9" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M60 56c-3.5-2.4-3.5-5 0-7.4s3.5-5 0-7.4" stroke="#F2B544" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+            </svg>
+            <div className={hero.tray}>
+              <img
+                src={heroTray}
+                width="1040"
+                height="1040"
+                fetchPriority="high"
+                alt="Nhìn từ trên xuống một mâm cơm gia đình Việt: sườn rim, đậu phụ sốt cà chua, su hào xào, canh rau và chén nước mắm trên mâm nhôm"
+              />
+            </div>
+            <Link className={hero.dish} to="/mon/ca-kho-demo">
+              <img
+                src={caKhoTo}
+                width="560"
+                height="560"
+                loading="lazy"
+                alt="Cá kho trong nồi đất, nước kho sánh màu cánh gián"
+              />
+              <span className={hero.dishTag}>
+                <b>Cá kho tiêu</b>
+                <span>Bếp Nắng · 54.000đ</span>
+              </span>
+            </Link>
+            <svg className={hero.chopsticks} viewBox="0 0 220 60" aria-hidden="true">
+              <path d="M6 40L214 8M10 52L216 22" stroke="#4A2E22" strokeWidth="5" strokeLinecap="round" />
+              <path d="M160 16.5L214 8M163 29.5L216 22" stroke="#C8452F" strokeWidth="5" strokeLinecap="round" />
+            </svg>
+            <figcaption className={hero.credit}>
+              Ảnh: Hoangkid (mâm cơm, CC BY-SA 4.0), Charles Haynes (cá kho, CC BY-SA 2.0) · Wikimedia Commons
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
-      {/* Discovery entry strip */}
-      <section className={styles.discoveryEntry} aria-label="Tìm nhanh thực đơn minh họa">
-        <div className={styles.discoveryEntryInner}>
-          <form className={styles.quickSearchForm} onSubmit={handleQuickSearch}>
-            <label htmlFor="home-quick-search" className={styles.visuallyHidden}>
-              Tìm món ăn hoặc tên căn bếp
-            </label>
-            <input
-              id="home-quick-search"
-              type="search"
-              value={quickQuery}
-              onChange={(event) => setQuickQuery(event.target.value)}
-              placeholder="Tìm món kho, canh chua, đậu hũ hoặc tên căn bếp..."
-            />
-            <button type="submit" className={styles.primaryButton}>
-              Tìm món
-            </button>
-          </form>
-
-          <div className={styles.quickCategories} aria-label="Nhóm món nhanh">
-            {categories
-              .filter((cat) => cat.id !== 'all')
-              .map((cat) => (
-                <Link
-                  key={cat.id}
-                  to={`/kham-pha?category=${cat.id}`}
-                  className={styles.quickCatPill}
-                >
-                  <span>{cat.label}</span>
-                  <small>{getProductsForCategory(cat.id).length}</small>
-                </Link>
-              ))}
-          </div>
+      <section className={hero.categories} aria-labelledby="category-nav-heading">
+        <div className={hero.catHead}>
+          <p className={hero.eyebrow}>Thực đơn theo mâm</p>
+          <h2 id="category-nav-heading">Chọn mâm theo vị hôm nay</h2>
         </div>
+        <ul className={hero.catGrid}>
+          {CATEGORY_ART.map((art, index) => {
+            const cat = categories.find((item) => item.id === art.id);
+            const dishes = getProductsForCategory(art.id);
+            const fromPrice = Math.min(...dishes.filter((d) => d.isAvailable).map((d) => d.priceVnd));
+            return (
+              <li key={art.id}>
+                <Link className={hero.catCard} data-tone={art.tone} to={`/kham-pha?category=${art.id}`}>
+                  <span className={hero.plate}>
+                    <img src={art.image} width="560" height="560" loading="lazy" alt={art.alt} />
+                  </span>
+                  <span className={hero.catText}>
+                    <b>{cat.label}</b>
+                    <span>{cat.shortDesc}</span>
+                    <small>
+                      {dishes.length} món · từ {fromPrice.toLocaleString('vi-VN')}đ
+                      <span aria-hidden="true"> →</span>
+                    </small>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       {/* Featured Kitchens */}
@@ -142,40 +213,6 @@ export function HomePage() {
         subtitle="Mâm Canh · thực đơn minh họa"
         onAdd={add}
       />
-
-      {/* Category Discovery */}
-      <section className={styles.section} aria-labelledby="category-discovery-heading">
-        <div className={styles.sectionHeading}>
-          <h2 id="category-discovery-heading">Mâm Kho, Mâm Chiên, Mâm Rau-Chay và Mâm Canh</h2>
-          <p>
-            Lọc nhanh theo nhóm món quen thuộc của bữa cơm Việt Nam; mọi danh mục đều có món minh họa sẵn sàng để trải nghiệm.
-          </p>
-        </div>
-
-        <div className={styles.categoryGrid}>
-          {categories
-            .filter((cat) => cat.id !== 'all')
-            .map((cat) => {
-              const count = getProductsForCategory(cat.id).length;
-              return (
-                <Link
-                  key={cat.id}
-                  to={`/kham-pha?category=${cat.id}`}
-                  className={styles.categoryCard}
-                >
-                  <div className={styles.categoryCardTop}>
-                    <h3>{cat.label}</h3>
-                    <span>{count} món</span>
-                  </div>
-                  <p>{cat.shortDesc}</p>
-                  <span className={styles.textLink}>
-                    Khám phá nhóm này <span aria-hidden="true">→</span>
-                  </span>
-                </Link>
-              );
-            })}
-        </div>
-      </section>
 
       {/* Brand Storytelling */}
       <section className={styles.storySection} aria-labelledby="brand-story-heading">

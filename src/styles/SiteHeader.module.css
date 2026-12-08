@@ -1,0 +1,332 @@
+/* Site header + brand lockup — approved MÂM NHÀ palette (tokens --mn-*). */
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--mn-porcelain);
+  border-bottom: 1px solid var(--mn-line);
+}
+
+/* Gạch bông frieze under the bar: brick diamonds between brown dots, the tray rim as a border. */
+.header::after {
+  content: '';
+  display: block;
+  height: 8px;
+  background-color: var(--mn-rice-deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M12 1l3 3-3 3-3-3z' fill='%23C8452F'/%3E%3Ccircle cx='0' cy='4' r='1.4' fill='%234A2E22'/%3E%3Ccircle cx='24' cy='4' r='1.4' fill='%234A2E22'/%3E%3C/svg%3E");
+  background-size: 24px 8px;
+}
+
+.inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 10px var(--gutter);
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  flex-shrink: 0;
+  color: var(--mn-brown);
+  text-decoration: none;
+}
+
+/* Brand lockup (also used by the footer) */
+.brandLockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandSvg {
+  flex-shrink: 0;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brandText strong {
+  font-family: var(--font-lora);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mn-brown);
+}
+
+.brandText small {
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mn-brown-muted);
+}
+
+.brandInverted .brandText strong {
+  color: var(--mn-porcelain);
+}
+
+.brandInverted .brandText small {
+  color: var(--mn-turmeric);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navLink,
+.navLinkActive {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mn-brown);
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+/* Active page: a brick dot under the label, like a seal mark — not colour alone. */
+.navLinkActive {
+  color: var(--mn-brick-ink);
+}
+
+.navLinkActive::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background-color: var(--mn-brick);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover {
+    background-color: var(--mn-rice);
+    color: var(--mn-brick-ink);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--mn-line-strong);
+  border-radius: 999px;
+  background-color: var(--mn-rice);
+  color: var(--mn-brown-muted);
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+
+.search:focus-within {
+  border-color: var(--mn-brown);
+  background-color: var(--mn-porcelain);
+  box-shadow: 0 0 0 3px var(--mn-turmeric);
+}
+
+.search input {
+  width: 190px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--mn-brown);
+}
+
+.search input::placeholder {
+  color: var(--mn-brown-muted);
+}
+
+.search input:focus-visible {
+  outline: none;
+}
+
+.cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 8px 0 16px;
+  border-radius: 999px;
+  background-color: var(--mn-brown);
+  color: var(--mn-porcelain);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cart:hover {
+    background-color: var(--mn-brick-deep);
+  }
+}
+
+.cartBadge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  background-color: var(--mn-turmeric);
+  color: var(--mn-brown);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.account,
+.menuBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--mn-line-strong);
+  border-radius: 50%;
+  background-color: var(--mn-porcelain);
+  color: var(--mn-brown);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .account:hover,
+  .menuBtn:hover {
+    background-color: var(--mn-rice);
+  }
+}
+
+.menuBtn {
+  display: none;
+}
+
+.checkoutNote {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.mobilePanel {
+  display: grid;
+  gap: 4px;
+  padding: 12px var(--gutter) 20px;
+  background-color: var(--mn-porcelain);
+  border-top: 1px solid var(--mn-line);
+}
+
+.mobilePanel .search {
+  margin-bottom: 8px;
+}
+
+.mobilePanel .search input {
+  width: 100%;
+  flex: 1;
+}
+
+.mobileLink,
+.mobileLinkActive {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--mn-brown);
+  text-decoration: none;
+}
+
+.mobileLinkActive {
+  background-color: var(--mn-rice);
+  color: var(--mn-brick-ink);
+}
+
+@media (max-width: 1180px) {
+  .search input {
+    width: 140px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    gap: 16px;
+  }
+
+  .nav,
+  .searchDesktop {
+    display: none;
+  }
+
+  .menuBtn {
+    display: inline-grid;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobilePanel {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    min-height: 64px;
+    padding-block: 8px;
+  }
+
+  .brandText small {
+    display: none;
+  }
+
+  .brandText strong {
+    font-size: 20px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .cartLabel {
+    display: none;
+  }
+
+  .cart {
+    padding: 0 8px 0 12px;
+  }
+}

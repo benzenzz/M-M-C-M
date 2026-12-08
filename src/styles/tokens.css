@@ -73,4 +73,25 @@
   --duration-fast: 150ms;
   --duration-normal: 240ms;
   --layout-density: comfortable;
+
+  /* Approved MÂM NHÀ brand (Master Content §2). New sections use these; the older v3 tokens
+     above stay until the remaining pages are redesigned. */
+  --mn-rice: #FAF3E3;
+  --mn-rice-deep: #F2E6CC;
+  --mn-porcelain: #FFFDF9;
+  --mn-brick: #C8452F;
+  --mn-brick-ink: #B23A25;   /* brick for small text: 4.9:1 on rice */
+  --mn-brick-deep: #A33520;
+  --mn-brown: #4A2E22;
+  --mn-brown-muted: #6E5244;  /* secondary text: 6.6:1 on rice */
+  --mn-green: #5E8C4A;
+  --mn-green-ink: #46703A;
+  --mn-turmeric: #F2B544;
+  --mn-turmeric-soft: #FBE7B8;
+  --mn-line: rgba(74, 46, 34, 0.16);
+  --mn-line-strong: rgba(74, 46, 34, 0.34);
+  --mn-shadow-sm: 0 8px 18px rgba(74, 46, 34, 0.14);
+  --mn-shadow-md: 0 16px 32px rgba(74, 46, 34, 0.2);
+  --mn-shadow-lg: 0 30px 60px rgba(74, 46, 34, 0.26);
+  --font-lora: 'Lora', Georgia, serif;
 }
