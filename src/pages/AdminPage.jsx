@@ -7,6 +7,92 @@ import { ConfirmDialog } from '../components/DesignSystem';
 import styles from '../styles/App.module.css';
 import s from '../styles/Seller.module.css';
 import ad from '../styles/Admin.module.css';
+import a from '../styles/Account.module.css';
+
+// shortcut: the check runs in the browser against a hash shipped in the bundle, so it only keeps casual visitors out; move to a server login before real data lives here.
+const ADMIN_HASH = 'bdb5fefd1bf2c15f5a24672ccbe0228766b58d66f7c1541a86ab2558e2277557';
+const SESSION_KEY = 'mam-nha-admin-session';
+
+async function sha256(text) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function readSession() {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) === ADMIN_HASH;
+  } catch {
+    // blocked storage: ask to sign in again
+    return false;
+  }
+}
+
+export function AdminPage() {
+  const [signedIn, setSignedIn] = useState(readSession);
+
+  const signOut = () => {
+    try {
+      sessionStorage.removeItem(SESSION_KEY);
+    } catch {
+      // blocked storage: the page state below still signs out
+    }
+    setSignedIn(false);
+  };
+
+  return signedIn ? <AdminConsole onSignOut={signOut} /> : <AdminSignIn onSuccess={() => setSignedIn(true)} />;
+}
+
+function AdminSignIn({ onSuccess }) {
+  const [form, setForm] = useState({ user: '', password: '' });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (event) => {
+    event.preventDefault();
+    if (!form.user.trim() || !form.password) {
+      setError('Nhập tên đăng nhập và mật khẩu.');
+      document.getElementById(form.user.trim() ? 'admin-password' : 'admin-user')?.focus();
+      return;
+    }
+    setBusy(true);
+    const hash = await sha256(`${form.user.trim()}:${form.password}`);
+    setBusy(false);
+    if (hash !== ADMIN_HASH) {
+      setError('Tên đăng nhập hoặc mật khẩu không đúng.');
+      setForm((f) => ({ ...f, password: '' }));
+      document.getElementById('admin-password')?.focus();
+      return;
+    }
+    try {
+      sessionStorage.setItem(SESSION_KEY, hash);
+    } catch {
+      // blocked storage: stay signed in for this page view only
+    }
+    onSuccess();
+  };
+
+  return (
+    <section className={`${styles.page} ${a.narrow}`} aria-labelledby="admin-login-heading">
+      <div className={styles.pageIntro}>
+        <h1 id="admin-login-heading">Đăng nhập quản trị</h1>
+      </div>
+      <form className={a.card} onSubmit={submit} noValidate>
+        <div className={styles.formField}>
+          <label htmlFor="admin-user">Tên đăng nhập</label>
+          <input id="admin-user" type="text" autoComplete="username" value={form.user} aria-invalid={Boolean(error)} aria-describedby={error ? 'admin-login-error' : undefined}
+            onChange={(e) => setForm((f) => ({ ...f, user: e.target.value }))} />
+        </div>
+        <div className={styles.formField}>
+          <label htmlFor="admin-password">Mật khẩu</label>
+          <input id="admin-password" type="password" autoComplete="current-password" value={form.password} aria-invalid={Boolean(error)} aria-describedby={error ? 'admin-login-error' : undefined}
+            onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))} />
+        </div>
+        {error && <p id="admin-login-error" role="alert" className={styles.fieldError}>{error}</p>}
+        <button type="submit" className={styles.primaryButton} disabled={busy}>Đăng nhập</button>
+      </form>
+    </section>
+  );
+}
 
 // shortcut: admin changes are kept in page state only and do not change the storefront; wire to an API when a backend exists.
 
@@ -91,7 +177,7 @@ function Switch({ on, label, onLabel, offLabel, onToggle }) {
   );
 }
 
-export function AdminPage() {
+function AdminConsole({ onSignOut }) {
   const { showToast } = useCart();
   const [tab, setTab] = useState('overview');
   const [orders, setOrders] = useState(() => [...loggedOrders(), ...seedOrders()]);
@@ -173,6 +259,7 @@ export function AdminPage() {
           <h1 className={s.title}>Toàn sàn</h1>
           <p className={s.subtitle}>{kitchens.length} bếp · {products.length} món · {orders.length} đơn</p>
         </div>
+        <button type="button" className={styles.secondaryButton} onClick={onSignOut}>Đăng xuất</button>
       </header>
 
       <div role="tablist" aria-label="Khu vực quản trị" className={ad.tabs} onKeyDown={onTabKey}>
