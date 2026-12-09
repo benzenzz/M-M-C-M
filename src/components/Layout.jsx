@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useAccount } from '../context/AccountContext';
 import { BrandMark } from './BrandMark';
 import { Icon } from './BrandIcons';
 import { DemoBadge, ToastBanner } from './DesignSystem';
@@ -8,7 +9,8 @@ import styles from '../styles/App.module.css';
 import hs from '../styles/SiteHeader.module.css';
 
 export function Header() {
-  const { itemCount, activeKitchen, toastMessage, dismissToast, showToast } = useCart();
+  const { itemCount, activeKitchen, toastMessage, dismissToast } = useCart();
+  const { account } = useAccount();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
   const location = useLocation();
@@ -90,14 +92,14 @@ export function Header() {
               <span className={hs.cartLabel}>Mâm của tôi</span>
               <b className={hs.cartBadge}>{itemCount}</b>
             </Link>
-            <button
-              type="button"
+            <Link
+              to="/tai-khoan"
               className={hs.account}
-              aria-label="Tài khoản"
-              onClick={() => showToast('Đăng nhập tài khoản sẽ sớm có trên MÂM NHÀ.')}
+              aria-label={account ? `Tài khoản của ${account.name}` : 'Đăng nhập'}
+              title={account ? account.name : 'Đăng nhập'}
             >
               <Icon name="account" />
-            </button>
+            </Link>
             {!isCheckoutFlow && (
               <button
                 type="button"
@@ -170,7 +172,7 @@ export function Footer() {
             <li><Link to="/combo-tuan">Combo tuần</Link></li>
             <li><Link to="/gio-hang">Mâm của tôi</Link></li>
             <li><Link to="/mo-bep">Mở bếp trên MÂM NHÀ</Link></li>
-            <li><Link to="/bep-quan-ly">Dành cho bếp: quản lý đơn</Link></li>
+            <li><Link to="/ho-tro">Hỗ trợ khách hàng</Link></li>
           </ul>
         </div>
       </div>

@@ -1,0 +1,145 @@
+.narrow {
+  max-width: 32rem;
+}
+
+.card {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 1.5rem;
+  background-color: var(--color-porcelain);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-brown-muted);
+}
+
+.note a {
+  color: var(--color-deep-brown);
+  font-weight: 600;
+}
+
+.xu {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-brown-muted);
+}
+
+.xu strong {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-deep-brown);
+}
+
+.rules,
+.vouchers,
+.orders {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rules li {
+  font-size: 0.875rem;
+  color: var(--color-deep-brown);
+}
+
+.vouchers li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 0.0625rem dashed var(--color-brick-red);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.vouchers strong {
+  color: var(--color-brick-red);
+  letter-spacing: 0.04em;
+}
+
+.orders li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-top: 0.0625rem solid var(--color-border);
+}
+
+.orders li div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.orders li div span {
+  font-size: 0.875rem;
+  color: var(--color-brown-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.faq {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.faq details {
+  border-bottom: 0.0625rem solid var(--color-border);
+}
+
+.faq summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq details p {
+  margin: 0 0 1rem;
+  color: var(--color-brown-muted);
+}
+
+.success {
+  padding: 1rem;
+  border: 0.0625rem solid var(--color-vegetable-green);
+  background-color: var(--color-rice-cream);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+}

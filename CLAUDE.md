@@ -41,6 +41,9 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 | `/don-minh-hoa/:orderId` | Xác nhận đơn | `src/pages/ConfirmationPage.jsx` |
 | `/mo-bep` | Đăng ký mở bếp (seller signup, local state only) | `src/pages/SellerSignupPage.jsx` |
 | `/bep-quan-ly` | Bếp quản lý (seller, sample orders, local state only) | `src/pages/SellerDashboardPage.jsx` |
+| `/tai-khoan` | Đăng nhập / tài khoản (Mâm Xu, voucher, đơn đã đặt; localStorage only) | `src/pages/AccountPage.jsx` |
+| `/ho-tro` | Hỗ trợ khách hàng (FAQ + yêu cầu hỗ trợ, `?don=` prefills order) | `src/pages/SupportPage.jsx` |
+| `/quan-tri` | Quản trị toàn sàn (đơn, bếp, món, đánh giá, hỗ trợ, voucher; page state only, not linked publicly) | `src/pages/AdminPage.jsx` |
 | `*` | 404 | `src/pages/NotFoundPage.jsx` |
 
 ## Mock Data (`src/data/demoData.js`)
@@ -103,7 +106,7 @@ Build base path: `/M-M-C-M/` (GitHub Pages).
 - Final hero direction approval (A/B/C options in `docs/phase-02-blueprint/06_HERO_DIRECTION_OPTIONS.md`)
 - Cart conflict wording final copy
 - Real photography asset handoff plan
-- P1/P2 scope (Mâm Theo Lịch, Mâm Chung, Voucher/Mâm Xu)
+- P1/P2 scope (Mâm Theo Lịch, Mâm Chung). Voucher/Mâm Xu built 2026-12-09: 1% back, 1 xu = 1 ₫, max half the order.
 
 ## Documentation
 

@@ -472,3 +472,40 @@ export const getCategory = (id) => categories.find((item) => item.id === id) ?? 
 export const getProductsForKitchen = (id) => products.filter((item) => item.kitchenId === id);
 export const getProductsForCategory = (id) =>
   id === 'all' ? products : products.filter((item) => item.categoryId === id);
+
+export const PAYMENT_METHODS = [
+  { id: 'cash', label: 'Tiền mặt khi nhận món', hint: 'Trả shipper khi nhận mâm.' },
+  { id: 'bank', label: 'Chuyển khoản ngân hàng', hint: 'Bếp gửi số tài khoản khi gọi xác nhận đơn. Chuyển sau khi bếp nhận đơn.' },
+  { id: 'wallet', label: 'Ví MoMo / ZaloPay', hint: 'Bếp gửi mã QR qua Zalo khi gọi xác nhận đơn.' },
+];
+
+export const VOUCHERS = [
+  { code: 'MAMNHA10', label: 'Giảm 10%, tối đa 30.000 ₫', minVnd: 0, rate: 0.1, maxVnd: 30000 },
+  { code: 'COMTRUA20', label: 'Giảm 20.000 ₫ cho đơn từ 120.000 ₫', minVnd: 120000, flatVnd: 20000 },
+  { code: 'NHOM15', label: 'Đơn nhóm từ 5 người: giảm 15%, tối đa 60.000 ₫', minVnd: 0, minGroup: 5, rate: 0.15, maxVnd: 60000 },
+];
+
+/** Why a voucher cannot be used, or '' when it can. */
+export const voucherBlocker = (voucher, subtotal, groupSize) => {
+  if (subtotal < voucher.minVnd) return `Cần thêm ${money(voucher.minVnd - subtotal)}`;
+  if (voucher.minGroup && groupSize < voucher.minGroup) return `Chỉ cho đơn nhóm từ ${voucher.minGroup} người`;
+  return '';
+};
+
+export const voucherDiscount = (voucher, subtotal, groupSize) => {
+  if (!voucher || voucherBlocker(voucher, subtotal, groupSize)) return 0;
+  if (voucher.flatVnd) return Math.min(voucher.flatVnd, subtotal);
+  return Math.min(Math.round((subtotal * voucher.rate) / 1000) * 1000, voucher.maxVnd);
+};
+
+/** Mâm Xu: earn 1% of what you pay, spend 1 xu = 1 ₫, at most half of the order. */
+export const XU_EARN_RATE = 0.01;
+export const XU_WELCOME = 10000;
+export const xuEarned = (paidVnd) => Math.floor(paidVnd * XU_EARN_RATE);
+export const xuUsable = (balance, afterVoucher) => Math.min(balance, Math.floor(afterVoucher / 2));
+
+export const SEED_REVIEWS = [
+  { productId: 'ca-kho-demo', author: 'Minh Thư', rating: 5, text: 'Cá kho vừa vị, tiêu thơm mà không gắt. Cơm trưa văn phòng như vậy là ổn.', date: '02/12/2026' },
+  { productId: 'ca-kho-demo', author: 'Quốc Bảo', rating: 4, text: 'Ngon, giao đúng giờ. Mong bếp cho thêm chút nước kho.', date: '28/11/2026' },
+  { productId: 'canh-chua-demo', author: 'Lan Anh', rating: 5, text: 'Canh chua chua thanh, nhiều rau. Gọi lần thứ ba rồi.', date: '05/12/2026' },
+];

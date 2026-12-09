@@ -12,6 +12,7 @@ import { useAddFlow } from '../hooks/useAddFlow';
 import { AvailabilityBadge, Breadcrumbs } from '../components/DesignSystem';
 import { DishCard } from '../components/CatalogCards';
 import { DishStage } from '../components/DishVisual';
+import { ProductReviews } from '../components/ProductReviews';
 import { NotFoundPage } from './NotFoundPage';
 import styles from '../styles/App.module.css';
 
@@ -177,6 +178,8 @@ export function ProductDetailPage() {
           )}
         </div>
       </div>
+
+      <ProductReviews product={product} />
 
       {sameKitchenDishes.length > 0 && (
         <section className={styles.section} aria-labelledby="same-kitchen-heading">
