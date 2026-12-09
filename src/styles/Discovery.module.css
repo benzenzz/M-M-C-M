@@ -1,27 +1,52 @@
-/* Discovery hero: title left, a framed vintage food poster right (house palette, seigaiha ground). */
+/* Discovery hero: the key-visual photo full-bleed under a dark scrim, copy laid over it. */
 
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  position: relative;
+  isolation: isolate;
+  display: flex;
   align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-  padding-bottom: clamp(2rem, 4vw, 3rem);
-  border-bottom: 0.0625rem solid var(--color-border);
+  min-height: clamp(28rem, 68vh, 38rem);
+  margin: calc(-1 * var(--space-8)) calc(50% - 50vw) clamp(2rem, 4vw, 3rem);
+  padding: 4rem max(var(--gutter), calc((100vw - var(--container-max)) / 2 + var(--gutter)));
+  overflow: hidden;
+  color: var(--color-porcelain);
+  background-color: var(--mn-frame);
+}
+
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(28, 18, 13, 0.9) 0%, rgba(28, 18, 13, 0.74) 40%, rgba(28, 18, 13, 0.2) 75%, rgba(28, 18, 13, 0.05) 100%);
 }
 
 .heroCopy {
   display: grid;
   justify-items: start;
   gap: 1rem;
+  width: min(100%, 34rem);
+  padding-left: 1.5rem;
+  border-left: 0.125rem solid var(--color-brick-red);
 }
 
 .eyebrow {
   margin: 0;
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 1rem;
-  color: var(--color-brick-red-hover);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-turmeric-yellow);
 }
 
 .title {
@@ -30,124 +55,32 @@
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.015em;
+  color: var(--color-porcelain);
 }
 
 .lead {
   margin: 0;
-  max-width: 34rem;
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--color-brown-subtle);
-}
-
-/* Poster in a thin dark frame */
-.posterFrame {
-  justify-self: end;
-  width: min(100%, 21rem);
-  margin: 0;
-  padding: 0.5rem;
-  background-color: var(--mn-frame);
-  border-radius: 0.125rem;
-  box-shadow: inset 0 0 0 0.125rem var(--mn-frame-gilt), inset 0 0 0 0.25rem var(--mn-frame), var(--shadow-plate-sm);
-}
-
-.poster {
-  position: relative;
-  display: grid;
-  gap: 0.875rem;
-  padding: 1.25rem 1.25rem 1rem;
-  background-color: var(--mn-mat);
-  background-image: var(--mn-texture-print);
-  color: var(--mn-brown);
-}
-
-.posterHead {
-  display: grid;
-  gap: 0.25rem;
-  padding-right: 2rem;
-}
-
-.posterTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 4vw, 2.875rem);
-  font-weight: 700;
-  line-height: 0.95;
-  text-transform: uppercase;
-  color: var(--mn-brick);
-}
-
-.posterSub {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-brown-muted);
-}
-
-.posterYear {
-  position: absolute;
-  top: 1.25rem;
-  right: 0.875rem;
-  writing-mode: vertical-rl;
-  font-family: var(--font-heading);
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--mn-brown);
-}
-
-/* The art panel: brick field with porcelain waves, the dish centred on it */
-.posterArt {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  background-color: var(--mn-porcelain);
-  background-image: var(--mn-pattern-seigaiha);
-  background-size: 1.75rem 0.875rem;
-  box-shadow: inset 0 0 0 0.5rem var(--mn-brick);
-}
-
-.posterArt img {
-  width: 70%;
-  aspect-ratio: 1;
-  height: auto;
-  object-fit: cover;
-  border-radius: 50%;
-  box-shadow: 0 0 0 0.25rem var(--mn-porcelain), 0 0 0 0.3125rem var(--mn-ceramic), var(--shadow-plate-sm);
-}
-
-.posterFoot {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 1rem;
-  padding-top: 0.625rem;
-  border-top: 0.125rem solid var(--mn-brown);
-}
-
-.posterFoot span {
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
-  text-transform: uppercase;
-}
-
-.posterFoot small {
-  font-size: 0.6875rem;
-  line-height: 1.35;
-  white-space: nowrap;
-  text-align: right;
-  color: var(--color-brown-muted);
+  color: rgba(255, 253, 249, 0.86);
 }
 
 @media (max-width: 767px) {
   .hero {
-    grid-template-columns: 1fr;
+    align-items: flex-end;
+    min-height: 34rem;
+    padding-block: 2.5rem;
   }
 
-  .posterFrame {
-    justify-self: center;
-    width: min(100%, 17rem);
-    order: -1;
+  .heroPhoto {
+    object-position: 50% 30%;
+  }
+
+  .hero::before {
+    background: linear-gradient(180deg, rgba(28, 18, 13, 0.1) 0%, rgba(28, 18, 13, 0.55) 40%, rgba(28, 18, 13, 0.92) 70%);
+  }
+
+  .heroCopy {
+    padding-left: 1rem;
   }
 }

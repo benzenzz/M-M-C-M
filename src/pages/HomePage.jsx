@@ -11,6 +11,7 @@ import { FoodArt } from '../components/BrandArt';
 // Photos: Wikimedia Commons, credits in the footer and docs/design/ASSET_MANIFEST.md.
 import aboutPhoto from '../assets/food/thit-kho-trung.jpg';
 import aboutSide from '../assets/food/ca-kho-to.jpg';
+import bandPhoto from '../assets/kv-mam-nha-chieu.jpg';
 import h from '../styles/Home.module.css';
 
 const FEATURES = [
@@ -109,6 +110,20 @@ export function HomePage() {
         </section>
 
         {/* Menu: dishes hung like old paintings on a plaster wall */}
+        {/* Full-bleed photo band: copy sits on the empty tablecloth side, the scrim fades toward the tray */}
+        <section className={h.band} aria-labelledby="band-heading">
+          <img className={h.bandPhoto} src={bandPhoto} alt="Mâm cơm nhà trên chiếu: cơm, tôm xào, sườn kho, canh rau, rau muống xào" loading="lazy" decoding="async" width="736" height="920" />
+          <div className={h.bandCopy} data-reveal>
+            <p className={h.bandKicker}>Bữa trưa văn phòng</p>
+            <h2 id="band-heading" className={h.bandTitle}>
+              Một tô canh, một đĩa kho, một món rau.
+            </h2>
+            <p className={h.bandText}>
+              Mỗi bếp chỉ nấu vừa đủ phần trong ngày, để cơm tới bàn bạn còn ấm như bữa cơm ở nhà.
+            </p>
+          </div>
+        </section>
+
         <section className={h.wall} aria-labelledby="menu-heading">
           <div className={h.inner}>
             <header className={h.head} data-reveal>

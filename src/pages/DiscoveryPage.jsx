@@ -3,9 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { categories, getKitchen, kitchens, products } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { EmptyState } from '../components/DesignSystem';
-import { DISH_PHOTOS } from '../components/DishVisual';
-// Wikimedia Commons, credits in the footer.
-import trayPhoto from '../assets/food/hero-mam-com-tray.jpg';
+import kvFlying from '../assets/kv-mam-nha-bay.jpg';
+import kvTable from '../assets/kv-mam-nha-chieu.jpg';
 import { DishCard, KitchenCard } from '../components/CatalogCards';
 import styles from '../styles/App.module.css';
 import d from '../styles/Discovery.module.css';
@@ -82,6 +81,15 @@ export function DiscoveryPage() {
   return (
     <section className={styles.page} aria-labelledby="discovery-heading">
       <div className={d.hero}>
+        <img
+          className={d.heroPhoto}
+          src={view === 'kitchens' ? kvTable : kvFlying}
+          alt=""
+          loading="eager"
+          decoding="async"
+          width="1200"
+          height="1500"
+        />
         <div className={d.heroCopy}>
           <p className={d.eyebrow}>{view === 'kitchens' ? 'Các căn bếp' : 'Thực đơn hôm nay'}</p>
           <h1 id="discovery-heading" className={d.title}>
@@ -113,7 +121,6 @@ export function DiscoveryPage() {
             </button>
           </div>
         </div>
-        <Poster view={view} />
       </div>
 
       {view === 'kitchens' ? (
@@ -158,7 +165,7 @@ export function DiscoveryPage() {
           {filteredKitchens.length ? (
             <div className={styles.kitchenGrid}>
               {filteredKitchens.map((kitchen) => (
-                <KitchenCard kitchen={kitchen} key={kitchen.id} />
+                <KitchenCard kitchen={kitchen} key={kitchen.id} poster />
               ))}
             </div>
           ) : (
@@ -300,32 +307,5 @@ export function DiscoveryPage() {
 
       {dialog}
     </section>
-  );
-}
-
-/** Vintage food-poster print for the page hero, in the house palette. Decorative: the h1 carries the meaning. */
-function Poster({ view }) {
-  const kitchensView = view === 'kitchens';
-  return (
-    <figure className={d.posterFrame} aria-hidden="true">
-      <div className={d.poster}>
-        <div className={d.posterHead}>
-          <span className={d.posterTitle}>{kitchensView ? 'Bếp Nhà' : 'Cơm Nhà'}</span>
-          <span className={d.posterSub}>{kitchensView ? 'Năm căn bếp · một mâm' : 'Mâm cơm trưa văn phòng'}</span>
-        </div>
-        <span className={d.posterYear}>2026</span>
-        <div className={d.posterArt}>
-          <img src={kitchensView ? DISH_PHOTOS['thit-kho-trung-demo'].src : trayPhoto} alt="" loading="eager" decoding="async" />
-        </div>
-        <div className={d.posterFoot}>
-          <span>Nấu tại Sài Gòn</span>
-          <small>
-            {kitchens.length} căn bếp
-            <br />
-            {products.length} món
-          </small>
-        </div>
-      </div>
-    </figure>
   );
 }

@@ -11,6 +11,27 @@
   white-space: nowrap;
 }
 
+/* Straw-mat (chiếu cói) ground, full width, bound with an olive cloth edge like a real mat */
+.mat {
+  /* darker secondary tones so small text keeps 4.5:1 on the straw */
+  --color-brown-muted: #5C5049;
+  --color-brown-subtle: rgba(43, 33, 28, 0.84);
+  --color-brick-red-hover: #962E1C;
+  position: relative;
+  background: url('../assets/chieu-coi-tile.jpg') 0 0 / 18rem 18rem repeat;
+  border-bottom: 0.75rem solid var(--mn-mat-binding);
+}
+
+.mat::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.4375rem;
+  border-top: 1px dashed rgba(240, 230, 190, 0.55);
+  pointer-events: none;
+}
+
 .hero {
   --tray: clamp(16rem, min(36vw, calc(100dvh - 23rem)), 29rem);
   --porcelain-ring: 0 0 0 0.3125rem var(--mn-porcelain), 0 0 0 0.40625rem var(--color-ceramic-blue),

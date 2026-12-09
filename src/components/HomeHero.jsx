@@ -53,6 +53,7 @@ export function HomeHero() {
   const total = tray.dishes?.reduce((sum, d) => sum + d.priceVnd, 0);
 
   return (
+    <div className={s.mat}>
     <section className={s.hero} aria-labelledby="hero-heading">
       <h1 id="hero-heading" className={s.visuallyHidden}>
         MÂM NHÀ: cơm trưa từ nhiều căn bếp nhà
@@ -136,5 +137,6 @@ export function HomeHero() {
         </ul>
       </div>
     </section>
+    </div>
   );
 }

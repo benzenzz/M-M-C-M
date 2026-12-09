@@ -311,6 +311,85 @@
 }
 
 /* Menu wall: a plaster wall with a picture rail; each dish hangs in an old wooden frame on a cord. */
+/* Full-bleed photo band with a dark scrim; copy on the plain (left) side */
+.band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(26rem, 62vh, 36rem);
+  padding: 4rem var(--gutter);
+  overflow: hidden;
+  color: var(--color-porcelain);
+  background-color: var(--mn-frame);
+}
+
+.bandPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 50%;
+}
+
+.band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(28, 18, 13, 0.9) 0%, rgba(28, 18, 13, 0.74) 38%, rgba(28, 18, 13, 0.22) 72%, rgba(28, 18, 13, 0.08) 100%);
+}
+
+.bandCopy {
+  width: min(100%, 32rem);
+  border-left: 2px solid var(--color-brick-red);
+  padding-left: 1.5rem;
+}
+
+.bandKicker {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-turmeric-yellow);
+}
+
+.bandTitle {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.bandText {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--mn-text-lead);
+  line-height: 1.6;
+  color: rgba(255, 253, 249, 0.86);
+}
+
+@media (max-width: 767px) {
+  .band {
+    align-items: flex-end;
+    min-height: 32rem;
+    padding-block: 2.5rem;
+  }
+
+  .bandPhoto {
+    object-position: 60% 30%;
+  }
+
+  .band::before {
+    background: linear-gradient(180deg, rgba(28, 18, 13, 0.15) 0%, rgba(28, 18, 13, 0.55) 40%, rgba(28, 18, 13, 0.92) 100%);
+  }
+}
+
 .wall {
   position: relative;
   padding-block: clamp(3.5rem, 7vw, 5.5rem);

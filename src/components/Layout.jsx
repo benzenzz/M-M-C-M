@@ -169,9 +169,9 @@ export function Footer() {
       </div>
       <div className={styles.footerBottom}>
         <p>
-          Nguồn ảnh (Wikimedia Commons): mâm cơm, Hoangkid, CC BY-SA 4.0 · cá kho tộ, Charles Haynes, CC BY-SA 2.0 ·
-          thịt kho trứng, Baoothersks, CC BY-SA 4.0 · sườn, Blemo25, CC BY-SA 4.0 · 13 ảnh món còn lại, Phương Huy, CC
-          BY-SA 4.0 / CC0 / phạm vi công cộng.
+          Nguồn ảnh (Wikimedia Commons): cá kho tộ, Charles Haynes, CC BY-SA 2.0 ·
+          thịt kho trứng, HungryHuy, CC BY 2.0 · rau muống xào, Andy Wright, CC BY 2.0 · canh rau, Viethavvh, CC BY-SA
+          4.0 · sườn, Blemo25, CC BY-SA 4.0 · 11 ảnh món còn lại, Phương Huy, CC BY-SA 4.0 / CC0 / phạm vi công cộng.
         </p>
         <p>© 2026 MÂM NHÀ</p>
       </div>
