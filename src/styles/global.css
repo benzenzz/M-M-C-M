@@ -1,5 +1,5 @@
-/* Nunito Sans: one family for headings and text, with a Vietnamese subset. */
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;0,6..12,900;1,6..12,400&display=swap');
+/* Lora (headings) + Be Vietnam Pro (text), both with Vietnamese glyphs. */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
 
 *,
 *::before,
@@ -30,6 +30,7 @@ h4 {
   font-family: var(--font-heading);
   color: var(--color-deep-brown);
   margin-top: 0;
+  font-weight: 600;
   text-wrap: balance;
   font-optical-sizing: auto;
 }

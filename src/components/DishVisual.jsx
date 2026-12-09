@@ -55,7 +55,7 @@ export function DishStage({ product, caption }) {
       <span className={s.stageBlob} aria-hidden="true" />
       <DishVisual product={product} size="lg" />
       <figcaption className={s.stageCaption}>
-        {caption ?? (photo ? `Ảnh minh họa loại món: ${photo.credit}, Wikimedia Commons` : 'Chưa có ảnh món')}
+        {caption ?? (photo ? `Ảnh: ${photo.credit}, Wikimedia Commons` : 'Chưa có ảnh món')}
       </figcaption>
     </figure>
   );

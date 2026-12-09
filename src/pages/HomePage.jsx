@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BRAND_STORY, categories, getProductsForCategory, kitchens, products } from '../data/demoData';
+import { BRAND_STORY, categories, getKitchen, getProductsForCategory, kitchens, money, products } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { useReveal } from '../hooks/useReveal';
-import { DishCard, KitchenCard } from '../components/CatalogCards';
-import { DishVisual } from '../components/DishVisual';
+import { KitchenCard } from '../components/CatalogCards';
+import { DISH_PHOTOS, DishVisual } from '../components/DishVisual';
 import { Icon } from '../components/BrandIcons';
-import { HeroSlider } from '../components/HeroSlider';
+import { HomeHero } from '../components/HomeHero';
 import { FoodArt } from '../components/BrandArt';
 // Photos: Wikimedia Commons, credits in the footer and docs/design/ASSET_MANIFEST.md.
 import aboutPhoto from '../assets/food/thit-kho-trung.jpg';
@@ -57,7 +57,7 @@ export function HomePage() {
 
   return (
     <>
-      <HeroSlider />
+      <HomeHero />
 
       <div className={h.decorWrap}>
         {EDGE_DECOR.map((d) => (
@@ -108,8 +108,8 @@ export function HomePage() {
           </ul>
         </section>
 
-        {/* Menu: the live thing */}
-        <section className={h.sectionTint} aria-labelledby="menu-heading">
+        {/* Menu: dishes hung like old paintings on a plaster wall */}
+        <section className={h.wall} aria-labelledby="menu-heading">
           <div className={h.inner}>
             <header className={h.head} data-reveal>
               <p className={h.pill}>Thực đơn</p>
@@ -130,10 +130,10 @@ export function HomePage() {
                 </button>
               ))}
             </div>
-            <ul className={h.menuGrid} aria-live="polite">
+            <ul className={h.gallery} aria-live="polite">
               {menu.map((product, i) => (
                 <li key={product.id} data-reveal style={{ '--d': `${i * 80}ms` }}>
-                  <DishCard product={product} onAdd={add} highlight={i === 0} />
+                  <FramedDish product={product} onAdd={add} />
                 </li>
               ))}
             </ul>
@@ -195,7 +195,6 @@ export function HomePage() {
                 <span>
                   {story.cuisineStyle} · {story.areaLabel}
                 </span>
-                <small>Câu chuyện là dữ liệu minh họa của bản demo</small>
               </figcaption>
               <div className={h.voiceNav}>
                 <button type="button" className={h.roundBtn} onClick={() => stepStory(-1)} aria-label="Câu chuyện trước">
@@ -220,7 +219,7 @@ export function HomePage() {
             <div>
               <h2 id="cta-heading">Trưa nay ăn gì? Mở mâm xem món hôm nay</h2>
               <p>
-                {products.filter((p) => p.isAvailable).length} món từ {kitchens.length} căn bếp minh họa đang chờ bạn chọn.
+                {products.filter((p) => p.isAvailable).length} món từ {kitchens.length} căn bếp đang chờ bạn chọn.
               </p>
             </div>
             <Link className={h.primaryDark} to="/kham-pha">
@@ -235,5 +234,36 @@ export function HomePage() {
 
       {dialog}
     </>
+  );
+}
+
+/** One dish as a framed painting with a museum label under it. */
+function FramedDish({ product, onAdd }) {
+  const kitchen = getKitchen(product.kitchenId);
+  return (
+    <article className={h.artwork}>
+      <Link to={`/mon/${product.id}`} className={h.frame} tabIndex={-1} aria-hidden="true">
+        <span className={h.mat}>
+          <img src={DISH_PHOTOS[product.id]?.src} alt="" loading="lazy" decoding="async" />
+        </span>
+      </Link>
+      <div className={h.plaque}>
+        <h3>
+          <Link to={`/mon/${product.id}`}>{product.name}</Link>
+        </h3>
+        <p>
+          {kitchen?.name} · <b>{money(product.priceVnd)}</b>
+        </p>
+        <button
+          type="button"
+          className={h.plaqueBtn}
+          disabled={!product.isAvailable}
+          onClick={() => onAdd(product)}
+          aria-label={product.isAvailable ? `Thêm ${product.name} vào mâm` : `${product.name} hiện tạm hết`}
+        >
+          {product.isAvailable ? 'Thêm vào mâm' : 'Tạm hết'}
+        </button>
+      </div>
+    </article>
   );
 }

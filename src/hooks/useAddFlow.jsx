@@ -26,7 +26,7 @@ export function useAddFlow() {
       );
       return true;
     }
-    showToast('Món minh họa này hiện tạm hết.');
+    showToast('Món này hiện tạm hết.');
     return false;
   };
 

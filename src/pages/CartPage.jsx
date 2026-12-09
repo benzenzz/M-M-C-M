@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { Breadcrumbs, ConfirmDialog, DemoBadge, EmptyState } from '../components/DesignSystem';
+import { Breadcrumbs, ConfirmDialog, EmptyState } from '../components/DesignSystem';
 import { CartLines, CartSummary } from '../components/CartComponents';
 import styles from '../styles/App.module.css';
 
@@ -30,7 +30,7 @@ export function CartPage() {
         )}
         <EmptyState
           title="Mâm còn trống, chọn vài món cho ấm bụng nhé!"
-          description="Mỗi mâm sẽ gom các món từ một căn bếp minh họa để bạn trải nghiệm trọn luồng đặt món."
+          description="Mỗi mâm gom các món từ một căn bếp, để món đến cùng lúc và còn nóng."
           actionLabel="Khám phá thực đơn"
           actionTo="/kham-pha"
           secondaryLabel="Xem các căn bếp"
@@ -64,9 +64,6 @@ export function CartPage() {
         <p className={styles.lead}>
           MÂM NHÀ giữ mỗi giỏ hàng cho một căn bếp duy nhất để minh bạch nguồn món và dễ kiểm tra đơn.
         </p>
-        <div className={styles.pageMetaRow}>
-          <DemoBadge />
-        </div>
       </div>
 
       {activeKitchen && (

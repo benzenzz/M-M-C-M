@@ -12,42 +12,42 @@
   --color-on-tone-hover: rgb(255 253 249 / 0.18);
   /* ===== MÂM NHÀ — Ref theme (v3, 2026-12-08) =====
      White ground, turmeric as the action colour, warm near-black ink, brick only for the logo,
-     prices and small accents. One family: Nunito Sans. Legacy token names are kept and remapped
+     prices and small accents. Legacy token names are kept and remapped
      so every page follows. */
 
   /* Colour */
-  --color-rice-cream: #FFFFFF;          /* page ground */
-  --color-rice-cream-deep: #FFF6E0;     /* soft turmeric surface (alternate sections, chips) */
-  --color-porcelain: #FFFFFF;           /* cards */
+  --color-rice-cream: #F6F1E7;          /* page ground */
+  --color-rice-cream-deep: #EFE7D7;     /* soft turmeric surface (alternate sections, chips) */
+  --color-porcelain: #FBF8F2;           /* cards: unbleached paper */
   --color-brick-red: #C8452F;
   --color-brick-red-hover: #B23A25;     /* red text: prices, meta (5.6:1 on white) */
   --color-brick-red-soft: rgba(200, 69, 47, 0.08);
   --color-deep-brown: #2B211C;          /* ink */
   --color-brown-muted: #776A62;         /* secondary text, 5.2:1 on white */
   --color-brown-subtle: rgba(43, 33, 28, 0.72);
-  --color-border: #F0EAE3;
-  --color-border-strong: #E0D6CB;
+  --color-border: rgba(43, 33, 28, 0.1);
+  --color-border-strong: rgba(43, 33, 28, 0.2);
   --color-vegetable-green: #46703A;
   --color-green-soft: rgba(94, 140, 74, 0.12);
   --color-turmeric-yellow: #F2B544;     /* primary action fill; ink text on it (9.9:1) */
   --color-turmeric-hover: #E9A72C;
-  --color-turmeric-soft: #FFF1CC;
+  --color-turmeric-soft: #F5E6C4;
   --color-ceramic-blue: #2E4C78;
   --color-charcoal: #2B211C;
   --color-danger: #B23A25;
   --color-disabled: #E9E3DC;
-  --color-roasted: #FFF6E0;
+  --color-roasted: #EFE7D7;
   --color-roasted-deep: #2B211C;
   --color-text-success: #3C6A41;
   --focus-ring: #B07A0C;                /* deep turmeric: 3.7:1 on white, visible on yellow too */
 
   /* Type: one family, Vietnamese subset */
-  --font-heading: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Lora', 'Noto Serif', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: var(--font-heading);
   --font-hero: var(--font-heading);
   --font-ink: var(--font-heading);
-  --color-paper-raw: #FFF6E0;
+  --color-paper-raw: #EFE7D7;
   --color-ink-brown: #2B211C;
   --paper-texture: none;
 
@@ -67,17 +67,17 @@
   /* Layout & geometry */
   --container-max: 1140px;
   --gutter: clamp(16px, 4vw, 40px);
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 6px;
   --stroke-brand: 1.75px;
 
   /* Elevation: soft, diffused, warm */
-  --shadow-sm: 0 4px 16px rgba(43, 33, 28, 0.05);
-  --shadow-md: 0 14px 34px rgba(43, 33, 28, 0.08);
-  --shadow-lg: 0 24px 60px rgba(43, 33, 28, 0.12);
-  --shadow-yellow: 0 10px 24px rgba(242, 181, 68, 0.38);
+  --shadow-sm: 0 1px 2px rgba(43, 33, 28, 0.04);
+  --shadow-md: 0 6px 18px rgba(43, 33, 28, 0.06);
+  --shadow-lg: 0 16px 40px rgba(43, 33, 28, 0.1);
+  --shadow-yellow: none;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -87,9 +87,9 @@
   --layout-density: comfortable;
 
   /* --mn-* names (used by the brand components) */
-  --mn-rice: #FFFFFF;
-  --mn-rice-deep: #FFF6E0;
-  --mn-porcelain: #FFFFFF;
+  --mn-rice: #F6F1E7;
+  --mn-rice-deep: #EFE7D7;
+  --mn-porcelain: #FBF8F2;
   --mn-brick: #C8452F;
   --mn-brick-ink: #B23A25;
   --mn-brick-deep: #A33520;
@@ -98,9 +98,9 @@
   --mn-green: #5E8C4A;
   --mn-green-ink: #46703A;
   --mn-turmeric: #F2B544;
-  --mn-turmeric-soft: #FFF1CC;
-  --mn-line: #F0EAE3;
-  --mn-line-strong: #E0D6CB;
+  --mn-turmeric-soft: #F5E6C4;
+  --mn-line: rgba(43, 33, 28, 0.1);
+  --mn-line-strong: rgba(43, 33, 28, 0.2);
   --mn-line-on-brick: rgba(255, 253, 249, 0.28);
   --mn-shadow-sm: var(--shadow-sm);
   --mn-shadow-md: var(--shadow-md);
@@ -112,6 +112,15 @@
   --mn-ink: var(--mn-brown);
   --mn-accent: var(--mn-brick);
   --mn-caramel: #8A4A2B;
+  --mn-brown-hover: #43342C;
+  --mn-ceramic: #2E4C78;
+  --mn-ceramic-soft: rgb(46 76 120 / 0.45);
+  --mn-lacquer: #5A3828;          /* wooden mâm tray */
+  --mn-lacquer-lip: #6D4533;
+  --mn-lacquer-gold: rgb(242 181 68 / 0.35);
+  --mn-frame: #3B271E;            /* antique picture frame */
+  --mn-frame-gilt: #B08A4A;
+  --mn-mat: #F3ECDD;              /* frame mat board */
   --mn-leaf: #8DB36B;
 
   --mn-font-display: var(--font-heading);
@@ -129,10 +138,10 @@
   --mn-leading-display: 1.15;
   --mn-leading-heading: 1.25;
 
-  --mn-radius-sm: 10px;
-  --mn-radius-md: 16px;
-  --mn-radius-lg: 24px;
-  --mn-radius-pill: 999px;
+  --mn-radius-sm: 4px;
+  --mn-radius-md: 8px;
+  --mn-radius-lg: 12px;
+  --mn-radius-pill: 6px;
 
   /* Pattern family (one geometry: the mâm tile) */
   --mn-pattern-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23C8452F' fill-opacity='1'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3Ccircle cx='0' cy='48' r='8'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='24' cy='24' r='3.6'/%3E%3Cellipse cx='24' cy='0' rx='1.6' ry='3.4'/%3E%3Cellipse cx='24' cy='48' rx='1.6' ry='3.4'/%3E%3Cellipse cx='0' cy='24' rx='3.4' ry='1.6'/%3E%3Cellipse cx='48' cy='24' rx='3.4' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23C8452F' stroke-opacity='1' stroke-width='2.4'/%3E%3C/svg%3E");
@@ -141,4 +150,6 @@
   --mn-pattern-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Crect width='28' height='12' fill='%23F2E6CC'/%3E%3Cpath d='M4 3h12a6 6 0 0 1-12 0z' fill='%23C8452F'/%3E%3Crect x='8' y='8.6' width='4' height='1.8' rx='.5' fill='%23C8452F'/%3E%3Cellipse cx='22.5' cy='6' rx='1.3' ry='2.7' transform='rotate(28 22.5 6)' fill='%234A2E22'/%3E%3C/svg%3E");
   --mn-pattern-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='%234A2E22' fill-opacity='.12'%3E%3Cellipse cx='8' cy='9' rx='1.4' ry='3' transform='rotate(30 8 9)'/%3E%3Cellipse cx='29' cy='6' rx='1.4' ry='3' transform='rotate(-50 29 6)'/%3E%3Cellipse cx='19' cy='25' rx='1.4' ry='3' transform='rotate(80 19 25)'/%3E%3Cellipse cx='37' cy='32' rx='1.4' ry='3' transform='rotate(15 37 32)'/%3E%3Cellipse cx='7' cy='37' rx='1.4' ry='3' transform='rotate(-20 7 37)'/%3E%3C/g%3E%3C/svg%3E");
   --mn-texture-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .18 0 0 0 0 .13 0 0 0 .7 -.26'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Seigaiha (blue-and-white porcelain waves) for hero and poster grounds; use at low opacity. */
+  --mn-pattern-seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg stroke-width='1'%3E%3Cg transform='translate%280 -20%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2840 -20%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2820 -10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%28-20 -10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2860 -10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%280 0%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2840 0%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2820 10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%28-20 10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2860 10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%280 20%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2840 20%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2820 30%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%28-20 30%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2860 30%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%280 40%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2840 40%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }

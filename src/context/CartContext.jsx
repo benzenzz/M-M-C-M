@@ -55,7 +55,7 @@ export function CartProvider({ children }) {
   const [cart, setCart] = useState(initial.cart);
   const [reconciledNotice, setReconciledNotice] = useState(
     initial.reconciledCount > 0
-      ? 'Một số món minh họa không còn khả dụng đã được gỡ khỏi mâm trước đó.'
+      ? 'Một số món không còn khả dụng đã được gỡ khỏi mâm trước đó.'
       : ''
   );
   const [toastMessage, setToastMessage] = useState('');

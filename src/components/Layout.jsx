@@ -74,7 +74,7 @@ export function Header() {
             </nav>
           ) : (
             <span className={hs.checkoutNote}>
-              <DemoBadge text="Xác nhận đơn minh họa" subtle />
+              <DemoBadge text="Xác nhận đơn" subtle />
             </span>
           )}
 
@@ -93,7 +93,7 @@ export function Header() {
               type="button"
               className={hs.account}
               aria-label="Tài khoản"
-              onClick={() => showToast('Tài khoản và đăng nhập chưa có trong bản demo học thuật này.')}
+              onClick={() => showToast('Đăng nhập tài khoản sẽ sớm có trên MÂM NHÀ.')}
             >
               <Icon name="account" />
             </button>
@@ -153,28 +153,17 @@ export function Footer() {
           <BrandMark />
           <p className={styles.footerTagline}>Nhiều bếp góp vị, một Mâm kết nối.</p>
           <p className={styles.footerNotice}>
-            Bản dựng thử nghiệm (First Draft) phục vụ trình bày nhóm và rà soát định hướng sản phẩm.
-            Toàn bộ dữ liệu bếp, món ăn, giá và đơn hàng đều là <strong>dữ liệu minh họa</strong>,
-            không phát sinh thanh toán hoặc giao nhận thật.
+            Cơm trưa văn phòng nấu từ nhiều căn bếp nhà ở TP. HCM. Mỗi mâm một bếp, món nấu trong ngày.
           </p>
         </div>
 
         <div className={styles.footerLinksCol}>
-          <h3>Khám phá bản demo</h3>
+          <h3>Khám phá</h3>
           <ul>
             <li><Link to="/">Trang chủ</Link></li>
-            <li><Link to="/kham-pha">Khám phá thực đơn</Link></li>
-            <li><Link to="/kham-pha?view=kitchens">Danh sách căn bếp</Link></li>
+            <li><Link to="/kham-pha">Thực đơn hôm nay</Link></li>
+            <li><Link to="/kham-pha?view=kitchens">Các căn bếp</Link></li>
             <li><Link to="/gio-hang">Mâm của tôi</Link></li>
-          </ul>
-        </div>
-
-        <div className={styles.footerLinksCol}>
-          <h3>Phạm vi thử nghiệm</h3>
-          <ul>
-            <li>1 giỏ hàng = 1 căn bếp</li>
-            <li>Phí giao hàng: Chưa xác định trong bản demo</li>
-            <li>Xác nhận đơn mô phỏng tại trình duyệt</li>
           </ul>
         </div>
       </div>
@@ -182,9 +171,9 @@ export function Footer() {
         <p>
           Nguồn ảnh (Wikimedia Commons): mâm cơm, Hoangkid, CC BY-SA 4.0 · cá kho tộ, Charles Haynes, CC BY-SA 2.0 ·
           thịt kho trứng, Baoothersks, CC BY-SA 4.0 · sườn, Blemo25, CC BY-SA 4.0 · 13 ảnh món còn lại, Phương Huy, CC
-          BY-SA 4.0 / CC0 / phạm vi công cộng. Ảnh minh họa loại món, không phải món của các bếp trong bản demo.
+          BY-SA 4.0 / CC0 / phạm vi công cộng.
         </p>
-        <p>© 2026 MÂM NHÀ · Nhóm 2 TMĐT · Prototype First Draft (Không sử dụng cho giao dịch thương mại thật)</p>
+        <p>© 2026 MÂM NHÀ</p>
       </div>
     </footer>
   );

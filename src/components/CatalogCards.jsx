@@ -16,12 +16,10 @@ export function KitchenCard({ kitchen }) {
         <Link to={`/bep/${kitchen.id}`}>{kitchen.name}</Link>
       </h3>
       <p className={s.sub}>{kitchen.cuisineStyle}</p>
-      <p className={s.meta}>
-        {kitchen.areaLabel} · {dishes.length} món
-      </p>
+      <p className={s.meta}>{dishes.length} món trong thực đơn</p>
       <p className={s.desc}>{kitchen.summary}</p>
       <div className={s.foot}>
-        <span className={s.note}>Bếp minh họa</span>
+        <span className={s.note}>{kitchen.areaLabel}</span>
         <Link className={s.visit} to={`/bep/${kitchen.id}`} aria-label={`Ghé ${kitchen.name}`}>
           Ghé bếp <span aria-hidden="true">→</span>
         </Link>
@@ -52,7 +50,7 @@ export function DishCard({ product, onAdd, hideKitchenLink = false, highlight = 
       ) : (
         <p className={s.sub}>{product.description}</p>
       )}
-      <p className={s.meta}>{category?.label ?? 'Món minh họa'} · giá minh họa</p>
+      <p className={s.meta}>{category?.label ?? 'Món nhà'}</p>
       <div className={s.foot}>
         <strong className={s.price}>{money(product.priceVnd)}</strong>
         <button

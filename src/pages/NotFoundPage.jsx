@@ -6,7 +6,7 @@ export function NotFoundPage() {
     <section className={styles.page}>
       <EmptyState
         title="Không tìm thấy nội dung này."
-        description="Đường dẫn bạn truy cập không tồn tại hoặc mã bếp/món ăn không nằm trong bộ dữ liệu minh họa."
+        description="Đường dẫn bạn truy cập không tồn tại hoặc món, bếp này đã ngừng bán."
         actionLabel="Về trang chủ"
         actionTo="/"
         secondaryLabel="Khám phá thực đơn"

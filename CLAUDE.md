@@ -23,7 +23,7 @@ Academic demo for midterm presentation — no real orders, payments, or delivery
 | Turmeric Yellow | `#F2B544` |
 | Heading font | `Lora` 600/700 |
 | Body font | `Be Vietnam Pro` 400/500/600/700 |
-| Border radius | 8px / 12px / 18px / 999px (pill) |
+| Border radius | 4px / 8px / 12px, pill token = 6px (Asian-minimal, no big rounding) |
 
 All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 
@@ -58,7 +58,7 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 ## Design & UX Rules
 
 - Never use AI-generated food images presented as real photography.
-- All demo data must be clearly labelled as illustrative.
+- Public-facing copy: no "minh họa", "demo", "draft", "mô phỏng" labels (owner decision 2026-12-09). Keep Wikimedia photo credits in the footer (licence).
 - Respect `prefers-reduced-motion` — no forced animations.
 - Hover effects only inside `@media (hover: hover) and (pointer: fine)`.
 - Touch targets minimum 44px.
@@ -66,7 +66,7 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 - Use native `<dialog>` for modals (showModal/close, Escape, backdrop click).
 - Focus-visible outline: Turmeric Yellow `#F2B544`.
 - Checkout collects illustrative name/phone/address only — no payment fields.
-- Delivery fee always shows "Chưa xác định trong bản demo".
+- Delivery fee shows "Báo khi bếp nhận đơn" (`DEMO_DELIVERY_FEE_TEXT`).
 
 ## Commands
 
@@ -88,7 +88,9 @@ Build base path: `/M-M-C-M/` (GitHub Pages).
 
 ## Confirmed Decisions
 
-- Hero: marketplace-led layout with "Chiếc Mâm Kết Nối" illustration + 2 CTAs.
+- Visual direction: Asian minimalism (rice-paper ground, Lora + Be Vietnam Pro, seigaiha waves, red seal, lacquer tray).
+- Home hero (`HomeHero.jsx`): fits one screen; kitchen picker (circular plates) swaps the kitchen's tray in place, no arrows.
+- Home menu: dishes hung as framed paintings on a wall. Discovery hero: vintage food-poster print; filter panel is not sticky.
 - Fictional kitchen names (not real restaurants) for public demo.
 - Simulated checkout with 4 illustrative fields + explicit no-submit notice.
 - SVG vector illustrations as image placeholders.

@@ -2,9 +2,13 @@ import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { categories, getKitchen, kitchens, products } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
-import { DemoBadge, EmptyState } from '../components/DesignSystem';
+import { EmptyState } from '../components/DesignSystem';
+import { DISH_PHOTOS } from '../components/DishVisual';
+// Wikimedia Commons, credits in the footer.
+import trayPhoto from '../assets/food/hero-mam-com-tray.jpg';
 import { DishCard, KitchenCard } from '../components/CatalogCards';
 import styles from '../styles/App.module.css';
+import d from '../styles/Discovery.module.css';
 
 const SORT_OPTIONS = [
   { id: 'default', label: 'Sắp xếp: Mặc định' },
@@ -77,39 +81,39 @@ export function DiscoveryPage() {
 
   return (
     <section className={styles.page} aria-labelledby="discovery-heading">
-      <div className={styles.pageIntro}>
-        <h1 id="discovery-heading">
-          {view === 'kitchens'
-            ? 'Ghé thăm các căn bếp minh họa'
-            : 'Tìm món cho mâm hôm nay'}
-        </h1>
-        <p className={styles.lead}>
-          Toàn bộ tên bếp, món ăn, giá tham khảo và trạng thái đều là dữ liệu minh họa cho bản thử nghiệm.
-        </p>
-        <div className={styles.pageMetaRow}>
-          <DemoBadge />
+      <div className={d.hero}>
+        <div className={d.heroCopy}>
+          <p className={d.eyebrow}>{view === 'kitchens' ? 'Các căn bếp' : 'Thực đơn hôm nay'}</p>
+          <h1 id="discovery-heading" className={d.title}>
+            {view === 'kitchens' ? 'Mỗi căn bếp, một vị nhà' : 'Tìm món cho mâm hôm nay'}
+          </h1>
+          <p className={d.lead}>
+            {view === 'kitchens'
+              ? `${kitchens.length} căn bếp nhà ở TP. HCM. Ghé hồ sơ từng bếp để xem thực đơn và cách nấu.`
+              : `${products.filter((p) => p.isAvailable).length} món nấu trong ngày từ ${kitchens.length} căn bếp. Lọc theo mâm, theo bếp, hoặc tìm theo tên món.`}
+          </p>
+          <div className={styles.viewTabs} role="tablist" aria-label="Chế độ xem khám phá">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === 'dishes'}
+              className={view === 'dishes' ? styles.viewTabActive : styles.viewTab}
+              onClick={() => updateParams({ view: 'dishes' })}
+            >
+              Khám phá món ({products.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === 'kitchens'}
+              className={view === 'kitchens' ? styles.viewTabActive : styles.viewTab}
+              onClick={() => updateParams({ view: 'kitchens' })}
+            >
+              Các căn bếp ({kitchens.length})
+            </button>
+          </div>
         </div>
-
-        <div className={styles.viewTabs} role="tablist" aria-label="Chế độ xem khám phá">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'dishes'}
-            className={view === 'dishes' ? styles.viewTabActive : styles.viewTab}
-            onClick={() => updateParams({ view: 'dishes' })}
-          >
-            Khám phá món ({products.length})
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'kitchens'}
-            className={view === 'kitchens' ? styles.viewTabActive : styles.viewTab}
-            onClick={() => updateParams({ view: 'kitchens' })}
-          >
-            Các căn bếp ({kitchens.length})
-          </button>
-        </div>
+        <Poster view={view} />
       </div>
 
       {view === 'kitchens' ? (
@@ -140,7 +144,7 @@ export function DiscoveryPage() {
 
           <div className={styles.resultSummaryRow}>
             <p>
-              Hiển thị <strong>{filteredKitchens.length}</strong> / {kitchens.length} căn bếp minh họa
+              Hiển thị <strong>{filteredKitchens.length}</strong> / {kitchens.length} căn bếp
             </p>
             <button
               type="button"
@@ -160,7 +164,7 @@ export function DiscoveryPage() {
           ) : (
             <EmptyState
               title="Chưa tìm thấy căn bếp phù hợp."
-              description="Thử từ khóa khác hoặc quay lại xem toàn bộ 5 căn bếp minh họa."
+              description="Thử từ khóa khác hoặc quay lại xem toàn bộ 5 căn bếp."
               actionLabel="Xem tất cả căn bếp"
               onAction={() => updateParams({ q: '' })}
             />
@@ -255,7 +259,7 @@ export function DiscoveryPage() {
 
           <div className={styles.resultSummaryRow} aria-live="polite">
             <p>
-              Hiển thị <strong>{filteredDishes.length}</strong> / {products.length} món minh họa
+              Hiển thị <strong>{filteredDishes.length}</strong> / {products.length} món
               {kitchenFilter !== 'all' && (
                 <> · Đang lọc từ <strong>{getKitchen(kitchenFilter)?.name}</strong></>
               )}
@@ -296,5 +300,32 @@ export function DiscoveryPage() {
 
       {dialog}
     </section>
+  );
+}
+
+/** Vintage food-poster print for the page hero, in the house palette. Decorative: the h1 carries the meaning. */
+function Poster({ view }) {
+  const kitchensView = view === 'kitchens';
+  return (
+    <figure className={d.posterFrame} aria-hidden="true">
+      <div className={d.poster}>
+        <div className={d.posterHead}>
+          <span className={d.posterTitle}>{kitchensView ? 'Bếp Nhà' : 'Cơm Nhà'}</span>
+          <span className={d.posterSub}>{kitchensView ? 'Năm căn bếp · một mâm' : 'Mâm cơm trưa văn phòng'}</span>
+        </div>
+        <span className={d.posterYear}>2026</span>
+        <div className={d.posterArt}>
+          <img src={kitchensView ? DISH_PHOTOS['thit-kho-trung-demo'].src : trayPhoto} alt="" loading="eager" decoding="async" />
+        </div>
+        <div className={d.posterFoot}>
+          <span>Nấu tại Sài Gòn</span>
+          <small>
+            {kitchens.length} căn bếp
+            <br />
+            {products.length} món
+          </small>
+        </div>
+      </div>
+    </figure>
   );
 }

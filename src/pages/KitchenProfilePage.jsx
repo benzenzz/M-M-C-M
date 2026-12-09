@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getCategory, getKitchen, getProductsForKitchen } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
-import { Breadcrumbs, DemoBadge, EmptyState } from '../components/DesignSystem';
+import { Breadcrumbs, EmptyState } from '../components/DesignSystem';
 import { DishCard } from '../components/CatalogCards';
 import { DishStage } from '../components/DishVisual';
 import { NotFoundPage } from './NotFoundPage';
@@ -55,15 +55,12 @@ export function KitchenProfilePage() {
       <div className={styles.kitchenHero}>
         <DishStage
           product={allKitchenDishes.find((p) => p.isAvailable) ?? allKitchenDishes[0]}
-          caption="Món tiêu biểu của bếp · hình minh họa"
+          caption="Món tiêu biểu của bếp"
         />
 
         <div className={styles.kitchenHeroInfo}>
           <h1 id="kitchen-heading">{kitchen.name}</h1>
           <p className={styles.kitchenStyleLarge}>{kitchen.cuisineStyle}</p>
-          <div className={styles.pageMetaRow}>
-            <DemoBadge />
-          </div>
           <p className={styles.lead}>{kitchen.summary}</p>
 
           <div className={styles.kitchenStoryBox}>
@@ -77,12 +74,12 @@ export function KitchenProfilePage() {
               <dd>{kitchen.areaLabel}</dd>
             </div>
             <div>
-              <dt>Số món minh họa</dt>
+              <dt>Số món</dt>
               <dd>{allKitchenDishes.length} món</dd>
             </div>
             <div>
               <dt>Quy tắc đặt món</dt>
-              <dd>1 mâm / 1 căn bếp trong bản demo</dd>
+              <dd>1 mâm / 1 căn bếp</dd>
             </div>
           </dl>
 
@@ -136,7 +133,7 @@ export function KitchenProfilePage() {
         ) : (
           <EmptyState
             title="Chưa có món trong nhóm lọc này."
-            description="Hãy chọn lại mục Tất cả để xem toàn bộ thực đơn minh họa của căn bếp."
+            description="Hãy chọn lại mục Tất cả để xem toàn bộ thực đơn của căn bếp."
             actionLabel="Xem tất cả món của bếp"
             onAction={() => setSelectedCategory('all')}
           />

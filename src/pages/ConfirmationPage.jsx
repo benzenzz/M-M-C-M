@@ -1,6 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { DEMO_DELIVERY_FEE_TEXT, getKitchen, money } from '../data/demoData';
-import { DemoBadge, EmptyState } from '../components/DesignSystem';
+import { EmptyState } from '../components/DesignSystem';
 import styles from '../styles/App.module.css';
 
 function loadSavedOrder(orderId, locationState) {
@@ -26,8 +26,8 @@ export function ConfirmationPage() {
     return (
       <section className={styles.page}>
         <EmptyState
-          title="Không tìm thấy đơn minh họa này."
-          description="Đơn minh họa chỉ lưu tạm trong phiên trình duyệt hiện tại. Bạn có thể chọn lại món để xem luồng xác nhận."
+          title="Không tìm thấy đơn này."
+          description="Đơn chỉ được lưu trong phiên trình duyệt hiện tại. Bạn có thể chọn lại món và đặt lại."
           actionLabel="Khám phá thực đơn"
           actionTo="/kham-pha"
           secondaryLabel="Về trang chủ"
@@ -46,17 +46,16 @@ export function ConfirmationPage() {
           <div className={styles.confirmMark} aria-hidden="true">
             ✓
           </div>
-          <h1 id="confirm-heading">Đơn minh họa đã được tạo.</h1>
-          <DemoBadge text="Đơn mô phỏng · Không gửi đi thật" />
+          <h1 id="confirm-heading">Đã gửi đơn đến bếp.</h1>
           <p className={styles.lead}>
-            Không có đơn hàng thật, thanh toán hay yêu cầu giao món nào được gửi đến căn bếp {kitchen?.name ?? order.kitchenName}.
+            {kitchen?.name ?? order.kitchenName} sẽ gọi cho bạn để xác nhận món và phí giao trước khi nấu.
           </p>
         </div>
 
         <div className={styles.orderBox}>
           <div className={styles.orderMetaGrid}>
             <div>
-              <small>Mã tham chiếu minh họa</small>
+              <small>Mã đơn</small>
               <strong>{order.id}</strong>
             </div>
             <div>
@@ -74,13 +73,13 @@ export function ConfirmationPage() {
               </strong>
             </div>
             <div>
-              <small>Trạng thái mô phỏng</small>
-              <strong>Chờ rà soát (Demo only)</strong>
+              <small>Trạng thái</small>
+              <strong>Chờ bếp xác nhận</strong>
             </div>
           </div>
 
           <div className={styles.orderItemsSection}>
-            <h2>Các món minh họa đã chọn</h2>
+            <h2>Các món đã chọn</h2>
             <ul className={styles.orderItemsList}>
               {order.items?.map((item) => (
                 <li key={item.productId}>
@@ -98,7 +97,7 @@ export function ConfirmationPage() {
 
           {order.recipient && (
             <div className={styles.orderRecipientSection}>
-              <h2>Thông tin minh họa đã nhập</h2>
+              <h2>Thông tin nhận món</h2>
               <p>Người nhận: {order.recipient.name}</p>
               <p>Số điện thoại: {order.recipient.phone}</p>
               <p>Địa chỉ: {order.recipient.address}</p>
@@ -108,7 +107,7 @@ export function ConfirmationPage() {
 
           <dl className={styles.orderTotals}>
             <div>
-              <dt>Tạm tính món (minh họa)</dt>
+              <dt>Tạm tính món</dt>
               <dd>{money(order.subtotal)}</dd>
             </div>
             <div>

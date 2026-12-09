@@ -8,7 +8,7 @@ import {
   money,
 } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
-import { AvailabilityBadge, Breadcrumbs, DemoBadge } from '../components/DesignSystem';
+import { AvailabilityBadge, Breadcrumbs } from '../components/DesignSystem';
 import { DishCard } from '../components/CatalogCards';
 import { DishStage } from '../components/DishVisual';
 import { NotFoundPage } from './NotFoundPage';
@@ -73,7 +73,6 @@ export function ProductDetailPage() {
           <h1 id="product-heading">{product.name}</h1>
 
           <div className={styles.pageMetaRow}>
-            <DemoBadge />
             <AvailabilityBadge isAvailable={product.isAvailable} />
           </div>
 
@@ -88,14 +87,11 @@ export function ProductDetailPage() {
 
           <div className={styles.detailPriceBlock}>
             <p className={styles.detailPrice}>{money(product.priceVnd)}</p>
-            <span>Giá tham khảo minh họa / phần</span>
+            <span>/ phần</span>
           </div>
 
           <p className={styles.lead}>{product.description}</p>
 
-          <p className={styles.microcopy}>
-            Giá, mô tả và tình trạng món dùng để minh họa trải nghiệm đặt món. Bản demo không tự suy định lượng gram, thông số dinh dưỡng hoặc thành phần dị ứng.
-          </p>
 
           {product.isAvailable ? (
             <div className={styles.detailForm}>
@@ -125,7 +121,7 @@ export function ProductDetailPage() {
                 <textarea
                   value={note}
                   onChange={(event) => setNote(event.target.value)}
-                  placeholder="Ví dụ: ít cay, tách riêng nước sốt (chỉ lưu cục bộ trong bản demo)"
+                  placeholder="Ví dụ: ít cay, tách riêng nước sốt"
                   maxLength={240}
                 />
               </label>
@@ -143,7 +139,7 @@ export function ProductDetailPage() {
             </div>
           ) : (
             <div className={styles.unavailableBox} role="status">
-              <strong>Món minh họa này hiện tạm hết.</strong>
+              <strong>Món này hiện tạm hết.</strong>
               <p>
                 Bạn có thể chọn các món khác từ {kitchen?.name ?? 'căn bếp này'} hoặc quay lại trang khám phá.
               </p>

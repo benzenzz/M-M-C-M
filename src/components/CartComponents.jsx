@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { DEMO_DELIVERY_FEE_TEXT, getKitchen, getProduct, money } from '../data/demoData';
 import { useCart } from '../context/CartContext';
-import { ConfirmDialog, DemoBadge } from './DesignSystem';
+import { ConfirmDialog } from './DesignSystem';
 import { DishVisual } from './DishVisual';
 import styles from '../styles/App.module.css';
 
@@ -35,9 +35,8 @@ export function CartSummary({ checkout = false }) {
   const { activeKitchen, itemCount, subtotal } = useCart();
 
   return (
-    <aside className={styles.summary} aria-label={checkout ? 'Tóm tắt đơn minh họa' : 'Tóm tắt mâm'}>
-      <DemoBadge />
-      <h2>{checkout ? 'Tóm tắt đơn minh họa' : 'Mâm của tôi'}</h2>
+    <aside className={styles.summary} aria-label={checkout ? 'Tóm tắt đơn' : 'Tóm tắt mâm'}>
+      <h2>{checkout ? 'Tóm tắt đơn' : 'Mâm của tôi'}</h2>
       {activeKitchen && (
         <p className={styles.summaryKitchen}>
           Thuộc căn bếp: <Link to={`/bep/${activeKitchen.id}`}>{activeKitchen.name}</Link>
@@ -49,7 +48,7 @@ export function CartSummary({ checkout = false }) {
           <dd>{itemCount} phần</dd>
         </div>
         <div>
-          <dt>Tạm tính món (demo)</dt>
+          <dt>Tạm tính món</dt>
           <dd>{money(subtotal)}</dd>
         </div>
         <div>
@@ -58,7 +57,7 @@ export function CartSummary({ checkout = false }) {
         </div>
       </dl>
       <p className={styles.summaryNote}>
-        Bản prototype không tính phí vận chuyển, không tích hợp cổng thanh toán và không gửi đơn đến bếp thật.
+        Bếp gọi xác nhận món và phí giao trước khi nấu. Thanh toán khi nhận món.
       </p>
     </aside>
   );
@@ -87,7 +86,7 @@ export function CartLines() {
                     <h3>{product.name}</h3>
                   </Link>
                   <p className={styles.cartLineMeta}>
-                    {money(product.priceVnd)} / phần, từ {kitchen?.name} (minh họa)
+                    {money(product.priceVnd)} / phần, từ {kitchen?.name}
                   </p>
                 </div>
                 <strong className={styles.cartLinePrice}>{money(lineTotal)}</strong>
@@ -95,7 +94,7 @@ export function CartLines() {
 
               {item.note && (
                 <p className={styles.cartLineNote}>
-                  <span>Ghi chú minh họa:</span> {item.note}
+                  <span>Ghi chú:</span> {item.note}
                 </p>
               )}
 

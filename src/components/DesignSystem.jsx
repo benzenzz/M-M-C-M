@@ -4,6 +4,7 @@ import { DEMO_BADGE_TEXT } from '../data/demoData';
 import styles from '../styles/App.module.css';
 
 export function DemoBadge({ text = DEMO_BADGE_TEXT, subtle = false }) {
+  if (!text) return null;
   return (
     <span className={`${styles.demoBadge} ${subtle ? styles.demoBadgeSubtle : ''}`}>
       {text}
@@ -14,7 +15,7 @@ export function DemoBadge({ text = DEMO_BADGE_TEXT, subtle = false }) {
 export function AvailabilityBadge({ isAvailable }) {
   return (
     <span className={`${styles.statusBadge} ${isAvailable ? styles.statusAvailable : styles.statusUnavailable}`}>
-      {isAvailable ? 'Sẵn sàng (demo)' : 'Tạm hết'}
+      {isAvailable ? 'Đang mở bán' : 'Tạm hết'}
     </span>
   );
 }

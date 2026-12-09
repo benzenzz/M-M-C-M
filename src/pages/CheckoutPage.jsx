@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { getProduct, money } from '../data/demoData';
 import { useCart } from '../context/CartContext';
-import { DemoBadge } from '../components/DesignSystem';
 import { CartSummary } from '../components/CartComponents';
 import styles from '../styles/App.module.css';
 
@@ -20,16 +19,16 @@ export function CheckoutPage() {
   const validateField = (fieldName, value) => {
     const trimmed = value.trim();
     if (fieldName === 'name') {
-      return trimmed ? '' : 'Vui lòng nhập tên người nhận minh họa.';
+      return trimmed ? '' : 'Vui lòng nhập tên người nhận.';
     }
     if (fieldName === 'phone') {
       const normalized = trimmed.replace(/[\s.-]/g, '');
       return /^0\d{8,10}$/.test(normalized)
         ? ''
-        : 'Nhập số điện thoại minh họa gồm 9–11 chữ số bắt đầu bằng 0.';
+        : 'Nhập số điện thoại gồm 9–11 chữ số bắt đầu bằng 0.';
     }
     if (fieldName === 'address') {
-      return trimmed ? '' : 'Vui lòng nhập địa chỉ minh họa.';
+      return trimmed ? '' : 'Vui lòng nhập địa chỉ nhận món.';
     }
     return '';
   };
@@ -76,9 +75,9 @@ export function CheckoutPage() {
       .filter(Boolean);
 
     const order = {
-      id: `DEMO-${Date.now().toString().slice(-6)}`,
+      id: `MN-${Date.now().toString().slice(-6)}`,
       kitchenId: cart.kitchenId,
-      kitchenName: activeKitchen?.name ?? 'Căn bếp minh họa',
+      kitchenName: activeKitchen?.name ?? 'Căn bếp',
       items: orderItems,
       recipient: {
         name: form.name.trim(),
@@ -105,24 +104,21 @@ export function CheckoutPage() {
 
   return (
     <section className={styles.page} aria-labelledby="checkout-heading">
-      <nav className={styles.checkoutSteps} aria-label="Tiến trình xác nhận đơn minh họa">
+      <nav className={styles.checkoutSteps} aria-label="Tiến trình xác nhận đơn">
         <Link to="/gio-hang">1. Mâm của tôi</Link>
         <span aria-hidden="true">→</span>
         <span aria-current="step" className={styles.checkoutStepCurrent}>
-          2. Thông tin minh họa
+          2. Thông tin nhận món
         </span>
         <span aria-hidden="true">→</span>
-        <span>3. Xác nhận mô phỏng</span>
+        <span>3. Xác nhận đơn</span>
       </nav>
 
       <div className={styles.pageIntro}>
-        <h1 id="checkout-heading">Xác nhận đơn minh họa</h1>
+        <h1 id="checkout-heading">Xác nhận đơn</h1>
         <p className={styles.lead}>
-          Biểu mẫu mô phỏng trên trình duyệt. Không thanh toán, không gửi đến bếp thật.
+          Để lại thông tin nhận món, bếp sẽ gọi xác nhận trước khi nấu. Thanh toán khi nhận món.
         </p>
-        <div className={styles.pageMetaRow}>
-          <DemoBadge />
-        </div>
       </div>
 
       <div className={styles.checkoutLayout}>
@@ -141,7 +137,7 @@ export function CheckoutPage() {
 
           <div className={styles.formField}>
             <label htmlFor="recipient-name">
-              Tên người nhận minh họa <span className={styles.requiredMark}>*</span>
+              Tên người nhận <span className={styles.requiredMark}>*</span>
             </label>
             <input
               id="recipient-name"
@@ -163,7 +159,7 @@ export function CheckoutPage() {
 
           <div className={styles.formField}>
             <label htmlFor="recipient-phone">
-              Số điện thoại minh họa <span className={styles.requiredMark}>*</span>
+              Số điện thoại <span className={styles.requiredMark}>*</span>
             </label>
             <input
               id="recipient-phone"
@@ -186,7 +182,7 @@ export function CheckoutPage() {
 
           <div className={styles.formField}>
             <label htmlFor="recipient-address">
-              Địa chỉ minh họa <span className={styles.requiredMark}>*</span>
+              Địa chỉ nhận món <span className={styles.requiredMark}>*</span>
             </label>
             <input
               id="recipient-address"
@@ -207,12 +203,12 @@ export function CheckoutPage() {
           </div>
 
           <div className={styles.formField}>
-            <label htmlFor="recipient-note">Ghi chú minh họa (tùy chọn)</label>
+            <label htmlFor="recipient-note">Ghi chú cho bếp (tùy chọn)</label>
             <textarea
               id="recipient-note"
               value={form.note}
               onChange={(e) => handleFieldChange('note', e.target.value)}
-              placeholder="Ví dụ: Gửi quầy lễ tân tầng trệt (chỉ dùng hiển thị trên trang xác nhận demo)"
+              placeholder="Ví dụ: Gửi quầy lễ tân tầng trệt "
               maxLength={240}
             />
           </div>
@@ -222,7 +218,7 @@ export function CheckoutPage() {
               ← Quay lại mâm
             </Link>
             <button type="submit" className={styles.primaryButton}>
-              Xác nhận đơn minh họa
+              Gửi đơn đến bếp
             </button>
           </div>
         </form>
