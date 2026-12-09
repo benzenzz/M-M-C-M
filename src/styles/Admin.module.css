@@ -1,0 +1,216 @@
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-8);
+  border-bottom: 0.0625rem solid var(--color-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-bottom: 0.1875rem solid transparent;
+  background: none;
+  color: var(--color-brown-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--color-brick-red);
+  color: var(--color-deep-brown);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    color: var(--color-deep-brown);
+  }
+}
+
+.count {
+  min-width: 1.5rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-turmeric-soft);
+  color: var(--color-deep-brown);
+  font-size: var(--mn-text-small);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.panel > :is(ul, div, p) + h2 {
+  margin-top: var(--space-8);
+}
+
+.scroll {
+  overflow-x: auto;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-porcelain);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--mn-text-small);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 0.0625rem solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table thead th {
+  background-color: var(--color-rice-cream);
+  color: var(--color-brown-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.status::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.warn { color: var(--color-brick-red-hover); }
+.info { color: var(--color-deep-brown); }
+.ok { color: var(--color-vegetable-green); }
+.off { color: var(--color-brown-muted); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.filters label {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--mn-text-small);
+  font-weight: 600;
+}
+
+.filters select {
+  min-height: 2.75rem;
+  min-width: 12rem;
+  padding: 0 var(--space-4);
+  border: 0.09375rem solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-porcelain);
+  font: inherit;
+}
+
+.todo,
+.cards {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-porcelain);
+}
+
+.cards {
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+}
+
+.cards li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-porcelain);
+}
+
+.cards p {
+  margin: 0;
+}
+
+.cardHead,
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cardFoot {
+  margin-top: var(--space-2);
+}
+
+.meta {
+  color: var(--color-brown-muted);
+  font-size: var(--mn-text-small);
+}
+
+.muted {
+  opacity: 0.7;
+}
+
+/* text-link actions keep a 44px touch target */
+.todo button,
+.cards button,
+.table button {
+  min-height: 2.75rem;
+}
+
+@media (max-width: 767px) {
+  .tabs {
+    flex-wrap: wrap;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

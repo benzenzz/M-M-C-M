@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { appendLog, TICKETS_LOG } from '../data/localLog';
 import { useAccount } from '../context/AccountContext';
 import styles from '../styles/App.module.css';
 import a from '../styles/Account.module.css';
@@ -51,7 +52,9 @@ export function SupportPage() {
       document.getElementById(next.phone ? 'support-phone' : 'support-message')?.focus();
       return;
     }
-    setTicket({ id: `HT-${Date.now().toString().slice(-5)}`, phone: form.phone.trim() });
+    const id = `HT-${Date.now().toString().slice(-5)}`;
+    appendLog(TICKETS_LOG, { id, topic: form.topic, orderId: form.orderId.trim(), phone: form.phone.trim(), message: form.message.trim(), createdAt: new Date().toLocaleString('vi-VN') });
+    setTicket({ id, phone: form.phone.trim() });
   };
 
   return (

@@ -16,6 +16,7 @@ import { SellerDashboardPage } from './pages/SellerDashboardPage';
 import { SellerSignupPage } from './pages/SellerSignupPage';
 import { WeeklyComboPage } from './pages/WeeklyComboPage';
 import { AccountPage } from './pages/AccountPage';
+import { AdminPage } from './pages/AdminPage';
 import { SupportPage } from './pages/SupportPage';
 import { BrandDefs } from './components/BrandArt';
 import styles from './styles/App.module.css';
@@ -62,6 +63,7 @@ export default function App() {
               <Route path="/mo-bep" element={<SellerSignupPage />} />
               <Route path="/tai-khoan" element={<AccountPage />} />
               <Route path="/ho-tro" element={<SupportPage />} />
+              <Route path="/quan-tri" element={<AdminPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>

@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import {
   PAYMENT_METHODS, VOUCHERS, getProduct, money, voucherBlocker, voucherDiscount, xuEarned, xuUsable,
 } from '../data/demoData';
+import { appendLog, ORDERS_LOG } from '../data/localLog';
 import { useAccount } from '../context/AccountContext';
 import { useCart } from '../context/CartContext';
 import { CartSummary } from '../components/CartComponents';
@@ -146,6 +147,7 @@ export function CheckoutPage() {
     } catch {
       /* Proceed even if sessionStorage is restricted */
     }
+    appendLog(ORDERS_LOG, order);
     if (account) recordOrder(order, spentXu, earnedXu);
     setOrderCreated(true);
     clearCart();

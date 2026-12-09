@@ -1,0 +1,467 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
+import { SEED_REVIEWS, VOUCHERS, getKitchen, getProductsForKitchen, kitchens, money, products } from '../data/demoData';
+import { ORDERS_LOG, TICKETS_LOG, readLog } from '../data/localLog';
+import { ConfirmDialog } from '../components/DesignSystem';
+import styles from '../styles/App.module.css';
+import s from '../styles/Seller.module.css';
+import ad from '../styles/Admin.module.css';
+
+// shortcut: admin changes are kept in page state only and do not change the storefront; wire to an API when a backend exists.
+
+const ORDER_STATUS = {
+  new: { label: 'Chờ bếp nhận', tone: 'warn' },
+  cooking: { label: 'Đang nấu', tone: 'info' },
+  shipping: { label: 'Đang giao', tone: 'info' },
+  done: { label: 'Đã giao', tone: 'ok' },
+  cancelled: { label: 'Đã huỷ', tone: 'off' },
+};
+
+const CUSTOMERS = ['Chị Lan', 'Anh Minh', 'Chị Thảo', 'Phòng Kế toán', 'Anh Quân', 'Chị Hà', 'Anh Tuấn', 'Chị Vy'];
+const SEED_STATUS = ['new', 'cooking', 'shipping', 'done', 'done', 'new', 'cooking', 'done', 'shipping', 'done', 'new', 'done'];
+
+function seedOrders() {
+  return SEED_STATUS.map((status, i) => {
+    const kitchen = kitchens[i % kitchens.length];
+    const dishes = getProductsForKitchen(kitchen.id);
+    const qty = (i % 3) + 1;
+    return {
+      id: `MN-${1040 - i}`,
+      kitchenId: kitchen.id,
+      customer: CUSTOMERS[i % CUSTOMERS.length],
+      time: `${10 + (i % 3)}:${i % 2 ? '30' : '15'}`,
+      total: dishes[i % dishes.length].priceVnd * qty,
+      status,
+    };
+  });
+}
+
+function loggedOrders() {
+  return readLog(ORDERS_LOG).map((o) => ({
+    id: o.id,
+    kitchenId: o.kitchenId,
+    customer: o.recipient?.name || 'Khách',
+    time: o.schedule ? `${o.schedule.date} · ${o.schedule.slot}` : String(o.createdAt ?? '').split(' ')[0],
+    total: Number(o.total ?? o.subtotal) || 0,
+    status: 'new',
+  }));
+}
+
+const SEED_APPLICATIONS = [
+  { id: 'app-1', name: 'Bếp Cô Ba', area: 'Quận 10 · TP. HCM', style: 'Cơm nhà miền Tây', phone: '0903 112 233' },
+  { id: 'app-2', name: 'Bếp Nhà Sen', area: 'Bình Thạnh · TP. HCM', style: 'Món chay thanh đạm', phone: '0938 445 566' },
+];
+
+const SEED_TICKETS = [
+  { id: 'HT-10231', topic: 'Đơn hàng đang giao', orderId: 'MN-1038', phone: '0901 234 567', message: 'Đã quá giờ hẹn 15 phút mà chưa thấy shipper gọi.', createdAt: 'Hôm nay 11:52' },
+  { id: 'HT-10228', topic: 'Thanh toán, Mâm Xu, voucher', orderId: '', phone: '0987 654 321', message: 'Đơn trước không thấy cộng xu vào tài khoản.', createdAt: 'Hôm qua 13:05', resolved: true },
+];
+
+function readReviews() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('mam-nha-reviews-v1'));
+    return [...(Array.isArray(saved) ? saved.filter((x) => x && typeof x.text === 'string') : []), ...SEED_REVIEWS];
+  } catch {
+    // unreadable storage: show only the built-in reviews
+    return SEED_REVIEWS;
+  }
+}
+
+const TABS = [
+  ['overview', 'Tổng quan'],
+  ['orders', 'Đơn hàng'],
+  ['kitchens', 'Bếp'],
+  ['dishes', 'Món'],
+  ['reviews', 'Đánh giá'],
+  ['tickets', 'Hỗ trợ'],
+  ['vouchers', 'Voucher'],
+];
+
+function Status({ tone, children }) {
+  return <span className={`${ad.status} ${ad[tone]}`}>{children}</span>;
+}
+
+function Switch({ on, label, onLabel, offLabel, onToggle }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} aria-label={label} className={s.switch} onClick={onToggle}>
+      <span className={s.switchTrack} aria-hidden="true" />
+      <span className={s.switchLabel}>{on ? onLabel : offLabel}</span>
+    </button>
+  );
+}
+
+export function AdminPage() {
+  const { showToast } = useCart();
+  const [tab, setTab] = useState('overview');
+  const [orders, setOrders] = useState(() => [...loggedOrders(), ...seedOrders()]);
+  const [orderFilter, setOrderFilter] = useState({ kitchen: 'all', status: 'all' });
+  const [paused, setPaused] = useState({});
+  const [applications, setApplications] = useState(SEED_APPLICATIONS);
+  const [hiddenDishes, setHiddenDishes] = useState(() => Object.fromEntries(products.filter((p) => !p.isAvailable).map((p) => [p.id, true])));
+  const [dishKitchen, setDishKitchen] = useState('all');
+  const [reviews] = useState(readReviews);
+  const [hiddenReviews, setHiddenReviews] = useState({});
+  const [tickets, setTickets] = useState(() => [...readLog(TICKETS_LOG), ...SEED_TICKETS]);
+  const [vouchersOff, setVouchersOff] = useState({});
+  const [confirm, setConfirm] = useState(null);
+
+  const live = orders.filter((o) => o.status !== 'cancelled');
+  const gmv = live.reduce((sum, o) => sum + o.total, 0);
+  const waiting = orders.filter((o) => o.status === 'new').length;
+  const openTickets = tickets.filter((t) => !t.resolved).length;
+  const openKitchens = kitchens.filter((k) => !paused[k.id]).length;
+  const kitchenName = (id) => getKitchen(id)?.name ?? 'Bếp khác';
+
+  const shownOrders = orders.filter(
+    (o) => (orderFilter.kitchen === 'all' || o.kitchenId === orderFilter.kitchen) && (orderFilter.status === 'all' || o.status === orderFilter.status),
+  );
+
+  const ratingOf = (productId) => {
+    const list = reviews.filter((r, i) => r.productId === productId && !hiddenReviews[i]);
+    return list.length ? (list.reduce((sum, r) => sum + r.rating, 0) / list.length).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '';
+  };
+
+  const toggle = (setter, id, message) => {
+    setter((map) => ({ ...map, [id]: !map[id] }));
+    showToast(message);
+  };
+
+  const askCancel = (order) =>
+    setConfirm({
+      title: `Huỷ đơn ${order.id}?`,
+      description: `${kitchenName(order.kitchenId)} và khách sẽ được báo đơn đã huỷ. Không hoàn tác được.`,
+      confirmLabel: 'Huỷ đơn',
+      cancelLabel: 'Giữ đơn',
+      run: () => {
+        setOrders((list) => list.map((o) => (o.id === order.id ? { ...o, status: 'cancelled' } : o)));
+        showToast(`Đã huỷ đơn ${order.id}.`);
+      },
+    });
+
+  const askReject = (app) =>
+    setConfirm({
+      title: `Từ chối ${app.name}?`,
+      description: 'Bếp sẽ nhận tin nhắn báo hồ sơ chưa được duyệt. Không hoàn tác được.',
+      confirmLabel: 'Từ chối hồ sơ',
+      cancelLabel: 'Giữ hồ sơ',
+      run: () => {
+        setApplications((list) => list.filter((a) => a.id !== app.id));
+        showToast(`Đã từ chối hồ sơ ${app.name}.`);
+      },
+    });
+
+  const approve = (app) => {
+    setApplications((list) => list.filter((a) => a.id !== app.id));
+    showToast(`Đã duyệt ${app.name}. Bếp được báo để lên thực đơn.`);
+  };
+
+  const onTabKey = (event) => {
+    const i = TABS.findIndex(([id]) => id === tab);
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = TABS[(i + step + TABS.length) % TABS.length][0];
+    setTab(next);
+    document.getElementById(`tab-${next}`)?.focus();
+  };
+
+  return (
+    <div className={`${styles.page} ${s.page}`}>
+      <header className={s.top}>
+        <div>
+          <p className={s.eyebrow}>Quản trị MÂM NHÀ · Hôm nay</p>
+          <h1 className={s.title}>Toàn sàn</h1>
+          <p className={s.subtitle}>{kitchens.length} bếp · {products.length} món · {orders.length} đơn</p>
+        </div>
+      </header>
+
+      <div role="tablist" aria-label="Khu vực quản trị" className={ad.tabs} onKeyDown={onTabKey}>
+        {TABS.map(([id, label]) => (
+          <button
+            key={id}
+            id={`tab-${id}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            aria-controls="admin-panel"
+            tabIndex={tab === id ? 0 : -1}
+            className={ad.tab}
+            onClick={() => setTab(id)}
+          >
+            {label}
+            {id === 'orders' && waiting > 0 && <span className={ad.count}>{waiting}</span>}
+            {id === 'kitchens' && applications.length > 0 && <span className={ad.count}>{applications.length}</span>}
+            {id === 'tickets' && openTickets > 0 && <span className={ad.count}>{openTickets}</span>}
+          </button>
+        ))}
+      </div>
+
+      <div id="admin-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className={ad.panel}>
+        {tab === 'overview' && (
+          <>
+            <dl className={s.stats}>
+              <div className={s.statLead}>
+                <dt>Doanh thu</dt>
+                <dd>{money(gmv)}</dd>
+              </div>
+              <div>
+                <dt>Đơn hôm nay</dt>
+                <dd>{live.length} đơn</dd>
+              </div>
+              <div>
+                <dt>Bếp đang bán</dt>
+                <dd>{openKitchens}/{kitchens.length}</dd>
+              </div>
+              <div>
+                <dt>Hỗ trợ mới</dt>
+                <dd>{openTickets}</dd>
+              </div>
+            </dl>
+            <h2 className={s.sectionTitle}>Cần xử lý</h2>
+            <ul className={ad.todo}>
+              <li>
+                <span>{waiting} đơn chờ bếp nhận</span>
+                <button type="button" className={styles.textLinkBtn} onClick={() => { setOrderFilter({ kitchen: 'all', status: 'new' }); setTab('orders'); }}>Xem đơn</button>
+              </li>
+              <li>
+                <span>{applications.length} bếp chờ duyệt</span>
+                <button type="button" className={styles.textLinkBtn} onClick={() => setTab('kitchens')}>Duyệt bếp</button>
+              </li>
+              <li>
+                <span>{openTickets} yêu cầu hỗ trợ chưa xử lý</span>
+                <button type="button" className={styles.textLinkBtn} onClick={() => setTab('tickets')}>Xem yêu cầu</button>
+              </li>
+            </ul>
+            <h2 className={s.sectionTitle}>Doanh thu theo bếp</h2>
+            <div className={ad.scroll}>
+              <table className={ad.table}>
+                <thead>
+                  <tr><th scope="col">Bếp</th><th scope="col" className={ad.num}>Đơn</th><th scope="col" className={ad.num}>Doanh thu</th></tr>
+                </thead>
+                <tbody>
+                  {kitchens.map((k) => {
+                    const mine = live.filter((o) => o.kitchenId === k.id);
+                    return (
+                      <tr key={k.id}>
+                        <th scope="row">{k.name}</th>
+                        <td className={ad.num}>{mine.length}</td>
+                        <td className={ad.num}>{money(mine.reduce((sum, o) => sum + o.total, 0))}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        {tab === 'orders' && (
+          <>
+            <div className={ad.filters}>
+              <label>
+                Bếp
+                <select value={orderFilter.kitchen} onChange={(e) => setOrderFilter((f) => ({ ...f, kitchen: e.target.value }))}>
+                  <option value="all">Tất cả bếp</option>
+                  {kitchens.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
+                </select>
+              </label>
+              <label>
+                Trạng thái
+                <select value={orderFilter.status} onChange={(e) => setOrderFilter((f) => ({ ...f, status: e.target.value }))}>
+                  <option value="all">Tất cả trạng thái</option>
+                  {Object.entries(ORDER_STATUS).map(([id, st]) => <option key={id} value={id}>{st.label}</option>)}
+                </select>
+              </label>
+            </div>
+            {shownOrders.length === 0 ? (
+              <p className={s.empty}>Không có đơn nào khớp bộ lọc.</p>
+            ) : (
+              <div className={ad.scroll}>
+                <table className={ad.table}>
+                  <thead>
+                    <tr>
+                      <th scope="col">Mã đơn</th><th scope="col">Bếp</th><th scope="col">Khách</th><th scope="col">Giờ giao</th>
+                      <th scope="col" className={ad.num}>Tổng</th><th scope="col">Trạng thái</th><th scope="col"><span className={styles.visuallyHidden}>Thao tác</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {shownOrders.map((o) => (
+                      <tr key={o.id}>
+                        <th scope="row">{o.id}</th>
+                        <td>{kitchenName(o.kitchenId)}</td>
+                        <td>{o.customer}</td>
+                        <td>{o.time}</td>
+                        <td className={ad.num}>{money(o.total)}</td>
+                        <td><Status tone={ORDER_STATUS[o.status].tone}>{ORDER_STATUS[o.status].label}</Status></td>
+                        <td>
+                          {o.status !== 'done' && o.status !== 'cancelled' && (
+                            <button type="button" className={`${styles.textLinkBtn} ${s.rejectLink}`} onClick={() => askCancel(o)}>Huỷ đơn</button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
+        )}
+
+        {tab === 'kitchens' && (
+          <>
+            <h2 className={s.sectionTitle}>Hồ sơ chờ duyệt</h2>
+            {applications.length === 0 ? (
+              <p className={s.empty}>Không còn hồ sơ nào chờ duyệt.</p>
+            ) : (
+              <ul className={ad.todo}>
+                {applications.map((app) => (
+                  <li key={app.id}>
+                    <span><strong>{app.name}</strong> · {app.style} · {app.area} · {app.phone}</span>
+                    <span className={s.actions}>
+                      <button type="button" className={`${styles.textLinkBtn} ${s.rejectLink}`} onClick={() => askReject(app)}>Từ chối</button>
+                      <button type="button" className={styles.smallButton} onClick={() => approve(app)}>Duyệt bếp</button>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <h2 className={s.sectionTitle}>Bếp trên sàn</h2>
+            <div className={ad.scroll}>
+              <table className={ad.table}>
+                <thead>
+                  <tr><th scope="col">Bếp</th><th scope="col">Khu vực</th><th scope="col" className={ad.num}>Món</th><th scope="col">Bán hàng</th></tr>
+                </thead>
+                <tbody>
+                  {kitchens.map((k) => (
+                    <tr key={k.id}>
+                      <th scope="row"><Link to={`/bep/${k.id}`}>{k.name}</Link></th>
+                      <td>{k.areaLabel}</td>
+                      <td className={ad.num}>{getProductsForKitchen(k.id).length}</td>
+                      <td>
+                        <Switch on={!paused[k.id]} label={`${k.name}: đang bán`} onLabel="Đang bán" offLabel="Tạm dừng"
+                          onToggle={() => toggle(setPaused, k.id, paused[k.id] ? `${k.name} đã mở bán lại.` : `${k.name} đã tạm dừng nhận đơn.`)} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        {tab === 'dishes' && (
+          <>
+            <div className={ad.filters}>
+              <label>
+                Bếp
+                <select value={dishKitchen} onChange={(e) => setDishKitchen(e.target.value)}>
+                  <option value="all">Tất cả bếp</option>
+                  {kitchens.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
+                </select>
+              </label>
+            </div>
+            <div className={ad.scroll}>
+              <table className={ad.table}>
+                <thead>
+                  <tr><th scope="col">Món</th><th scope="col">Bếp</th><th scope="col" className={ad.num}>Giá</th><th scope="col" className={ad.num}>Đánh giá</th><th scope="col">Hiển thị</th></tr>
+                </thead>
+                <tbody>
+                  {products.filter((p) => dishKitchen === 'all' || p.kitchenId === dishKitchen).map((p) => (
+                    <tr key={p.id}>
+                      <th scope="row"><Link to={`/mon/${p.id}`}>{p.name}</Link></th>
+                      <td>{kitchenName(p.kitchenId)}</td>
+                      <td className={ad.num}>{money(p.priceVnd)}</td>
+                      <td className={ad.num}>{ratingOf(p.id) ? `${ratingOf(p.id)} ★` : 'Chưa có'}</td>
+                      <td>
+                        <Switch on={!hiddenDishes[p.id]} label={`${p.name}: hiển thị`} onLabel="Hiển thị" offLabel="Đã ẩn"
+                          onToggle={() => toggle(setHiddenDishes, p.id, hiddenDishes[p.id] ? `${p.name} đã hiển thị lại.` : `Đã ẩn ${p.name}.`)} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        {tab === 'reviews' && (
+          <ul className={ad.cards}>
+            {reviews.map((r, i) => (
+              <li key={`${r.productId}-${r.author}-${r.date}-${i}`} className={hiddenReviews[i] ? ad.muted : ''}>
+                <div className={ad.cardHead}>
+                  <strong>{r.author}</strong>
+                  <span aria-label={`${r.rating} trên 5 sao`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span>
+                </div>
+                <p className={ad.meta}>{products.find((p) => p.id === r.productId)?.name ?? 'Món đã gỡ'} · {r.date}</p>
+                <p>{r.text}</p>
+                <div className={ad.cardFoot}>
+                  {hiddenReviews[i] && <Status tone="off">Đã ẩn</Status>}
+                  <button type="button" className={styles.textLinkBtn}
+                    onClick={() => toggle(setHiddenReviews, i, hiddenReviews[i] ? `Đã hiện lại đánh giá của ${r.author}.` : `Đã ẩn đánh giá của ${r.author}.`)}>
+                    {hiddenReviews[i] ? 'Hiện lại' : 'Ẩn đánh giá'}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {tab === 'tickets' && (
+          <ul className={ad.cards}>
+            {tickets.map((t) => (
+              <li key={t.id} className={t.resolved ? ad.muted : ''}>
+                <div className={ad.cardHead}>
+                  <strong>{t.id} · {t.topic}</strong>
+                  <Status tone={t.resolved ? 'ok' : 'warn'}>{t.resolved ? 'Đã xử lý' : 'Mới'}</Status>
+                </div>
+                <p className={ad.meta}>{t.createdAt} · {t.phone}{t.orderId ? ` · Đơn ${t.orderId}` : ''}</p>
+                <p>{t.message}</p>
+                {!t.resolved && (
+                  <div className={ad.cardFoot}>
+                    <button type="button" className={styles.smallButton}
+                      onClick={() => { setTickets((list) => list.map((x) => (x.id === t.id ? { ...x, resolved: true } : x))); showToast(`Đã xử lý ${t.id}.`); }}>
+                      Đánh dấu đã xử lý
+                    </button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {tab === 'vouchers' && (
+          <div className={ad.scroll}>
+            <table className={ad.table}>
+              <thead>
+                <tr><th scope="col">Mã</th><th scope="col">Điều kiện</th><th scope="col">Trạng thái</th></tr>
+              </thead>
+              <tbody>
+                {VOUCHERS.map((v) => (
+                  <tr key={v.code}>
+                    <th scope="row">{v.code}</th>
+                    <td>{v.label}</td>
+                    <td>
+                      <Switch on={!vouchersOff[v.code]} label={`${v.code}: đang chạy`} onLabel="Đang chạy" offLabel="Đã dừng"
+                        onToggle={() => toggle(setVouchersOff, v.code, vouchersOff[v.code] ? `${v.code} chạy lại.` : `Đã dừng ${v.code}.`)} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <ConfirmDialog
+        open={Boolean(confirm)}
+        title={confirm?.title ?? ''}
+        description={confirm?.description}
+        confirmLabel={confirm?.confirmLabel}
+        cancelLabel={confirm?.cancelLabel}
+        danger
+        onConfirm={() => { confirm.run(); setConfirm(null); }}
+        onCancel={() => setConfirm(null)}
+      />
+    </div>
+  );
+}
