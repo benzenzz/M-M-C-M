@@ -131,6 +131,9 @@ export function Header() {
             >
               Mâm của tôi ({itemCount})
             </Link>
+            <Link to="/mo-bep" className={location.pathname === '/mo-bep' ? hs.mobileLinkActive : hs.mobileLink}>
+              Mở bếp trên MÂM NHÀ
+            </Link>
           </nav>
         )}
       </header>
@@ -138,7 +141,7 @@ export function Header() {
       <ToastBanner
         message={toastMessage}
         onDismiss={dismissToast}
-        actionTo={location.pathname !== '/gio-hang' && itemCount > 0 ? '/gio-hang' : undefined}
+        actionTo={!['/gio-hang', '/bep-quan-ly'].includes(location.pathname) && itemCount > 0 ? '/gio-hang' : undefined}
         actionLabel="Xem mâm"
       />
     </>
@@ -164,6 +167,8 @@ export function Footer() {
             <li><Link to="/kham-pha">Thực đơn hôm nay</Link></li>
             <li><Link to="/kham-pha?view=kitchens">Các căn bếp</Link></li>
             <li><Link to="/gio-hang">Mâm của tôi</Link></li>
+            <li><Link to="/mo-bep">Mở bếp trên MÂM NHÀ</Link></li>
+            <li><Link to="/bep-quan-ly">Dành cho bếp: quản lý đơn</Link></li>
           </ul>
         </div>
       </div>

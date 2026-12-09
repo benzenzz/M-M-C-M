@@ -1,0 +1,299 @@
+.page {
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-16);
+}
+
+.intro {
+  max-width: 40rem;
+  margin-bottom: var(--space-8);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--color-brick-red-hover);
+  font-size: var(--mn-text-small);
+  font-weight: 700;
+}
+
+.title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--mn-text-h1);
+  line-height: var(--mn-leading-heading);
+  letter-spacing: var(--mn-track-heading);
+}
+
+/* How opening a kitchen works: three numbered steps */
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.stepsRow {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.steps li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.steps b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0.09375rem solid var(--color-brick-red);
+  border-radius: 50%;
+  color: var(--color-brick-red-hover);
+  font-family: var(--font-heading);
+}
+
+.steps strong {
+  display: block;
+}
+
+.steps span {
+  color: var(--color-brown-muted);
+  font-size: var(--mn-text-small);
+}
+
+.stepDone b {
+  border-color: var(--color-vegetable-green);
+  background-color: var(--color-vegetable-green);
+  color: var(--color-porcelain);
+}
+
+/* Form sections */
+.group {
+  display: grid;
+  gap: 1.125rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group + .group {
+  padding-top: var(--space-6);
+  border-top: 0.0625rem solid var(--color-border);
+}
+
+.group legend {
+  float: left; /* lets the legend join the grid gap instead of sitting on the border */
+  width: 100%;
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-brown-muted);
+  font-size: var(--mn-text-small);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start; /* an error under one field must not stretch its neighbour */
+  gap: var(--space-4);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.select {
+  width: 100%;
+  min-height: 2.975rem; /* matches the 47.6px text inputs of .formField */
+  padding: 0 0.75rem;
+  border: 0.09375rem solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-porcelain);
+  color: var(--color-deep-brown);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.select[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 0.09375rem solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-porcelain);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:has(input:checked) {
+  border-color: var(--color-brick-red);
+  background-color: var(--color-brick-red-soft);
+}
+
+.chip input,
+.check input {
+  width: 1.125rem;
+  height: 1.125rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--color-brick-red);
+}
+
+.check {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-height: 2.75rem;
+  padding: var(--space-2) 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  margin-top: 0.2rem;
+}
+
+/* Live preview of the kitchen's listing */
+.preview,
+.terms {
+  padding: var(--space-5);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-porcelain);
+}
+
+.preview {
+  border-top: 0.25rem solid var(--color-brick-red);
+}
+
+.previewLabel {
+  margin: 0 0 var(--space-3);
+  color: var(--color-brown-muted);
+  font-size: var(--mn-text-small);
+}
+
+.previewName {
+  margin: 0;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.previewMeta,
+.previewStyle {
+  margin: var(--space-1) 0 0;
+  color: var(--color-brown-muted);
+}
+
+.previewStyle {
+  color: var(--color-deep-brown);
+  font-style: italic;
+}
+
+.previewTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.previewTags li {
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-rice-cream-deep);
+  font-size: var(--mn-text-small);
+}
+
+.previewDish {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 0.0625rem dashed var(--color-border-strong);
+}
+
+.previewDish strong {
+  color: var(--color-brick-red-hover);
+  font-variant-numeric: tabular-nums;
+}
+
+.terms h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.125rem;
+}
+
+.terms ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-brown-subtle);
+}
+
+.terms li + li {
+  margin-top: var(--space-1);
+}
+
+/* Sent state */
+.done {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.doneTitle {
+  margin: 0 0 var(--space-3);
+  font-size: var(--mn-text-h2, 2rem);
+  line-height: var(--mn-leading-heading);
+  outline: none;
+}
+
+.done .steps {
+  margin-top: var(--space-8);
+}
+
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 1023px) {
+  .stepsRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-top: var(--space-6);
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+  }
+
+  .doneActions > * {
+    width: 100%;
+  }
+}
