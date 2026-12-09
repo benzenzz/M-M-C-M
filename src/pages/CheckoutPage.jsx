@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { getProduct, money } from '../data/demoData';
+import {
+  PAYMENT_METHODS, VOUCHERS, getProduct, money, voucherBlocker, voucherDiscount, xuEarned, xuUsable,
+} from '../data/demoData';
+import { useAccount } from '../context/AccountContext';
 import { useCart } from '../context/CartContext';
 import { CartSummary } from '../components/CartComponents';
 import styles from '../styles/App.module.css';
@@ -16,9 +19,11 @@ const viDate = (iso) => iso.split('-').reverse().join('/');
 
 export function CheckoutPage() {
   const { cart, activeKitchen, subtotal, clearCart } = useCart();
+  const { account, recordOrder } = useAccount();
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    name: '', phone: '', address: '', note: '',
+    name: account?.name ?? '', phone: account?.phone ?? '', address: '', note: '',
+    payment: 'cash', voucher: '', useXu: false,
     when: 'now', date: '', slot: LUNCH_SLOTS[2],
     isGroup: false, groupName: '', groupSize: '5',
   });
@@ -26,6 +31,15 @@ export function CheckoutPage() {
   const [orderCreated, setOrderCreated] = useState(false);
   const hasCombo = cart.items.some((item) => getProduct(item.productId)?.days);
   const scheduled = hasCombo || form.when === 'later';
+  const groupSize = form.isGroup ? Number(form.groupSize) || 0 : 1;
+  const voucher = VOUCHERS.find((v) => v.code === form.voucher);
+  const discount = voucherDiscount(voucher, subtotal, groupSize);
+  const afterVoucher = subtotal - discount;
+  const usableXu = account ? xuUsable(account.xu, afterVoucher) : 0;
+  const spentXu = form.useXu ? usableXu : 0;
+  const total = afterVoucher - spentXu;
+  const earnedXu = xuEarned(total);
+  const payment = PAYMENT_METHODS.find((m) => m.id === form.payment);
 
   if (!cart.items.length && !orderCreated) {
     return <Navigate to="/gio-hang" replace />;
@@ -111,6 +125,11 @@ export function CheckoutPage() {
         note: form.note.trim(),
       },
       subtotal,
+      payment: payment.label,
+      voucher: discount ? { code: voucher.code, discount } : null,
+      spentXu,
+      total,
+      earnedXu: account ? earnedXu : 0,
       schedule: scheduled
         ? { date: viDate(form.date), slot: form.slot, weekly: hasCombo }
         : null,
@@ -118,6 +137,7 @@ export function CheckoutPage() {
         ? { name: form.groupName.trim(), size: Number(form.groupSize) }
         : null,
       createdAt: new Date().toLocaleString('vi-VN'),
+      createdTs: Date.now(),
       sourceType: 'demo',
     };
 
@@ -126,6 +146,7 @@ export function CheckoutPage() {
     } catch {
       /* Proceed even if sessionStorage is restricted */
     }
+    if (account) recordOrder(order, spentXu, earnedXu);
     setOrderCreated(true);
     clearCart();
     navigate(`/don-minh-hoa/${order.id}`, { state: { order } });
@@ -148,7 +169,7 @@ export function CheckoutPage() {
       <div className={styles.pageIntro}>
         <h1 id="checkout-heading">Xác nhận đơn</h1>
         <p className={styles.lead}>
-          Để lại thông tin nhận món, bếp sẽ gọi xác nhận trước khi nấu. Thanh toán khi nhận món.
+          Để lại thông tin nhận món, bếp sẽ gọi xác nhận trước khi nấu. Không cần nhập thông tin thẻ.
         </p>
       </div>
 
@@ -318,11 +339,76 @@ export function CheckoutPage() {
                 </div>
                 {!errors.groupSize && Number(form.groupSize) >= 2 && (
                   <p className={c.hint}>
-                    Chia đều: khoảng {money(Math.ceil(subtotal / Number(form.groupSize) / 1000) * 1000)} / người (chưa gồm phí giao).
+                    Chia đều: khoảng {money(Math.ceil(total / Number(form.groupSize) / 1000) * 1000)} / người (chưa gồm phí giao).
                   </p>
                 )}
               </>
             )}
+          </fieldset>
+
+          <fieldset className={c.group}>
+            <legend>Thanh toán</legend>
+            <div className={c.optionRow}>
+              {PAYMENT_METHODS.map((m) => (
+                <label key={m.id}>
+                  <input type="radio" name="payment" checked={form.payment === m.id} onChange={() => handleFieldChange('payment', m.id)} />
+                  {m.label}
+                </label>
+              ))}
+            </div>
+            <p className={c.hint}>{payment.hint}</p>
+          </fieldset>
+
+          <fieldset className={c.group}>
+            <legend>Voucher và Mâm Xu</legend>
+            <div className={c.optionList}>
+              <label>
+                <input type="radio" name="voucher" checked={!form.voucher} onChange={() => handleFieldChange('voucher', '')} />
+                <span>Không dùng voucher</span>
+              </label>
+              {VOUCHERS.map((v) => {
+                const blocker = voucherBlocker(v, subtotal, groupSize);
+                return (
+                  <label key={v.code} className={blocker ? c.blocked : undefined}>
+                    <input
+                      type="radio"
+                      name="voucher"
+                      checked={form.voucher === v.code}
+                      disabled={Boolean(blocker) && form.voucher !== v.code}
+                      onChange={() => handleFieldChange('voucher', v.code)}
+                    />
+                    <span>
+                      <strong>{v.code}</strong> · {v.label}
+                      {blocker && <small>{blocker}</small>}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+            {account ? (
+              <div className={c.optionRow}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={form.useXu && usableXu > 0}
+                    disabled={usableXu === 0}
+                    onChange={(e) => handleFieldChange('useXu', e.target.checked)}
+                  />
+                  Dùng {usableXu.toLocaleString('vi-VN')} xu (bạn có {account.xu.toLocaleString('vi-VN')} xu)
+                </label>
+              </div>
+            ) : (
+              <p className={c.hint}>
+                <Link to="/tai-khoan?tiep=/xac-nhan-don">Đăng nhập</Link> để dùng Mâm Xu và tích {earnedXu.toLocaleString('vi-VN')} xu cho đơn này. Bạn vẫn đặt được mà không cần đăng nhập.
+              </p>
+            )}
+            <dl className={c.totals} aria-live="polite">
+              <div><dt>Tạm tính món</dt><dd>{money(subtotal)}</dd></div>
+              {discount > 0 && <div><dt>Voucher {voucher.code}</dt><dd>−{money(discount)}</dd></div>}
+              {spentXu > 0 && <div><dt>Mâm Xu</dt><dd>−{money(spentXu)}</dd></div>}
+              <div className={c.grand}><dt>Cần thanh toán (chưa gồm phí giao)</dt><dd>{money(total)}</dd></div>
+              {account && <div><dt>Xu nhận sau đơn</dt><dd>+{earnedXu.toLocaleString('vi-VN')} xu</dd></div>}
+            </dl>
           </fieldset>
 
           <div className={styles.formField}>

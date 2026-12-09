@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
+import { AccountProvider } from './context/AccountContext';
 import { Footer, Header } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { DiscoveryPage } from './pages/DiscoveryPage';
@@ -14,6 +15,8 @@ import { BrandSystemPage } from './pages/BrandSystemPage';
 import { SellerDashboardPage } from './pages/SellerDashboardPage';
 import { SellerSignupPage } from './pages/SellerSignupPage';
 import { WeeklyComboPage } from './pages/WeeklyComboPage';
+import { AccountPage } from './pages/AccountPage';
+import { SupportPage } from './pages/SupportPage';
 import { BrandDefs } from './components/BrandArt';
 import styles from './styles/App.module.css';
 
@@ -29,6 +32,7 @@ export default function App() {
   return (
     <HashRouter>
       <ScrollToTop />
+      <AccountProvider>
       <CartProvider>
         <div className={styles.site}>
           <a
@@ -56,12 +60,15 @@ export default function App() {
               <Route path="/nhan-dien" element={<BrandSystemPage />} />
               <Route path="/bep-quan-ly" element={<SellerDashboardPage />} />
               <Route path="/mo-bep" element={<SellerSignupPage />} />
+              <Route path="/tai-khoan" element={<AccountPage />} />
+              <Route path="/ho-tro" element={<SupportPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
           <Footer />
         </div>
       </CartProvider>
+      </AccountProvider>
     </HashRouter>
   );
 }
