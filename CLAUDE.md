@@ -1,0 +1,113 @@
+# MÂM NHÀ — Project Instructions
+
+Vietnamese food marketplace prototype connecting office workers with multiple home-style kitchens.
+Academic demo for midterm presentation — no real orders, payments, or delivery.
+
+## Stack
+
+- Vite 8.4 + React 19 + react-router-dom 7 (HashRouter)
+- JavaScript with JSDoc type annotations
+- CSS Modules + CSS custom properties (`src/styles/tokens.css`)
+- Google Fonts: Lora (headings), Be Vietnam Pro (body)
+- No backend, database, or authentication
+
+## Brand Tokens
+
+| Token | Value |
+|---|---|
+| Rice Cream | `#FAF3E3` |
+| Porcelain White | `#FFFDF9` |
+| Brick Red | `#C8452F` |
+| Deep Brown | `#4A2E22` |
+| Vegetable Green | `#5E8C4A` |
+| Turmeric Yellow | `#F2B544` |
+| Heading font | `Lora` 600/700 |
+| Body font | `Be Vietnam Pro` 400/500/600/700 |
+| Border radius | 8px / 12px / 18px / 999px (pill) |
+
+All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
+
+## Routes
+
+| Path | Page | File |
+|---|---|---|
+| `/` | Trang chủ | `src/pages/HomePage.jsx` |
+| `/kham-pha` | Khám phá | `src/pages/DiscoveryPage.jsx` |
+| `/bep/:kitchenId` | Hồ sơ bếp | `src/pages/KitchenProfilePage.jsx` |
+| `/mon/:productId` | Chi tiết món | `src/pages/ProductDetailPage.jsx` |
+| `/gio-hang` | Giỏ hàng | `src/pages/CartPage.jsx` |
+| `/xac-nhan-don` | Checkout mô phỏng | `src/pages/CheckoutPage.jsx` |
+| `/don-minh-hoa/:orderId` | Xác nhận đơn | `src/pages/ConfirmationPage.jsx` |
+| `*` | 404 | `src/pages/NotFoundPage.jsx` |
+
+## Mock Data (`src/data/demoData.js`)
+
+- 5 fictional kitchens (Bếp Nắng, Bếp Xanh, Bếp Phố, Bếp Má Nấu, Bếp Quê Xứ Huế)
+- 16 demo dishes across 4 categories (Mâm Kho, Mâm Chiên & Rim, Mâm Rau & Chay, Mâm Canh)
+- 14 available + 2 unavailable (for testing)
+- All records have `sourceType: 'demo'` and `demoDisclosure` text
+
+## Cart Rules
+
+- One cart = one kitchen. Never mix kitchens silently.
+- Conflict dialog when adding from a different kitchen: "Giữ mâm hiện tại" / "Bắt đầu mâm mới".
+- Persisted in `localStorage` key `mam-nha-demo-cart-v1`.
+- Validated on load: drops invalid/unavailable items.
+- Max quantity per item: 99. Note max length: 240 chars.
+
+## Design & UX Rules
+
+- Never use AI-generated food images presented as real photography.
+- All demo data must be clearly labelled as illustrative.
+- Respect `prefers-reduced-motion` — no forced animations.
+- Hover effects only inside `@media (hover: hover) and (pointer: fine)`.
+- Touch targets minimum 44px.
+- Responsive breakpoints: ≤1023px (tablet), ≤767px (mobile).
+- Use native `<dialog>` for modals (showModal/close, Escape, backdrop click).
+- Focus-visible outline: Turmeric Yellow `#F2B544`.
+- Checkout collects illustrative name/phone/address only — no payment fields.
+- Delivery fee always shows "Chưa xác định trong bản demo".
+
+## Commands
+
+```
+npm run dev       # Vite dev server
+npm run build     # Production build → dist/
+npm run preview   # Preview production build
+```
+
+Build base path: `/M-M-C-M/` (GitHub Pages).
+
+## Architecture Rules
+
+- Do not migrate to Next.js or add a backend without explicit approval.
+- Do not add dependencies without approval.
+- Reuse existing components and patterns.
+- Keep CSS Modules convention — no Tailwind, no styled-components.
+- Keep HashRouter — required for GitHub Pages static hosting.
+
+## Confirmed Decisions
+
+- Hero: marketplace-led layout with "Chiếc Mâm Kết Nối" illustration + 2 CTAs.
+- Fictional kitchen names (not real restaurants) for public demo.
+- Simulated checkout with 4 illustrative fields + explicit no-submit notice.
+- SVG vector illustrations as image placeholders.
+
+## Pending Owner Decisions
+
+- Final hero direction approval (A/B/C options in `docs/phase-02-blueprint/06_HERO_DIRECTION_OPTIONS.md`)
+- Cart conflict wording final copy
+- Real photography asset handoff plan
+- P1/P2 scope (Mâm Theo Lịch, Mâm Chung, Voucher/Mâm Xu)
+
+## Documentation
+
+Detailed specs are in `docs/`:
+- `docs/phase-01-discovery/` — project brief, requirements, user journeys
+- `docs/phase-02-blueprint/` — architecture, UX specs, data model, cart spec, roadmap
+- `docs/implementation/` — status, QA report, asset gaps, owner decisions
+
+## Known Environment Issues
+
+- `git push` blocked by TLS certificate error (`SEC_E_UNTRUSTED_ROOT`) — needs network/certificate fix.
+- Chrome Remote Debugging not enabled — visual spacing tests pending.

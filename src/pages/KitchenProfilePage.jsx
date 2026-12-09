@@ -4,7 +4,7 @@ import { getCategory, getKitchen, getProductsForKitchen } from '../data/demoData
 import { useAddFlow } from '../hooks/useAddFlow';
 import { Breadcrumbs, DemoBadge, EmptyState } from '../components/DesignSystem';
 import { DishCard } from '../components/CatalogCards';
-import { FoodIllustration } from '../components/FoodIllustration';
+import { DishStage } from '../components/DishVisual';
 import { NotFoundPage } from './NotFoundPage';
 import styles from '../styles/App.module.css';
 
@@ -53,11 +53,9 @@ export function KitchenProfilePage() {
 
       {/* Kitchen-level identity (strictly distinct from dish list) */}
       <div className={styles.kitchenHero}>
-        <FoodIllustration
-          accent={kitchen.accent}
-          motif={kitchen.motif}
-          label={kitchen.imageAlt}
-          badgeText="Minh họa căn bếp"
+        <DishStage
+          product={allKitchenDishes.find((p) => p.isAvailable) ?? allKitchenDishes[0]}
+          caption="Món tiêu biểu của bếp · hình minh họa"
         />
 
         <div className={styles.kitchenHeroInfo}>

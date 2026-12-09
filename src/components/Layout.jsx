@@ -2,37 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { BrandMark } from './BrandMark';
+import { Icon } from './BrandIcons';
 import { DemoBadge, ToastBanner } from './DesignSystem';
 import styles from '../styles/App.module.css';
 import hs from '../styles/SiteHeader.module.css';
-
-const iconProps = {
-  width: 22,
-  height: 22,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.75,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-};
-const SearchIcon = () => (
-  <svg {...iconProps}><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
-);
-const UserIcon = () => (
-  <svg {...iconProps}><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></svg>
-);
-const TrayIcon = () => (
-  <svg {...iconProps}>
-    <ellipse cx="12" cy="15" rx="9" ry="4" />
-    <path d="M7.5 13.5c0-2.6 2-4.6 4.5-4.6s4.5 2 4.5 4.6" />
-    <path d="M12 8.9V7" />
-  </svg>
-);
-const MenuIcon = ({ open }) => (
-  <svg {...iconProps}>{open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
-);
 
 export function Header() {
   const { itemCount, activeKitchen, toastMessage, dismissToast, showToast } = useCart();
@@ -67,7 +40,7 @@ export function Header() {
       <label htmlFor={id} className={hs.visuallyHidden}>
         Tìm món hoặc căn bếp
       </label>
-      <SearchIcon />
+      <Icon name="search" />
       <input
         id={id}
         type="search"
@@ -112,7 +85,7 @@ export function Header() {
               to="/gio-hang"
               aria-label={`Mâm của tôi, hiện có ${itemCount} phần${activeKitchen ? ` từ ${activeKitchen.name}` : ''}`}
             >
-              <TrayIcon />
+              <Icon name="cart" />
               <span className={hs.cartLabel}>Mâm của tôi</span>
               <b className={hs.cartBadge}>{itemCount}</b>
             </Link>
@@ -122,7 +95,7 @@ export function Header() {
               aria-label="Tài khoản"
               onClick={() => showToast('Tài khoản và đăng nhập chưa có trong bản demo học thuật này.')}
             >
-              <UserIcon />
+              <Icon name="account" />
             </button>
             {!isCheckoutFlow && (
               <button
@@ -133,7 +106,7 @@ export function Header() {
                 aria-label={mobileMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
               >
-                <MenuIcon open={mobileMenuOpen} />
+                <Icon name={mobileMenuOpen ? 'close' : 'menu'} />
               </button>
             )}
           </div>
@@ -177,7 +150,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
         <div className={styles.footerBrandCol}>
-          <BrandMark inverted />
+          <BrandMark />
           <p className={styles.footerTagline}>Nhiều bếp góp vị, một Mâm kết nối.</p>
           <p className={styles.footerNotice}>
             Bản dựng thử nghiệm (First Draft) phục vụ trình bày nhóm và rà soát định hướng sản phẩm.
@@ -206,6 +179,11 @@ export function Footer() {
         </div>
       </div>
       <div className={styles.footerBottom}>
+        <p>
+          Nguồn ảnh (Wikimedia Commons): mâm cơm, Hoangkid, CC BY-SA 4.0 · cá kho tộ, Charles Haynes, CC BY-SA 2.0 ·
+          thịt kho trứng, Baoothersks, CC BY-SA 4.0 · sườn, Blemo25, CC BY-SA 4.0 · 13 ảnh món còn lại, Phương Huy, CC
+          BY-SA 4.0 / CC0 / phạm vi công cộng. Ảnh minh họa loại món, không phải món của các bếp trong bản demo.
+        </p>
         <p>© 2026 MÂM NHÀ · Nhóm 2 TMĐT · Prototype First Draft (Không sử dụng cho giao dịch thương mại thật)</p>
       </div>
     </footer>

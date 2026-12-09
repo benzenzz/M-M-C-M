@@ -1,0 +1,538 @@
+/* Homepage, ref layout: white ground, turmeric blobs behind round food, centred section heads with a pill label. */
+
+.visuallyHidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.section,
+.inner {
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(3rem, 6vw, 4rem);
+}
+
+.sectionTint {
+  padding-block: clamp(3rem, 6vw, 4rem);
+  background-color: var(--color-rice-cream-deep);
+}
+
+/* Pill label above headings */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 1rem;
+  padding: 0.375rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-porcelain);
+  border: 0.0625rem solid var(--color-border-strong);
+  color: var(--color-brick-red-hover);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.h2,
+.h2Left {
+  margin: 0;
+  font-size: var(--mn-text-h2);
+  font-weight: 800;
+  line-height: var(--mn-leading-heading);
+  letter-spacing: var(--mn-track-heading);
+}
+
+.h2 {
+  max-width: 28ch;
+}
+
+.body,
+.lead {
+  font-size: var(--mn-text-lead);
+  line-height: 1.7;
+  color: var(--color-brown-muted);
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+/* Buttons */
+.primary,
+.primaryDark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-turmeric-yellow);
+  color: var(--color-deep-brown);
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-spring);
+}
+
+.primaryDark {
+  background-color: var(--color-deep-brown);
+  color: var(--color-porcelain);
+}
+
+.primaryIcon {
+  display: grid;
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.primary:active,
+.primaryDark:active,
+.outline:active,
+.secondary:active {
+  transform: scale(0.98);
+}
+
+.secondary,
+.outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 0.09375rem solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-deep-brown);
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background-color: var(--color-turmeric-hover);
+  }
+
+  .primary:hover .primaryIcon,
+  .primaryDark:hover .primaryIcon {
+    transform: translateX(0.1875rem);
+  }
+
+  .secondary:hover,
+  .outline:hover {
+    border-color: var(--color-turmeric-yellow);
+  }
+}
+
+/* Soft turmeric shapes behind round food */
+.blob,
+.blobSoft {
+  position: absolute;
+  inset: 8% 4% 4% 10%;
+  border-radius: 58% 42% 46% 54% / 50% 58% 42% 50%;
+  background-color: var(--color-turmeric-yellow);
+}
+
+.blobSoft {
+  background-color: var(--color-turmeric-soft);
+}
+
+/* About */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.aboutArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.aboutMain {
+  position: relative;
+  width: min(100%, 26rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  outline: 0.75rem solid var(--color-porcelain);
+}
+
+.aboutSide {
+  position: absolute;
+  right: 6%;
+  bottom: 4%;
+  width: 32%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  outline: 0.5rem solid var(--color-porcelain);
+}
+
+.aboutCopy .body {
+  margin: 1.25rem 0 2rem;
+  max-width: 34rem;
+}
+
+/* Why */
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.featureIcon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.5rem;
+  background-color: var(--color-turmeric-soft);
+  color: var(--color-deep-brown);
+  transition: transform var(--duration-normal) var(--ease-spring), background-color var(--duration-normal) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .feature:hover .featureIcon {
+    transform: translateY(-0.25rem) rotate(-6deg);
+    background-color: var(--color-turmeric-yellow);
+  }
+}
+
+.feature h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.feature p {
+  margin: 0;
+  max-width: 20rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-brown-muted);
+}
+
+/* Menu */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: -1rem 0 1rem;
+}
+
+.tab,
+.tabActive {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-spring);
+}
+
+.tab {
+  background-color: transparent;
+  color: var(--color-brown-muted);
+  box-shadow: inset 0 0 0 0.0625rem var(--color-border-strong);
+}
+
+.tabActive {
+  background-color: var(--color-turmeric-yellow);
+  color: var(--color-deep-brown);
+}
+
+.tab:active,
+.tabActive:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    color: var(--color-deep-brown);
+  }
+}
+
+.menuGrid,
+.kitchenGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.menuGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kitchenGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.menuGrid > li,
+.kitchenGrid > li {
+  display: flex;
+}
+
+.menuGrid > li > *,
+.kitchenGrid > li > * {
+  flex: 1;
+}
+
+/* Kitchen voices */
+.voice {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.voiceArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 2.5rem;
+}
+
+.voiceArt > span {
+  position: relative;
+}
+
+.voiceCopy {
+  position: relative;
+  margin: 0;
+}
+
+.quoteMark {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--color-turmeric-yellow);
+}
+
+.voiceCopy blockquote {
+  margin: 0 0 1.5rem;
+}
+
+.voiceCopy blockquote p {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.7;
+  color: var(--color-deep-brown);
+}
+
+.voiceCopy figcaption {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.voiceCopy figcaption b {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.voiceCopy figcaption span {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-brick-red-hover);
+}
+
+.voiceCopy figcaption small {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-brown-muted);
+}
+
+.voiceNav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.roundBtn,
+.roundBtnOn {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--color-deep-brown);
+  transition: transform var(--duration-fast) var(--ease-spring), background-color var(--duration-fast) var(--ease-out);
+}
+
+.roundBtn {
+  border: 0.09375rem solid var(--color-border-strong);
+  background-color: transparent;
+}
+
+.roundBtnOn {
+  border: 0;
+  background-color: var(--color-turmeric-yellow);
+}
+
+.roundBtn:active,
+.roundBtnOn:active {
+  transform: scale(0.94);
+}
+
+.flip {
+  display: grid;
+  transform: scaleX(-1);
+}
+
+.counter {
+  min-width: 3rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brown-muted);
+}
+
+/* Closing CTA */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-turmeric-yellow);
+}
+
+.cta h2 {
+  margin: 0 0 0.5rem;
+  max-width: 24ch;
+  font-size: var(--mn-text-h2);
+  font-weight: 800;
+  line-height: var(--mn-leading-heading);
+}
+
+.cta p {
+  margin: 0;
+  font-size: var(--mn-text-lead);
+  color: var(--color-deep-brown);
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .about,
+  .voice {
+    grid-template-columns: 1fr;
+  }
+
+  .menuGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kitchenGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .voiceArt {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .features,
+  .menuGrid,
+  .kitchenGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutArt {
+    padding: 1rem;
+  }
+
+  .voiceArt {
+    padding: 0;
+  }
+
+  .voiceArt > span {
+    width: 100%;
+  }
+
+  .cta > a {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+
+/* Edge decor: big faint line drawings, a little under half of each peeking in from the page edge,
+   behind the content. Hidden on phones, where the text column is the full width. */
+.decorWrap {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.decorLeft,
+.decorRight {
+  position: absolute;
+  z-index: -1;
+  width: clamp(16rem, 24vw, 26rem);
+  opacity: 0.16;
+  pointer-events: none;
+  rotate: var(--turn);
+}
+
+.decorLeft {
+  left: 0;
+  translate: -55% 0;
+}
+
+.decorRight {
+  right: 0;
+  translate: 55% 0;
+}
+
+@media (max-width: 767px) {
+  .decorLeft,
+  .decorRight {
+    display: none;
+  }
+}

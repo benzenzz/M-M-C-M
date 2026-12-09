@@ -1,6 +1,5 @@
-/* Fraunces (headings) + Be Vietnam Pro (body), both with Vietnamese coverage.
-   Big Shoulders Display is kept only for sections not yet moved to v3. */
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Big+Shoulders+Display:wght@500;600;700&family=Eagle+Lake&display=swap');
+/* Nunito Sans: one family for headings and text, with a Vietnamese subset. */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;0,6..12,900;1,6..12,400&display=swap');
 
 *,
 *::before,
@@ -16,14 +15,10 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--color-deep-brown);
   background-color: var(--color-rice-cream);
-  /* Paper fibre: faint fractal grain over the whole sheet */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .10 0 0 0 0 .07 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
-  background-attachment: fixed;
   font-synthesis: none;
   overflow-x: clip;
 }
@@ -68,16 +63,16 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--color-brick-red);
-  outline-offset: 2px;
+  outline: 0.1875rem solid var(--focus-ring);
+  outline-offset: 0.1875rem;
 }
 
 .skipLink {
   position: absolute;
   z-index: 200;
-  top: -120px;
-  left: 16px;
-  padding: 12px 16px;
+  top: -7.5rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
   color: var(--color-porcelain);
   background: var(--color-deep-brown);
   border-radius: var(--radius-sm);
@@ -86,7 +81,19 @@ textarea:focus-visible,
 }
 
 .skipLink:focus {
-  top: 16px;
+  top: 1rem;
+}
+
+/* Scroll reveal (useReveal): only hides content once JS has opted in. --d staggers siblings. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition: opacity 0.7s var(--ease-out) var(--d, 0ms), transform 0.8s var(--ease-spring) var(--d, 0ms);
+  }
+
+  .can-reveal [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { DEMO_DELIVERY_FEE_TEXT, getKitchen, getProduct, money } from '../data/demoData';
 import { useCart } from '../context/CartContext';
 import { ConfirmDialog, DemoBadge } from './DesignSystem';
-import { FoodIllustration } from './FoodIllustration';
+import { DishVisual } from './DishVisual';
 import styles from '../styles/App.module.css';
 
 /**
@@ -78,13 +78,7 @@ export function CartLines() {
         return (
           <article className={styles.cartLine} key={item.productId}>
             <Link to={`/mon/${product.id}`} className={styles.cartLineThumb} aria-hidden="true" tabIndex={-1}>
-              <FoodIllustration
-                accent={kitchen?.accent}
-                motif={product.motif}
-                label={product.imageAlt}
-                ratio="1/1"
-                compact
-              />
+              <DishVisual product={product} size="sm" />
             </Link>
             <div className={styles.cartLineBody}>
               <div className={styles.cartLineTop}>

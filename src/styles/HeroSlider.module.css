@@ -1,0 +1,463 @@
+/* Homepage hero slider: a radial colour field per slide, a huge word behind a round plate photo,
+   the plate rolls in from the side on each step. Transform/opacity only; reduced motion just cross-fades. */
+
+.visuallyHidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.hero {
+  --ink-on: var(--color-porcelain);
+  --ease-roll: cubic-bezier(0.22, 1, 0.36, 1);
+  --plate: clamp(15rem, min(34vw, 56dvh), 30rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(36rem, calc(100dvh - 4.5rem), 50rem);
+  overflow: clip;
+  color: var(--ink-on);
+}
+
+/* The turmeric field is light: its text turns to ink (the big word stays white, it is decoration). */
+.hero[data-tone='light'] {
+  --ink-on: var(--color-deep-brown);
+}
+
+/* Colour fields: the centre glows, the edges deepen (where the text sits). */
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+
+.field[data-on] {
+  opacity: 1;
+}
+
+.toneMam {
+  background: var(--gradient-hero-mam);
+}
+
+.toneNang {
+  background: var(--gradient-hero-nang);
+}
+
+.toneXanh {
+  background: var(--gradient-hero-xanh);
+}
+
+.tonePho {
+  background: var(--gradient-hero-pho);
+}
+
+.toneMaNau {
+  background: var(--gradient-hero-ma-nau);
+}
+
+.toneHue {
+  background: var(--gradient-hero-hue);
+}
+
+/* Stage: the word, the plate and two side dishes, all centred */
+.stage {
+  position: relative;
+  min-height: clamp(22rem, 52vw, 34rem);
+  touch-action: pan-y;
+}
+
+.plateSet {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* The two words sit either side of the plate: the gap is the plate plus breathing room */
+.word {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  grid-template-columns: 1fr var(--plate) 1fr;
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  font-size: clamp(3rem, 8.5vw, 9rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--color-porcelain);
+  user-select: none;
+}
+
+.plate {
+  position: relative;
+  width: var(--plate);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: clamp(0.5rem, 1vw, 0.875rem) solid var(--color-porcelain);
+  /* The plate sits on the table: one soft contact shadow, like the product shots in the ref */
+  box-shadow: var(--shadow-plate);
+  filter: saturate(1.08) contrast(1.04);
+}
+
+.sideA,
+.sideB {
+  position: absolute;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0.375rem solid var(--color-porcelain);
+  box-shadow: var(--shadow-plate-sm);
+}
+
+.sideA {
+  width: clamp(4rem, 7.5vw, 7rem);
+  top: 8%;
+  left: 18%;
+}
+
+.sideB {
+  width: clamp(4.5rem, 9vw, 8.5rem);
+  bottom: 6%;
+  right: 16%;
+}
+
+.word > :first-child {
+  justify-self: end;
+}
+
+.word > :last-child {
+  grid-column: 3;
+  justify-self: start;
+}
+
+/* States: the active set rests; the others wait off-stage, rolled. */
+.plateSet .word,
+.plateSet .plate,
+.plateSet .sideA,
+.plateSet .sideB {
+  opacity: 0;
+}
+
+.plateSet[data-state='on'] .word,
+.plateSet[data-state='on'] .plate,
+.plateSet[data-state='on'] .sideA,
+.plateSet[data-state='on'] .sideB {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plateSet .word {
+    transition:
+      opacity 500ms var(--ease-out),
+      transform 900ms var(--ease-roll);
+  }
+
+  .plateSet .plate {
+    transition:
+      opacity 500ms var(--ease-out),
+      transform 1000ms var(--ease-roll);
+  }
+
+  .plateSet .sideA,
+  .plateSet .sideB {
+    transition:
+      opacity 500ms var(--ease-out) 150ms,
+      transform 1100ms var(--ease-roll) 120ms;
+  }
+
+  .plateSet[data-state='after'] .plate {
+    transform: translateX(45%) rotate(140deg) scale(0.9);
+  }
+
+  .plateSet[data-state='before'] .plate {
+    transform: translateX(-45%) rotate(-140deg) scale(0.9);
+  }
+
+  /* The word only breathes (no travel), so nothing leaves the frame */
+  .plateSet[data-state='after'] .word,
+  .plateSet[data-state='before'] .word {
+    transform: scale(0.94);
+  }
+
+  .plateSet[data-state='after'] .sideA,
+  .plateSet[data-state='after'] .sideB {
+    transform: translateX(60%) rotate(90deg);
+  }
+
+  .plateSet[data-state='before'] .sideA,
+  .plateSet[data-state='before'] .sideB {
+    transform: translateX(-60%) rotate(-90deg);
+  }
+
+}
+
+
+/* Bottom bar: copy left, controls right */
+.bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 0 var(--gutter) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.copy {
+  max-width: 30rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy > * {
+    animation: rise 600ms var(--ease-out) both;
+  }
+
+  .copy > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .copy > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  .copy > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  .copy > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.kicker {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: inherit;
+}
+
+.text {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-porcelain);
+  color: var(--color-deep-brown);
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out);
+}
+
+.cta:active {
+  transform: scale(0.98);
+}
+
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.navBtn {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0.125rem solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.navBtn:active {
+  transform: scale(0.94);
+}
+
+.flip {
+  display: grid;
+  transform: scaleX(-1);
+}
+
+.counter {
+  min-width: 4.5rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter b {
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    transform: translateY(-0.125rem);
+  }
+
+  .navBtn:hover {
+    background-color: var(--color-on-tone-hover);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .sideA {
+    left: 8%;
+  }
+
+  .sideB {
+    right: 6%;
+  }
+}
+
+/* Mobile: stage on top, copy and controls stacked under it */
+@media (max-width: 767px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .stage {
+    min-height: 100vw;
+  }
+
+  .word {
+    top: 11%;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    column-gap: 0.4em;
+    font-size: 13vw;
+  }
+
+  .plate {
+    width: 68vw;
+    margin-top: 16vw;
+  }
+
+  .word > :last-child {
+    grid-column: 2;
+  }
+
+  .sideA {
+    width: 16vw;
+    top: auto;
+    bottom: 4%;
+    left: 4%;
+  }
+
+  .sideB {
+    width: 19vw;
+    bottom: 0;
+    right: 4%;
+  }
+
+  /* Minimal bar: kicker, title, one button; the arrows share the button's row */
+  .bar {
+    position: relative;
+    display: block;
+    padding-top: 1.25rem;
+  }
+
+  .text {
+    display: none;
+  }
+
+  .title {
+    margin-bottom: 1rem;
+  }
+
+  .nav {
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(1.5rem, 4vw, 2.5rem);
+    gap: 0.375rem;
+  }
+
+  .navBtn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .cta {
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+  }
+
+  /* The arrows beside it already say "next"; the button's own arrow goes, to leave a clear gap */
+  .cta svg {
+    display: none;
+  }
+
+  .counter {
+    position: absolute;
+    width: 0.0625rem;
+    height: 0.0625rem;
+    min-width: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .plateSet[data-state='after'] .plate,
+  .plateSet[data-state='after'] .sideA,
+  .plateSet[data-state='after'] .sideB {
+    transform: rotate(90deg) scale(0.8);
+  }
+
+  .plateSet[data-state='before'] .plate,
+  .plateSet[data-state='before'] .sideA,
+  .plateSet[data-state='before'] .sideB {
+    transform: rotate(-90deg) scale(0.8);
+  }
+}

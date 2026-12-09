@@ -1,0 +1,441 @@
+/* Proof-of-system sheet (#/nhan-dien). Uses only identity v2 tokens. */
+
+.page {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 3rem var(--gutter) 6rem;
+  color: var(--mn-ink);
+}
+
+.intro {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: var(--mn-font-display);
+  font-size: var(--mn-text-h1);
+  font-weight: 700;
+  line-height: var(--mn-leading-heading);
+  letter-spacing: var(--mn-track-heading);
+}
+
+.intro p {
+  margin: 0;
+  color: var(--mn-brown-muted);
+}
+
+.kicker {
+  font-weight: 600;
+  color: var(--mn-brick-ink) !important;
+}
+
+.block {
+  padding: 2.5rem 0;
+  border-top: 0.0938rem solid var(--mn-line-strong);
+}
+
+.block h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  font-family: var(--mn-font-display);
+  font-size: var(--mn-text-h3);
+  font-weight: 600;
+}
+
+.block h2 span {
+  font-size: var(--mn-text-small);
+  color: var(--mn-brick-ink);
+}
+
+/* 01 Logo */
+.logoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  min-height: 11.25rem;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0.0625rem solid var(--mn-line);
+  border-radius: var(--mn-radius-md);
+  background-color: var(--mn-porcelain);
+}
+
+.tile figcaption {
+  font-size: var(--mn-text-small);
+  color: var(--mn-brown-muted);
+}
+
+.onRice { background-color: var(--mn-rice); }
+.onBrown { background-color: var(--mn-brown); }
+.onBrick { background-color: var(--mn-brick); }
+.onBrown figcaption,
+.onBrick figcaption { color: var(--mn-porcelain); }
+
+/* 02 Colour */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatches li {
+  display: grid;
+  gap: 0.25rem;
+  font-size: var(--mn-text-small);
+}
+
+.chip {
+  height: 5.5rem;
+  margin-bottom: 0.5rem;
+  border: 0.0625rem solid var(--mn-line);
+  border-radius: var(--mn-radius-md);
+}
+
+.swatches b { font-size: var(--mn-text-body); }
+.swatches small { color: var(--mn-brick-ink); font-weight: 600; }
+
+/* 03 Type */
+.typeList {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.typeList div {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+.typeList dt {
+  font-size: var(--mn-text-micro);
+  color: var(--mn-brown-muted);
+}
+
+.typeList dd { margin: 0; }
+
+.tDisplay { font-family: var(--mn-font-display); font-size: var(--mn-text-display); font-weight: 700; line-height: var(--mn-leading-display); letter-spacing: var(--mn-track-display); text-transform: uppercase; }
+.tH1 { font-family: var(--mn-font-display); font-size: var(--mn-text-h1); font-weight: 700; line-height: var(--mn-leading-heading); letter-spacing: var(--mn-track-heading); }
+.tH2 { font-family: var(--mn-font-display); font-size: var(--mn-text-h2); font-weight: 600; line-height: var(--mn-leading-heading); letter-spacing: var(--mn-track-heading); }
+.tH3 { font-family: var(--mn-font-display); font-size: var(--mn-text-h3); font-weight: 600; }
+.tLead { font-size: var(--mn-text-lead); line-height: 1.6; }
+.tBody { font-size: var(--mn-text-body); line-height: 1.6; }
+.tLabel { font-size: var(--mn-text-small); font-weight: 600; }
+
+/* 04 Pattern */
+.patternGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.patternGrid figure {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: var(--mn-text-small);
+  color: var(--mn-brown-muted);
+}
+
+.patternGrid .wide { grid-column: span 2; align-content: end; }
+
+.swatch {
+  aspect-ratio: 1;
+  border-radius: var(--mn-radius-md);
+  border: 0.0625rem solid var(--mn-line);
+}
+
+.pTile { background: var(--mn-pattern-tile) var(--mn-rice) center / 3rem; }
+.pTileBrick { background: var(--mn-texture-print), var(--mn-pattern-tile-on-brick) center / 3.5rem, var(--mn-brick); }
+.pMotif { background: var(--mn-pattern-tile-faint) center / 9rem, var(--mn-rice); }
+.pGrain { background: var(--mn-pattern-grain) var(--mn-porcelain); }
+
+.pBorder {
+  height: 0.75rem;
+  background: var(--mn-pattern-border) left / 1.75rem 0.75rem repeat-x;
+}
+
+/* 05 Icons */
+.icons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icons li {
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+  padding: 1.25rem 0.5rem;
+  border: 0.0625rem solid var(--mn-line);
+  border-radius: var(--mn-radius-md);
+  background-color: var(--mn-porcelain);
+  font-size: var(--mn-text-micro);
+  color: var(--mn-brown-muted);
+  text-align: center;
+}
+
+.icons li svg { color: var(--mn-ink); }
+.icons .catIcon svg { color: var(--mn-brick); }
+
+/* 06 Food */
+.foodGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foodGrid li {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem 1rem;
+  border-radius: var(--mn-radius-md);
+  background: var(--mn-pattern-grain), var(--mn-rice-deep);
+  font-size: var(--mn-text-small);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 07 Applications */
+.applyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  aspect-ratio: 4 / 5;
+  padding: 2.5rem 2rem 1.75rem;
+  border-radius: var(--mn-radius-lg);
+  background: var(--mn-texture-print), var(--mn-pattern-tile-on-brick) center / 3.5rem, var(--mn-brick);
+  overflow: hidden;
+  text-align: center;
+}
+
+.posterPill {
+  padding: 0.375rem 1rem;
+  border-radius: var(--mn-radius-pill);
+  background-color: var(--mn-turmeric);
+  font-weight: 700;
+  font-size: var(--mn-text-small);
+  color: var(--mn-ink);
+}
+
+/* Poster lettering: Space Grotesk capitals printed with a hard brown offset and the worn-edge filter. */
+.posterTitle {
+  display: grid;
+  margin: 0;
+  font-family: var(--mn-font-display);
+  font-size: clamp(3rem, 7vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--mn-porcelain);
+  text-shadow: 0.3125rem 0.3125rem 0 var(--mn-ink);
+  filter: url(#mn-worn);
+}
+
+.posterArt {
+  width: 68%;
+  margin-top: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0.5rem solid var(--color-porcelain);
+}
+
+.foodGrid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.posterFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 0.0938rem solid rgba(255, 253, 249, 0.5);
+  color: var(--mn-porcelain);
+  font-size: var(--mn-text-small);
+  font-weight: 600;
+}
+
+.cardStack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.product,
+.kitchen {
+  overflow: hidden;
+  border: 0.0938rem solid var(--mn-line-strong);
+  border-radius: var(--mn-radius-md);
+  background-color: var(--mn-porcelain);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+}
+
+.product img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.productBody,
+.kitchenBody {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.25rem;
+}
+
+.product h3,
+.kitchen h3 {
+  margin: 0;
+  font-family: var(--mn-font-display);
+  font-size: var(--mn-text-h3);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.productKitchen {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: var(--mn-text-small);
+  font-weight: 600;
+  color: var(--mn-brick-ink);
+}
+
+.productMeta {
+  margin: 0;
+  font-size: var(--mn-text-small);
+  color: var(--mn-brown-muted);
+}
+
+.productRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.productRow b { font-size: var(--mn-text-h3); }
+
+.productCta,
+.kitchenLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: var(--mn-radius-pill);
+  background-color: var(--mn-brick);
+  color: var(--mn-porcelain);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kitchenLink {
+  justify-self: start;
+  background-color: transparent;
+  border: 0.0938rem solid var(--mn-ink);
+  color: var(--mn-ink);
+}
+
+.kitchenBand {
+  height: 5.5rem;
+  padding: 1.25rem;
+  background: var(--mn-pattern-tile-faint) center / 3rem, var(--mn-rice-deep);
+}
+
+.monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--mn-radius-md);
+  background-color: var(--mn-brick);
+  color: var(--mn-porcelain);
+  font-family: var(--mn-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: 0.1875rem solid var(--mn-porcelain);
+}
+
+.kitchenBody ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--mn-text-small);
+  font-weight: 600;
+}
+
+.dividerDemo {
+  margin-top: 2.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .productCta:hover { background-color: var(--mn-brick-deep); }
+  .kitchenLink:hover { background-color: var(--mn-rice); }
+}
+
+@media (max-width: 1023px) {
+  .logoGrid,
+  .swatches,
+  .foodGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .patternGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .applyGrid { grid-template-columns: 1fr; }
+  .typeList div { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+
+@media (max-width: 767px) {
+  .logoGrid,
+  .swatches { grid-template-columns: 1fr; }
+  .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .product { grid-template-columns: 1fr; }
+}

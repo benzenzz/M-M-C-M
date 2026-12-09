@@ -10,7 +10,7 @@ import {
 import { useAddFlow } from '../hooks/useAddFlow';
 import { AvailabilityBadge, Breadcrumbs, DemoBadge } from '../components/DesignSystem';
 import { DishCard } from '../components/CatalogCards';
-import { FoodIllustration } from '../components/FoodIllustration';
+import { DishStage } from '../components/DishVisual';
 import { NotFoundPage } from './NotFoundPage';
 import styles from '../styles/App.module.css';
 
@@ -58,12 +58,7 @@ export function ProductDetailPage() {
 
       <div className={styles.detailLayout}>
         <div className={styles.detailMediaCol}>
-          <FoodIllustration
-            accent={kitchen?.accent}
-            motif={product.motif}
-            label={product.imageAlt}
-            badgeText="Minh họa món ăn"
-          />
+          <DishStage product={product} />
           <div className={styles.detailTagRow}>
             {category && <span className={styles.tagChip}>{category.label}</span>}
             {product.tags.map((tag) => (

@@ -23,12 +23,18 @@
 
 /* Badges & Typography Helpers */
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
   margin: 0;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-porcelain);
+  box-shadow: var(--shadow-sm);
   color: var(--color-brick-red-hover);
-  font-size: 12px;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  line-height: 1.3;
 }
 
 .demoBadge {
@@ -93,27 +99,34 @@
   gap: 8px;
   border-radius: var(--radius-sm);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.2;
-  padding: 13px 20px;
-  min-height: 46px;
+  padding: 0.8125rem 1.5rem;
+  min-height: 3rem;
   text-decoration: none;
   cursor: pointer;
   border: 1.5px solid transparent;
   transition: background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out);
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-spring);
+}
+
+.primaryButton:active,
+.secondaryButton:active,
+.smallButton:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .primaryButton {
-  background-color: var(--color-brick-red-hover);
-  color: var(--color-porcelain);
+  background-color: var(--color-turmeric-yellow);
+  color: var(--color-deep-brown);
+  box-shadow: var(--shadow-yellow);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .primaryButton:hover {
-    background-color: var(--color-brick-red-hover);
-    box-shadow: 0 6px 18px rgba(200, 69, 47, 0.24);
+    background-color: var(--color-turmeric-hover);
   }
 }
 
@@ -121,12 +134,13 @@
   background-color: var(--color-porcelain);
   color: var(--color-deep-brown);
   border-color: var(--color-border-strong);
+  border-radius: var(--radius-pill);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .secondaryButton:hover {
     background-color: var(--color-rice-cream-deep);
-    border-color: var(--color-deep-brown);
+    border-color: var(--color-turmeric-yellow);
   }
 }
 
@@ -142,16 +156,16 @@
 }
 
 .smallButton {
-  min-height: 40px;
-  padding: 9px 14px;
-  font-size: 13px;
-  background-color: var(--color-deep-brown);
-  color: var(--color-porcelain);
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  background-color: var(--color-turmeric-yellow);
+  color: var(--color-deep-brown);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .smallButton:hover:not(:disabled) {
-    background-color: var(--color-brick-red-hover);
+    background-color: var(--color-turmeric-hover);
   }
 }
 
@@ -165,11 +179,14 @@
 .textLinkBtn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  color: var(--color-brick-red-hover);
+  gap: 0.375rem;
+  color: var(--color-deep-brown);
   font-weight: 700;
-  font-size: 14px;
-  text-decoration: none;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-color: var(--color-turmeric-yellow);
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.3em;
   background: none;
   border: 0;
   padding: 4px 0;
@@ -179,7 +196,7 @@
 @media (hover: hover) and (pointer: fine) {
   .textLink:hover,
   .textLinkBtn:hover {
-    text-decoration: underline;
+    text-decoration-color: var(--color-deep-brown);
   }
 }
 
@@ -194,31 +211,10 @@
 }
 
 /* Shared on-dark (Roasted Brown) text + button treatment for hero and kitchen header */
-.kitchenHeroInfo .microcopy {
-  color: rgba(255, 253, 249, 0.78);
-}
-
-.kitchenHeroInfo .lead {
-  color: rgba(255, 253, 249, 0.85);
-}
-
-.kitchenHeroInfo .secondaryButton {
-  background-color: transparent;
-  color: var(--color-rice-cream);
-  border-color: rgba(255, 253, 249, 0.45);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .kitchenHeroInfo .secondaryButton:hover {
-    background-color: rgba(255, 253, 249, 0.12);
-    border-color: var(--color-rice-cream);
-  }
-}
-
 /* Sections */
 .section {
-  padding-top: var(--space-12);
-  padding-bottom: var(--space-4);
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-8);
 }
 
 .sectionHeaderRow {
@@ -235,10 +231,12 @@
 }
 
 .sectionHeading h2 {
-  font-size: clamp(24px, 3vw, 34px);
-  line-height: 1.22;
-  margin-top: 6px;
-  margin-bottom: 10px;
+  font-size: var(--mn-text-h2);
+  font-weight: 800;
+  line-height: var(--mn-leading-heading);
+  letter-spacing: var(--mn-track-heading);
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
 .sectionHeading p:not(.eyebrow) {
@@ -250,11 +248,15 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
-  color: var(--color-brick-red-hover);
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-porcelain);
+  color: var(--color-deep-brown);
   font-weight: 700;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 /* Illustrations */
@@ -510,9 +512,9 @@
 
 .stepCard {
   background-color: var(--color-porcelain);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 22px;
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
 }
 
 .stepNumber {
@@ -521,11 +523,11 @@
   width: 38px;
   height: 38px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-brick-red-hover);
-  color: var(--color-porcelain);
-  font-weight: 700;
-  font-size: 14px;
-  margin-bottom: 14px;
+  background-color: var(--color-turmeric-yellow);
+  color: var(--color-deep-brown);
+  font-weight: 800;
+  font-size: 0.875rem;
+  margin-bottom: 0.875rem;
 }
 
 .stepCard h3 {
@@ -591,9 +593,11 @@
 }
 
 .pageIntro h1 {
-  font-size: clamp(30px, 4vw, 46px);
-  line-height: 1.16;
-  margin-bottom: 10px;
+  font-size: var(--mn-text-h1);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: var(--mn-track-heading);
+  margin-bottom: 0.75rem;
 }
 
 .breadcrumbs {
@@ -613,7 +617,7 @@
 }
 
 .breadcrumbs a {
-  color: var(--color-brick-red-hover);
+  color: var(--color-deep-brown);
   text-decoration: none;
   font-weight: 600;
 }
@@ -651,9 +655,8 @@
 }
 
 .viewTabActive {
-  background-color: var(--color-porcelain);
-  color: var(--color-brick-red-hover);
-  box-shadow: var(--shadow-sm);
+  background-color: var(--color-turmeric-yellow);
+  color: var(--color-deep-brown);
 }
 
 .filtersPanel {
@@ -741,14 +744,14 @@
 }
 
 .chip {
-  background-color: var(--color-rice-cream);
+  background-color: var(--color-porcelain);
   color: var(--color-deep-brown);
 }
 
 .activeChip {
-  background-color: var(--color-deep-brown);
-  color: var(--color-porcelain);
-  border-color: var(--color-deep-brown);
+  background-color: var(--color-turmeric-yellow);
+  color: var(--color-deep-brown);
+  border-color: var(--color-turmeric-yellow);
 }
 
 .filterExtras {
@@ -835,10 +838,10 @@
   grid-template-columns: 0.9fr 1.1fr;
   gap: clamp(24px, 4vw, 48px);
   align-items: start;
-  background-color: var(--color-roasted);
+  background-color: var(--color-rice-cream-deep);
   border-radius: var(--radius-lg);
-  padding: clamp(20px, 3vw, 32px);
-  color: var(--color-rice-cream);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  color: var(--color-deep-brown);
 }
 
 .kitchenHero > .illustrationFrame {
@@ -846,23 +849,22 @@
 }
 
 .kitchenHeroInfo h1 {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(28px, 3.8vw, 44px);
-  line-height: 1.08;
-  margin-bottom: 6px;
-  color: var(--color-rice-cream);
+  font-weight: 800;
+  font-size: var(--mn-text-h1);
+  line-height: 1.15;
+  margin-bottom: 0.375rem;
+  color: var(--color-deep-brown);
 }
 
 .kitchenStyleLarge {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--color-turmeric-yellow);
+  color: var(--color-brick-red-hover);
   margin-bottom: 12px;
 }
 
 .kitchenStoryBox {
-  background-color: var(--color-rice-cream);
+  background-color: var(--color-porcelain);
   border-radius: var(--radius-md);
   padding: 16px;
   margin-block: 16px;
@@ -888,16 +890,15 @@
 
 .kitchenFacts div {
   padding: 10px 12px;
-  border: 1px solid rgba(255, 253, 249, 0.28);
   border-radius: var(--radius-sm);
-  background-color: rgba(255, 253, 249, 0.08);
+  background-color: var(--color-porcelain);
 }
 
 .kitchenFacts dt {
   font-size: 12px;
   font-weight: 700;
-  color: rgba(255, 253, 249, 0.72);
-  margin-bottom: 4px;
+  color: var(--color-brown-muted);
+  margin-bottom: 0.25rem;
 }
 
 .kitchenFacts dd {
@@ -920,7 +921,6 @@
 
 .detailMediaCol > .illustrationFrame {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
 }
 
 .detailTagRow {
@@ -941,7 +941,7 @@
 
 .detailBuyBox {
   background-color: var(--color-porcelain);
-  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
   border-radius: var(--radius-lg);
   padding: clamp(20px, 3vw, 32px);
 }
@@ -971,7 +971,9 @@
 }
 
 .detailBuyBox h1 {
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: var(--mn-text-h1);
+  font-weight: 800;
+  line-height: 1.2;
   margin-bottom: 12px;
 }
 
@@ -983,8 +985,8 @@
 }
 
 .detailPrice {
-  font-size: clamp(26px, 3vw, 32px);
-  font-weight: 700;
+  font-size: clamp(1.625rem, 3vw, 2rem);
+  font-weight: 800;
   color: var(--color-brick-red-hover);
   margin: 0;
 }
@@ -1083,8 +1085,7 @@
   gap: 12px;
   padding: 16px 20px;
   margin-bottom: var(--space-6);
-  background-color: var(--color-porcelain);
-  border: var(--stroke-brand) solid var(--color-deep-brown);
+  background-color: var(--color-rice-cream-deep);
   border-radius: var(--radius-md);
 }
 
@@ -1199,27 +1200,28 @@
 }
 
 .summary {
-  background-color: var(--color-deep-brown);
-  color: var(--color-porcelain);
-  border-radius: var(--radius-md);
-  padding: 22px;
+  background-color: var(--color-rice-cream-deep);
+  color: var(--color-deep-brown);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
 }
 
 .summary h2 {
-  color: var(--color-porcelain);
-  font-size: 24px;
+  color: var(--color-deep-brown);
+  font-size: 1.5rem;
+  font-weight: 800;
   margin-top: 12px;
   margin-bottom: 6px;
 }
 
 .summaryKitchen {
   font-size: 14px;
-  color: rgba(255, 253, 249, 0.85);
-  margin-bottom: 16px;
+  color: var(--color-brown-muted);
+  margin-bottom: 1rem;
 }
 
 .summaryKitchen a {
-  color: var(--color-turmeric-yellow);
+  color: var(--color-deep-brown);
   font-weight: 700;
 }
 
@@ -1233,12 +1235,12 @@
   align-items: baseline;
   gap: 12px;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(255, 253, 249, 0.16);
+  border-bottom: 1px solid var(--color-border-strong);
 }
 
 .summaryList dt {
-  font-size: 14px;
-  color: rgba(255, 253, 249, 0.8);
+  font-size: 0.875rem;
+  color: var(--color-brown-muted);
 }
 
 .summaryList dd {
@@ -1252,7 +1254,7 @@
   margin: 0;
   font-size: 12px;
   line-height: 1.5;
-  color: rgba(255, 253, 249, 0.78);
+  color: var(--color-brown-muted);
 }
 
 /* Checkout */
@@ -1734,39 +1736,40 @@
 
 /* Footer */
 .footer {
-  background-color: var(--color-deep-brown);
-  color: var(--color-porcelain);
-  margin-top: var(--space-12);
+  background-color: var(--color-rice-cream-deep);
+  color: var(--color-deep-brown);
+  margin-top: var(--space-16);
 }
 
 .footerInner {
   max-width: var(--container-max);
   margin-inline: auto;
-  padding: 40px var(--gutter) 28px;
+  padding: 4rem var(--gutter) 2.5rem;
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr;
   gap: var(--space-8);
 }
 
 .footerTagline {
-  margin-top: 12px;
-  margin-bottom: 8px;
-  font-family: var(--font-heading);
-  font-size: 18px;
-  color: var(--color-turmeric-yellow);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-deep-brown);
 }
 
 .footerNotice {
-  font-size: 13px;
-  line-height: 1.6;
-  color: rgba(255, 253, 249, 0.8);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--color-brown-muted);
   max-width: 52ch;
 }
 
 .footerLinksCol h3 {
-  color: var(--color-porcelain);
-  font-size: 15px;
-  margin-bottom: 12px;
+  color: var(--color-deep-brown);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
 }
 
 .footerLinksCol ul {
@@ -1774,25 +1777,28 @@
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 8px;
-  font-size: 14px;
-  color: rgba(255, 253, 249, 0.8);
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--color-brown-muted);
 }
 
 .footerLinksCol a {
-  color: rgba(255, 253, 249, 0.88);
+  color: var(--color-deep-brown);
   text-decoration: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .footerLinksCol a:hover {
-    color: var(--color-turmeric-yellow);
     text-decoration: underline;
+    text-decoration-color: var(--color-turmeric-yellow);
+    text-decoration-thickness: 0.125rem;
   }
 }
 
 .footerBottom {
-  border-top: 1px solid rgba(255, 253, 249, 0.14);
+  display: grid;
+  gap: 0.375rem;
+  border-top: 1px solid var(--color-border-strong);
   padding: 16px var(--gutter);
   max-width: var(--container-max);
   margin-inline: auto;
@@ -1800,8 +1806,8 @@
 
 .footerBottom p {
   margin: 0;
-  font-size: 12px;
-  color: rgba(255, 253, 249, 0.72);
+  font-size: 0.8125rem;
+  color: var(--color-brown-muted);
 }
 
 /* Tablet (<= 1023px) */
@@ -1916,265 +1922,7 @@
   }
 }
 
-/* Menu spread — the printed menu page from the reference: one dish given a dark
-   plate panel, the rest of its category listed beside it on newsprint. */
-.menuSpread {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  margin: 8px;
-  border: 4px double var(--color-vegetable-green);
-  background-color: var(--color-porcelain);
-}
-
-.menuFeature {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(14px, 1.6vw, 22px);
-  padding: clamp(32px, 4vw, 64px) clamp(20px, 3vw, 48px);
-  text-align: center;
-  background-color: var(--color-roasted-deep);
-  background-image: radial-gradient(ellipse 72% 56% at 50% 36%, rgba(120, 170, 110, 0.22), transparent 72%);
-  color: var(--color-rice-cream);
-}
-
-.menuFeatureArt {
-  display: block;
-  width: min(300px, 68%);
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid rgba(241, 233, 215, 0.35);
-}
-
-/* The illustration is drawn 4:3; scale it so the plate fills the round crop. */
-.menuFeatureArt svg,
-.menuRowBigArt svg,
-.menuRowSmallArt svg {
-  transform: scale(1.34);
-}
-
-.menuFeatureName {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(26px, 2.9vw, 42px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-rice-cream);
-}
-
-.menuFeaturePrice {
-  margin: 0;
-  font-size: 19px;
-  color: rgba(241, 233, 215, 0.82);
-}
-
-.menuFeatureTag {
-  padding: 7px 18px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-brick-red);
-  color: var(--color-porcelain);
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.menuFeatureNote {
-  margin: 0;
-  max-width: 34ch;
-  font-size: 12px;
-  font-style: italic;
-  line-height: 1.5;
-  color: rgba(241, 233, 215, 0.6);
-}
-
-.menuList {
-  padding: clamp(26px, 3.2vw, 52px) clamp(20px, 3vw, 48px);
-}
-
-.menuTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(32px, 4.2vw, 56px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--color-brick-red);
-}
-
-.menuTitleNote {
-  margin: 10px 0 0;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--color-vegetable-green);
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-vegetable-green);
-}
-
-.menuRows {
-  list-style: none;
-  margin: clamp(18px, 2.4vw, 30px) 0 0;
-  padding: 0;
-  display: grid;
-  gap: clamp(18px, 2.2vw, 28px);
-}
-
-/* Big (featured) row — text left, large circular plate right */
-.menuRowBig {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(130px, 15vw, 170px);
-  gap: clamp(16px, 2vw, 28px);
-  align-items: center;
-  padding-bottom: clamp(20px, 2.4vw, 30px);
-  border-bottom: 1px dotted var(--color-border-strong);
-}
-
-.menuRowBigArt {
-  display: block;
-  width: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid var(--color-vegetable-green);
-}
-
-.menuRowBigName {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2.2vw, 30px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-vegetable-green);
-  text-decoration: none;
-}
-
-/* Compact 2-col sub-layout for secondary items */
-.menuRowsSmallGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(10px, 1.4vw, 18px);
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.menuRowSmall {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding-bottom: clamp(14px, 1.6vw, 20px);
-  border-bottom: 1px dotted var(--color-border-strong);
-}
-
-.menuRowSmall:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.menuRowSmallArt {
-  display: block;
-  flex-shrink: 0;
-  width: clamp(72px, 6.5vw, 92px);
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid var(--color-vegetable-green);
-}
-
-.menuRowSmallName {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: clamp(13px, 1.2vw, 16px);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-vegetable-green);
-  text-decoration: none;
-}
-
-.menuRowSub {
-  margin: 5px 0 0;
-  font-size: 13px;
-  font-style: italic;
-  color: var(--color-brown-muted);
-}
-
-.menuRowPrice {
-  margin: 8px 0 0;
-  font-size: 16px;
-  color: var(--color-deep-brown);
-}
-
-.menuRowAdd {
-  margin-top: 10px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--color-brick-red);
-  border-radius: 0;
-  background: none;
-  color: var(--color-brick-red);
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.menuRowOff {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 12px;
-  font-style: italic;
-  color: var(--color-disabled);
-}
-
-.menuListMore {
-  display: inline-block;
-  margin-top: clamp(20px, 2.4vw, 30px);
-  padding-top: 14px;
-  border-top: 1px solid var(--color-vegetable-green);
-  width: 100%;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-vegetable-green);
-  text-decoration: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .menuRowBigName:hover,
-  .menuRowSmallName:hover,
-  .menuRowAdd:hover,
-  .menuListMore:hover {
-    color: var(--color-brick-red-hover);
-  }
-}
-
-@media (max-width: 1023px) {
-  .menuSpread {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 767px) {
-  .menuRowBig {
-    grid-template-columns: minmax(0, 1fr) 100px;
-  }
-
-  .menuRowsSmallGrid {
-    grid-template-columns: 1fr;
-  }
+/* A section nested in a page already has the page gutter. */
+.page .section {
+  padding-inline: 0;
 }

@@ -1,0 +1,20 @@
+.food {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Divider: rule — mark — rule */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--mn-brown);
+}
+
+.divider span {
+  flex: 1;
+  height: 0;
+  border-top: 0.0938rem solid var(--mn-line-strong);
+}

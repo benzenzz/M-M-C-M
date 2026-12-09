@@ -10,6 +10,8 @@ import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { ConfirmationPage } from './pages/ConfirmationPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { BrandSystemPage } from './pages/BrandSystemPage';
+import { BrandDefs } from './components/BrandArt';
 import styles from './styles/App.module.css';
 
 function ScrollToTop() {
@@ -36,6 +38,7 @@ export default function App() {
           >
             Bỏ qua đến nội dung chính
           </a>
+          <BrandDefs />
           <Header />
           <main id="main-content" tabIndex={-1} className={styles.mainContent}>
             <Routes>
@@ -46,6 +49,7 @@ export default function App() {
               <Route path="/gio-hang" element={<CartPage />} />
               <Route path="/xac-nhan-don" element={<CheckoutPage />} />
               <Route path="/don-minh-hoa/:orderId" element={<ConfirmationPage />} />
+              <Route path="/nhan-dien" element={<BrandSystemPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>

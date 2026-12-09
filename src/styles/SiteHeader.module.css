@@ -1,10 +1,10 @@
-/* Site header + brand lockup — approved MÂM NHÀ palette (tokens --mn-*). */
+/* Site header + brand lockup: white bar, ink nav, turmeric cart (ref theme). */
 
 .visuallyHidden {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -15,33 +15,23 @@
   top: 0;
   z-index: 40;
   background-color: var(--mn-porcelain);
-  border-bottom: 1px solid var(--mn-line);
-}
-
-/* Gạch bông frieze under the bar: brick diamonds between brown dots, the tray rim as a border. */
-.header::after {
-  content: '';
-  display: block;
-  height: 8px;
-  background-color: var(--mn-rice-deep);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M12 1l3 3-3 3-3-3z' fill='%23C8452F'/%3E%3Ccircle cx='0' cy='4' r='1.4' fill='%234A2E22'/%3E%3Ccircle cx='24' cy='4' r='1.4' fill='%234A2E22'/%3E%3C/svg%3E");
-  background-size: 24px 8px;
+  box-shadow: 0 0.0625rem 0 var(--mn-line);
 }
 
 .inner {
-  max-width: 1280px;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
   margin-inline: auto;
-  padding: 10px var(--gutter);
-  min-height: 76px;
+  padding: 0.625rem var(--gutter);
+  min-height: 4.75rem;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 2rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 3rem;
   flex-shrink: 0;
   color: var(--mn-brown);
   text-decoration: none;
@@ -51,7 +41,7 @@
 .brandLockup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .brandSvg {
@@ -65,18 +55,18 @@
 }
 
 .brandText strong {
-  font-family: var(--font-lora);
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-family: var(--mn-font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--mn-brown);
 }
 
 .brandText small {
-  margin-top: 3px;
+  margin-top: 0.1875rem;
   font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--mn-brown-muted);
 }
 
@@ -91,7 +81,7 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 .navLink,
@@ -99,73 +89,73 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--mn-brown);
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--mn-brown-muted);
+  white-space: nowrap;
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 }
 
-/* Active page: a brick dot under the label, like a seal mark — not colour alone. */
+/* Active page: ink label over a turmeric bar (shape, not colour alone). */
 .navLinkActive {
-  color: var(--mn-brick-ink);
+  color: var(--mn-brown);
 }
 
 .navLinkActive::after {
   content: '';
   position: absolute;
   left: 50%;
-  bottom: 4px;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  border-radius: 50%;
-  background-color: var(--mn-brick);
+  bottom: 0.25rem;
+  width: 1.25rem;
+  height: 0.25rem;
+  margin-left: -0.625rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--mn-turmeric);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .navLink:hover {
-    background-color: var(--mn-rice);
-    color: var(--mn-brick-ink);
+    color: var(--mn-brown);
   }
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
   margin-left: auto;
 }
 
 .search {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 46px;
-  padding: 0 16px;
-  border: 1px solid var(--mn-line-strong);
-  border-radius: 999px;
-  background-color: var(--mn-rice);
+  gap: 0.5rem;
+  height: 2.875rem;
+  padding: 0 1rem;
+  border: 0.0625rem solid var(--mn-line);
+  border-radius: var(--radius-pill);
+  background-color: var(--mn-rice-deep);
   color: var(--mn-brown-muted);
   transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 
 .search:focus-within {
-  border-color: var(--mn-brown);
+  border-color: var(--focus-ring);
   background-color: var(--mn-porcelain);
-  box-shadow: 0 0 0 3px var(--mn-turmeric);
+  box-shadow: 0 0 0 0.1875rem var(--mn-turmeric-soft);
 }
 
 .search input {
-  width: 190px;
+  width: 11.875rem;
   min-width: 0;
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--mn-brown);
 }
 
@@ -180,34 +170,40 @@
 .cart {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 8px 0 16px;
-  border-radius: 999px;
-  background-color: var(--mn-brown);
-  color: var(--mn-porcelain);
-  font-size: 15px;
-  font-weight: 600;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 0.5rem 0 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--mn-turmeric);
+  color: var(--mn-brown);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  white-space: nowrap;
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  box-shadow: var(--shadow-yellow);
+  transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-spring);
+}
+
+.cart:active {
+  transform: scale(0.97);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cart:hover {
-    background-color: var(--mn-brick-deep);
+    background-color: var(--color-turmeric-hover);
   }
 }
 
 .cartBadge {
   display: inline-grid;
   place-items: center;
-  min-width: 30px;
-  height: 30px;
-  padding-inline: 8px;
-  border-radius: 999px;
-  background-color: var(--mn-turmeric);
+  min-width: 1.875rem;
+  height: 1.875rem;
+  padding-inline: 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--mn-porcelain);
   color: var(--mn-brown);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -216,9 +212,10 @@
 .menuBtn {
   display: inline-grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--mn-line-strong);
+  flex-shrink: 0;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 0.0625rem solid var(--mn-line);
   border-radius: 50%;
   background-color: var(--mn-porcelain);
   color: var(--mn-brown);
@@ -229,7 +226,7 @@
 @media (hover: hover) and (pointer: fine) {
   .account:hover,
   .menuBtn:hover {
-    background-color: var(--mn-rice);
+    background-color: var(--mn-rice-deep);
   }
 }
 
@@ -244,14 +241,14 @@
 
 .mobilePanel {
   display: grid;
-  gap: 4px;
-  padding: 12px var(--gutter) 20px;
+  gap: 0.25rem;
+  padding: 0.75rem var(--gutter) 1.25rem;
   background-color: var(--mn-porcelain);
-  border-top: 1px solid var(--mn-line);
+  border-top: 0.0625rem solid var(--mn-line);
 }
 
 .mobilePanel .search {
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
 
 .mobilePanel .search input {
@@ -263,29 +260,33 @@
 .mobileLinkActive {
   display: flex;
   align-items: center;
-  min-height: 48px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-size: 17px;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   color: var(--mn-brown);
   text-decoration: none;
 }
 
 .mobileLinkActive {
-  background-color: var(--mn-rice);
-  color: var(--mn-brick-ink);
+  background-color: var(--mn-turmeric-soft);
+  color: var(--mn-brown);
 }
 
 @media (max-width: 1180px) {
   .search input {
-    width: 140px;
+    width: 8.75rem;
+  }
+
+  .inner {
+    gap: 1.25rem;
   }
 }
 
 @media (max-width: 1023px) {
   .inner {
-    gap: 16px;
+    gap: 1rem;
   }
 
   .nav,
@@ -306,8 +307,8 @@
 
 @media (max-width: 767px) {
   .inner {
-    min-height: 64px;
-    padding-block: 8px;
+    min-height: 4rem;
+    padding-block: 0.5rem;
   }
 
   .brandText small {
@@ -315,11 +316,11 @@
   }
 
   .brandText strong {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
 
   .actions {
-    gap: 6px;
+    gap: 0.375rem;
   }
 
   .cartLabel {
@@ -327,6 +328,6 @@
   }
 
   .cart {
-    padding: 0 8px 0 12px;
+    padding: 0 0.5rem 0 0.75rem;
   }
 }

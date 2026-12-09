@@ -1,48 +1,57 @@
 :root {
-  /* Art direction v3 — "Cơm nhà, Vietnamese local art".
-     Colours taken from the subject: aged paper, gạch bông tile (brick, ochre, charcoal, beige),
-     Bát Tràng ceramic blue, and the roasted brown of a clay pot. Token names kept so the
-     not-yet-redesigned sections recolour from here. */
-  --color-rice-cream: #F3EADB;        /* aged paper ground */
-  --color-rice-cream-deep: #E8D9BE;   /* tile beige, second ground */
-  --color-porcelain: #FBF6EC;         /* bright paper, labels */
-  --color-brick-red: #B5392A;         /* gạch bông red: the one action colour */
-  --color-brick-red-hover: #962C1F;
-  --color-brick-red-soft: rgba(181, 57, 42, 0.10);
-  --color-deep-brown: #2A1C13;        /* roasted ink */
-  --color-brown-muted: #6A5546;
-  --color-brown-subtle: rgba(42, 28, 19, 0.72);
-  --color-border: rgba(42, 28, 19, 0.16);
-  --color-border-strong: rgba(42, 28, 19, 0.38);
-  --color-vegetable-green: #3E5530;   /* botanical olive */
-  --color-green-soft: rgba(62, 85, 48, 0.12);
-  --color-turmeric-yellow: #C98B2B;   /* tile ochre */
-  --color-turmeric-soft: rgba(201, 139, 43, 0.20);
-  --color-ceramic-blue: #2E4C78;      /* chén sứ rim, detail only */
-  --color-charcoal: #2B2320;          /* tile cabochon */
-  --color-danger: #8E2A19;
-  --color-disabled: #B3A894;
-  --color-roasted: #33241A;           /* clay-pot brown field */
-  --color-roasted-deep: #261A12;
+
+  /* Hero slider colour fields: centre glow → deeper edge, one per slide (brand hues; Huế purple for Bếp Quê Xứ Huế) */
+  --gradient-hero-mam: radial-gradient(ellipse 70% 75% at 50% 42%, #fbd77f 0%, #f2b544 45%, #c98418 100%);
+  --gradient-hero-nang: radial-gradient(ellipse 70% 75% at 50% 42%, #f6a865 0%, #df7638 48%, #a3471f 100%);
+  --gradient-hero-xanh: radial-gradient(ellipse 70% 75% at 50% 42%, #9cc07c 0%, #5e8c4a 48%, #35552a 100%);
+  --gradient-hero-pho: radial-gradient(ellipse 70% 75% at 50% 42%, #ec7f66 0%, #c8452f 48%, #86281a 100%);
+  --gradient-hero-ma-nau: radial-gradient(ellipse 70% 75% at 50% 42%, #b98762 0%, #7a4a32 50%, #3e251b 100%);
+  --gradient-hero-hue: radial-gradient(ellipse 70% 75% at 50% 42%, #ad8dbb 0%, #7b5a86 50%, #4a3154 100%);
+  --shadow-plate: 0 2rem 3rem -1rem rgb(43 33 28 / 0.45);
+  --shadow-plate-sm: 0 1rem 1.5rem -0.75rem rgb(43 33 28 / 0.45);
+  --color-on-tone-hover: rgb(255 253 249 / 0.18);
+  /* ===== MÂM NHÀ — Ref theme (v3, 2026-12-08) =====
+     White ground, turmeric as the action colour, warm near-black ink, brick only for the logo,
+     prices and small accents. One family: Nunito Sans. Legacy token names are kept and remapped
+     so every page follows. */
+
+  /* Colour */
+  --color-rice-cream: #FFFFFF;          /* page ground */
+  --color-rice-cream-deep: #FFF6E0;     /* soft turmeric surface (alternate sections, chips) */
+  --color-porcelain: #FFFFFF;           /* cards */
+  --color-brick-red: #C8452F;
+  --color-brick-red-hover: #B23A25;     /* red text: prices, meta (5.6:1 on white) */
+  --color-brick-red-soft: rgba(200, 69, 47, 0.08);
+  --color-deep-brown: #2B211C;          /* ink */
+  --color-brown-muted: #776A62;         /* secondary text, 5.2:1 on white */
+  --color-brown-subtle: rgba(43, 33, 28, 0.72);
+  --color-border: #F0EAE3;
+  --color-border-strong: #E0D6CB;
+  --color-vegetable-green: #46703A;
+  --color-green-soft: rgba(94, 140, 74, 0.12);
+  --color-turmeric-yellow: #F2B544;     /* primary action fill; ink text on it (9.9:1) */
+  --color-turmeric-hover: #E9A72C;
+  --color-turmeric-soft: #FFF1CC;
+  --color-ceramic-blue: #2E4C78;
+  --color-charcoal: #2B211C;
+  --color-danger: #B23A25;
+  --color-disabled: #E9E3DC;
+  --color-roasted: #FFF6E0;
+  --color-roasted-deep: #2B211C;
   --color-text-success: #3C6A41;
+  --focus-ring: #B07A0C;                /* deep turmeric: 3.7:1 on white, visible on yellow too */
 
-  /* Typography: Fraunces (soft editorial serif) for headings, Be Vietnam Pro (Vietnamese foundry)
-     for body and interface. --font-display stays condensed until the remaining sections are redone. */
-  --font-heading: 'Fraunces', Georgia, serif;
-  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Big Shoulders Display', 'Oswald', Impact, sans-serif;
-  --font-hero: 'Fraunces', Georgia, serif;
-  /* Broad-nib pen hand. No Vietnamese subset: Chrome builds ỏ, ế, ộ… from base letter + combining marks (checked). */
-  --font-ink: 'Eagle Lake', 'Fraunces', Georgia, serif;
-  --color-paper-raw: #E8D5A6;        /* nostalgic yellow, multiplied with the paper texture */
-  --color-ink-brown: #573720;        /* brown ink lettering; 8.6:1 on paper-raw */
-  --paper-texture: url('../assets/paper-mirror-tile.jpg'); /* 2×2 mirror tile of owner's scan — seams match when repeated */
+  /* Type: one family, Vietnamese subset */
+  --font-heading: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-heading);
+  --font-hero: var(--font-heading);
+  --font-ink: var(--font-heading);
+  --color-paper-raw: #FFF6E0;
+  --color-ink-brown: #2B211C;
+  --paper-texture: none;
 
-  /* Materials */
-  --tile-gach-bong: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'120'%20viewBox%3D'0%200%20120%20120'%3E%20%3Crect%20width%3D'120'%20height%3D'120'%20fill%3D'%23E8D9BE'%2F%3E%20%3Cpath%20d%3D'M0%200H24L0%2024Z%20M120%200V24L96%200Z%20M0%20120V96L24%20120Z%20M120%20120H96L120%2096Z'%20fill%3D'%236B5C52'%2F%3E%20%3Cpath%20d%3D'M28%206H92L114%2028V92L92%20114H28L6%2092V28Z'%20fill%3D'none'%20stroke%3D'%23CC907D'%20stroke-width%3D'2'%2F%3E%20%3Cg%20fill%3D'%23DDBD8A'%20transform%3D'rotate(45%2060%2060)'%3E%3Cellipse%20cx%3D'60'%20cy%3D'38'%20rx%3D'5'%20ry%3D'11'%2F%3E%3Cellipse%20cx%3D'60'%20cy%3D'82'%20rx%3D'5'%20ry%3D'11'%2F%3E%3Cellipse%20cx%3D'38'%20cy%3D'60'%20rx%3D'11'%20ry%3D'5'%2F%3E%3Cellipse%20cx%3D'82'%20cy%3D'60'%20rx%3D'11'%20ry%3D'5'%2F%3E%3C%2Fg%3E%20%3Cg%20fill%3D'%23CC907D'%3E%3Cellipse%20cx%3D'60'%20cy%3D'38'%20rx%3D'9'%20ry%3D'17'%2F%3E%3Cellipse%20cx%3D'60'%20cy%3D'82'%20rx%3D'9'%20ry%3D'17'%2F%3E%3Cellipse%20cx%3D'38'%20cy%3D'60'%20rx%3D'17'%20ry%3D'9'%2F%3E%3Cellipse%20cx%3D'82'%20cy%3D'60'%20rx%3D'17'%20ry%3D'9'%2F%3E%3C%2Fg%3E%20%3Ccircle%20cx%3D'60'%20cy%3D'60'%20r%3D'8'%20fill%3D'%23E8D9BE'%2F%3E%3Ccircle%20cx%3D'60'%20cy%3D'60'%20r%3D'4'%20fill%3D'%236F84A3'%2F%3E%20%3C%2Fsvg%3E");
-  --tile-frieze: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'12'%20viewBox%3D'0%200%2024%2012'%3E%20%3Crect%20width%3D'24'%20height%3D'12'%20fill%3D'%23E8D9BE'%2F%3E%20%3Cpath%20d%3D'M12%201L17%206L12%2011L7%206Z'%20fill%3D'%23B5392A'%2F%3E%20%3Ccircle%20cx%3D'0'%20cy%3D'6'%20r%3D'2'%20fill%3D'%232B2320'%2F%3E%3Ccircle%20cx%3D'24'%20cy%3D'6'%20r%3D'2'%20fill%3D'%232B2320'%2F%3E%20%3C%2Fsvg%3E");
-
-  /* Spacing scale (px) */
+  /* Spacing scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -53,45 +62,83 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
+  --space-section: clamp(72px, 9vw, 128px);
 
-  /* Layout & geometry: square corners everywhere, decided once */
-  --container-max: 1200px;
-  --gutter: clamp(16px, 4vw, 48px);
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
+  /* Layout & geometry */
+  --container-max: 1140px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
   --stroke-brand: 1.75px;
 
-  /* Elevation: only for things that float (dialogs, menus) */
-  --shadow-sm: 0 1px 0 rgba(42, 28, 19, 0.10);
-  --shadow-md: 0 6px 18px rgba(42, 28, 19, 0.12);
-  --shadow-lg: 0 14px 36px rgba(42, 28, 19, 0.18);
+  /* Elevation: soft, diffused, warm */
+  --shadow-sm: 0 4px 16px rgba(43, 33, 28, 0.05);
+  --shadow-md: 0 14px 34px rgba(43, 33, 28, 0.08);
+  --shadow-lg: 0 24px 60px rgba(43, 33, 28, 0.12);
+  --shadow-yellow: 0 10px 24px rgba(242, 181, 68, 0.38);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-normal: 240ms;
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 280ms;
   --layout-density: comfortable;
 
-  /* Approved MÂM NHÀ brand (Master Content §2). New sections use these; the older v3 tokens
-     above stay until the remaining pages are redesigned. */
-  --mn-rice: #FAF3E3;
-  --mn-rice-deep: #F2E6CC;
-  --mn-porcelain: #FFFDF9;
+  /* --mn-* names (used by the brand components) */
+  --mn-rice: #FFFFFF;
+  --mn-rice-deep: #FFF6E0;
+  --mn-porcelain: #FFFFFF;
   --mn-brick: #C8452F;
-  --mn-brick-ink: #B23A25;   /* brick for small text: 4.9:1 on rice */
+  --mn-brick-ink: #B23A25;
   --mn-brick-deep: #A33520;
-  --mn-brown: #4A2E22;
-  --mn-brown-muted: #6E5244;  /* secondary text: 6.6:1 on rice */
+  --mn-brown: #2B211C;
+  --mn-brown-muted: #776A62;
   --mn-green: #5E8C4A;
   --mn-green-ink: #46703A;
   --mn-turmeric: #F2B544;
-  --mn-turmeric-soft: #FBE7B8;
-  --mn-line: rgba(74, 46, 34, 0.16);
-  --mn-line-strong: rgba(74, 46, 34, 0.34);
-  --mn-shadow-sm: 0 8px 18px rgba(74, 46, 34, 0.14);
-  --mn-shadow-md: 0 16px 32px rgba(74, 46, 34, 0.2);
-  --mn-shadow-lg: 0 30px 60px rgba(74, 46, 34, 0.26);
-  --font-lora: 'Lora', Georgia, serif;
+  --mn-turmeric-soft: #FFF1CC;
+  --mn-line: #F0EAE3;
+  --mn-line-strong: #E0D6CB;
+  --mn-line-on-brick: rgba(255, 253, 249, 0.28);
+  --mn-shadow-sm: var(--shadow-sm);
+  --mn-shadow-md: var(--shadow-md);
+  --mn-shadow-lg: var(--shadow-lg);
+
+  --mn-primary: var(--mn-turmeric);
+  --mn-ground: var(--mn-rice);
+  --mn-surface: var(--mn-porcelain);
+  --mn-ink: var(--mn-brown);
+  --mn-accent: var(--mn-brick);
+  --mn-caramel: #8A4A2B;
+  --mn-leaf: #8DB36B;
+
+  --mn-font-display: var(--font-heading);
+  --mn-font-body: var(--font-body);
+  --mn-text-display: clamp(2.5rem, 4.6vw, 3.75rem);   /* 40 → 60px hero */
+  --mn-text-h1: clamp(2rem, 3.4vw, 2.75rem);          /* 32 → 44px page titles */
+  --mn-text-h2: clamp(1.75rem, 2.6vw, 2.25rem);       /* 28 → 36px section titles */
+  --mn-text-h3: 1.125rem;                             /* 18px card titles */
+  --mn-text-lead: 1.0625rem;                          /* 17px */
+  --mn-text-body: 1rem;
+  --mn-text-small: 0.875rem;
+  --mn-text-micro: 0.75rem;
+  --mn-track-display: -0.02em;
+  --mn-track-heading: -0.01em;
+  --mn-leading-display: 1.15;
+  --mn-leading-heading: 1.25;
+
+  --mn-radius-sm: 10px;
+  --mn-radius-md: 16px;
+  --mn-radius-lg: 24px;
+  --mn-radius-pill: 999px;
+
+  /* Pattern family (one geometry: the mâm tile) */
+  --mn-pattern-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23C8452F' fill-opacity='1'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3Ccircle cx='0' cy='48' r='8'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='24' cy='24' r='3.6'/%3E%3Cellipse cx='24' cy='0' rx='1.6' ry='3.4'/%3E%3Cellipse cx='24' cy='48' rx='1.6' ry='3.4'/%3E%3Cellipse cx='0' cy='24' rx='3.4' ry='1.6'/%3E%3Cellipse cx='48' cy='24' rx='3.4' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23C8452F' stroke-opacity='1' stroke-width='2.4'/%3E%3C/svg%3E");
+  --mn-pattern-tile-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23C8452F' fill-opacity='0.09'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3Ccircle cx='0' cy='48' r='8'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='24' cy='24' r='3.6'/%3E%3Cellipse cx='24' cy='0' rx='1.6' ry='3.4'/%3E%3Cellipse cx='24' cy='48' rx='1.6' ry='3.4'/%3E%3Cellipse cx='0' cy='24' rx='3.4' ry='1.6'/%3E%3Cellipse cx='48' cy='24' rx='3.4' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23C8452F' stroke-opacity='0.09' stroke-width='2.4'/%3E%3C/svg%3E");
+  --mn-pattern-tile-on-brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23FFFDF9' fill-opacity='0.13'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3Ccircle cx='0' cy='48' r='8'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='24' cy='24' r='3.6'/%3E%3Cellipse cx='24' cy='0' rx='1.6' ry='3.4'/%3E%3Cellipse cx='24' cy='48' rx='1.6' ry='3.4'/%3E%3Cellipse cx='0' cy='24' rx='3.4' ry='1.6'/%3E%3Cellipse cx='48' cy='24' rx='3.4' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23FFFDF9' stroke-opacity='0.13' stroke-width='2.4'/%3E%3C/svg%3E");
+  --mn-pattern-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Crect width='28' height='12' fill='%23F2E6CC'/%3E%3Cpath d='M4 3h12a6 6 0 0 1-12 0z' fill='%23C8452F'/%3E%3Crect x='8' y='8.6' width='4' height='1.8' rx='.5' fill='%23C8452F'/%3E%3Cellipse cx='22.5' cy='6' rx='1.3' ry='2.7' transform='rotate(28 22.5 6)' fill='%234A2E22'/%3E%3C/svg%3E");
+  --mn-pattern-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='%234A2E22' fill-opacity='.12'%3E%3Cellipse cx='8' cy='9' rx='1.4' ry='3' transform='rotate(30 8 9)'/%3E%3Cellipse cx='29' cy='6' rx='1.4' ry='3' transform='rotate(-50 29 6)'/%3E%3Cellipse cx='19' cy='25' rx='1.4' ry='3' transform='rotate(80 19 25)'/%3E%3Cellipse cx='37' cy='32' rx='1.4' ry='3' transform='rotate(15 37 32)'/%3E%3Cellipse cx='7' cy='37' rx='1.4' ry='3' transform='rotate(-20 7 37)'/%3E%3C/g%3E%3C/svg%3E");
+  --mn-texture-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .18 0 0 0 0 .13 0 0 0 .7 -.26'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
