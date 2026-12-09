@@ -11,6 +11,8 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { ConfirmationPage } from './pages/ConfirmationPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { BrandSystemPage } from './pages/BrandSystemPage';
+import { SellerDashboardPage } from './pages/SellerDashboardPage';
+import { SellerSignupPage } from './pages/SellerSignupPage';
 import { BrandDefs } from './components/BrandArt';
 import styles from './styles/App.module.css';
 
@@ -50,6 +52,8 @@ export default function App() {
               <Route path="/xac-nhan-don" element={<CheckoutPage />} />
               <Route path="/don-minh-hoa/:orderId" element={<ConfirmationPage />} />
               <Route path="/nhan-dien" element={<BrandSystemPage />} />
+              <Route path="/bep-quan-ly" element={<SellerDashboardPage />} />
+              <Route path="/mo-bep" element={<SellerSignupPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>

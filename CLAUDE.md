@@ -38,6 +38,8 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 | `/gio-hang` | Giỏ hàng | `src/pages/CartPage.jsx` |
 | `/xac-nhan-don` | Checkout mô phỏng | `src/pages/CheckoutPage.jsx` |
 | `/don-minh-hoa/:orderId` | Xác nhận đơn | `src/pages/ConfirmationPage.jsx` |
+| `/mo-bep` | Đăng ký mở bếp (seller signup, local state only) | `src/pages/SellerSignupPage.jsx` |
+| `/bep-quan-ly` | Bếp quản lý (seller, sample orders, local state only) | `src/pages/SellerDashboardPage.jsx` |
 | `*` | 404 | `src/pages/NotFoundPage.jsx` |
 
 ## Mock Data (`src/data/demoData.js`)
