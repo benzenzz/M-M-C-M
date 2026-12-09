@@ -27,6 +27,7 @@ export function Header() {
     { to: '/', label: 'Trang chủ', active: location.pathname === '/' },
     { to: '/kham-pha', label: 'Khám phá món', active: isDishDiscovery },
     { to: '/kham-pha?view=kitchens', label: 'Các căn bếp', active: isKitchensView },
+    { to: '/combo-tuan', label: 'Combo tuần', active: location.pathname === '/combo-tuan' },
   ];
 
   const submitSearch = (event) => {
@@ -166,6 +167,7 @@ export function Footer() {
             <li><Link to="/">Trang chủ</Link></li>
             <li><Link to="/kham-pha">Thực đơn hôm nay</Link></li>
             <li><Link to="/kham-pha?view=kitchens">Các căn bếp</Link></li>
+            <li><Link to="/combo-tuan">Combo tuần</Link></li>
             <li><Link to="/gio-hang">Mâm của tôi</Link></li>
             <li><Link to="/mo-bep">Mở bếp trên MÂM NHÀ</Link></li>
             <li><Link to="/bep-quan-ly">Dành cho bếp: quản lý đơn</Link></li>

@@ -33,6 +33,7 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 |---|---|---|
 | `/` | Trang chủ | `src/pages/HomePage.jsx` |
 | `/kham-pha` | Khám phá | `src/pages/DiscoveryPage.jsx` |
+| `/combo-tuan` | Combo tuần (5 bữa trưa T2–T6, -10%) | `src/pages/WeeklyComboPage.jsx` |
 | `/bep/:kitchenId` | Hồ sơ bếp | `src/pages/KitchenProfilePage.jsx` |
 | `/mon/:productId` | Chi tiết món | `src/pages/ProductDetailPage.jsx` |
 | `/gio-hang` | Giỏ hàng | `src/pages/CartPage.jsx` |

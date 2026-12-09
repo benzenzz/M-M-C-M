@@ -13,6 +13,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { BrandSystemPage } from './pages/BrandSystemPage';
 import { SellerDashboardPage } from './pages/SellerDashboardPage';
 import { SellerSignupPage } from './pages/SellerSignupPage';
+import { WeeklyComboPage } from './pages/WeeklyComboPage';
 import { BrandDefs } from './components/BrandArt';
 import styles from './styles/App.module.css';
 
@@ -46,6 +47,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/kham-pha" element={<DiscoveryPage />} />
+              <Route path="/combo-tuan" element={<WeeklyComboPage />} />
               <Route path="/bep/:kitchenId" element={<KitchenProfilePage />} />
               <Route path="/mon/:productId" element={<ProductDetailPage />} />
               <Route path="/gio-hang" element={<CartPage />} />

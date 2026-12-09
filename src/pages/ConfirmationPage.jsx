@@ -76,6 +76,23 @@ export function ConfirmationPage() {
               <small>Trạng thái</small>
               <strong>Chờ bếp xác nhận</strong>
             </div>
+            <div>
+              <small>{order.schedule?.weekly ? 'Lịch giao combo' : 'Giao lúc'}</small>
+              <strong>
+                {order.schedule
+                  ? `${order.schedule.weekly ? '5 trưa từ ' : ''}${order.schedule.date}, ${order.schedule.slot}`
+                  : 'Trưa nay'}
+              </strong>
+            </div>
+            {order.group && (
+              <div>
+                <small>Đơn nhóm</small>
+                <strong>
+                  {order.group.name || 'Nhóm'} · {order.group.size} người · ~
+                  {money(Math.ceil(order.subtotal / order.group.size / 1000) * 1000)}/người
+                </strong>
+              </div>
+            )}
           </div>
 
           <div className={styles.orderItemsSection}>

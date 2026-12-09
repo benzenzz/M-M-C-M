@@ -437,7 +437,37 @@ export const money = (value) =>
   }).format(value);
 
 export const getKitchen = (id) => kitchens.find((item) => item.id === id) ?? null;
-export const getProduct = (id) => products.find((item) => item.id === id) ?? null;
+export const WEEK_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
+export const NOTE_PRESETS = ['Ít cay', 'Cay nhiều', 'Không cay', 'Không hành', 'Không ngò', 'Thêm cơm', 'Tách nước sốt'];
+
+/**
+ * One weekly combo per kitchen: lunch Mon–Fri, two of the kitchen's available dishes a day, 10% off.
+ * A combo is cart-compatible (id, kitchenId, name, priceVnd, isAvailable) so the cart treats it as one line.
+ */
+export const weeklyCombos = kitchens.map((kitchen) => {
+  const dishes = products.filter((p) => p.kitchenId === kitchen.id && p.isAvailable);
+  const days = WEEK_DAYS.map((label, i) => ({
+    label,
+    productIds: [...new Set([dishes[i % dishes.length].id, dishes[(i + 1) % dishes.length].id])],
+  }));
+  const fullPrice = days.reduce(
+    (sum, day) => sum + day.productIds.reduce((s, id) => s + products.find((p) => p.id === id).priceVnd, 0),
+    0
+  );
+  return {
+    id: `combo-tuan-${kitchen.id}`,
+    kitchenId: kitchen.id,
+    name: `Combo tuần ${kitchen.name}`,
+    days,
+    fullPriceVnd: fullPrice,
+    priceVnd: Math.round((fullPrice * 0.9) / 1000) * 1000,
+    isAvailable: true,
+    photoId: dishes[0].id,
+  };
+});
+
+export const getProduct = (id) =>
+  products.find((item) => item.id === id) ?? weeklyCombos.find((item) => item.id === id) ?? null;
 export const getCategory = (id) => categories.find((item) => item.id === id) ?? null;
 export const getProductsForKitchen = (id) => products.filter((item) => item.kitchenId === id);
 export const getProductsForCategory = (id) =>

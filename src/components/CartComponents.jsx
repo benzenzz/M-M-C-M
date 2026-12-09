@@ -73,20 +73,21 @@ export function CartLines() {
         if (!product) return null;
         const kitchen = getKitchen(product.kitchenId);
         const lineTotal = product.priceVnd * item.quantity;
+        const href = product.days ? `/combo-tuan#${product.id}` : `/mon/${product.id}`;
 
         return (
           <article className={styles.cartLine} key={item.productId}>
-            <Link to={`/mon/${product.id}`} className={styles.cartLineThumb} aria-hidden="true" tabIndex={-1}>
+            <Link to={href} className={styles.cartLineThumb} aria-hidden="true" tabIndex={-1}>
               <DishVisual product={product} size="sm" />
             </Link>
             <div className={styles.cartLineBody}>
               <div className={styles.cartLineTop}>
                 <div>
-                  <Link to={`/mon/${product.id}`} className={styles.cartLineTitle}>
+                  <Link to={href} className={styles.cartLineTitle}>
                     <h3>{product.name}</h3>
                   </Link>
                   <p className={styles.cartLineMeta}>
-                    {money(product.priceVnd)} / phần, từ {kitchen?.name}
+                    {money(product.priceVnd)} / {product.days ? 'tuần (5 bữa trưa)' : 'phần'}, từ {kitchen?.name}
                   </p>
                 </div>
                 <strong className={styles.cartLinePrice}>{money(lineTotal)}</strong>
