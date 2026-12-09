@@ -4,13 +4,28 @@ import { getProduct, money } from '../data/demoData';
 import { useCart } from '../context/CartContext';
 import { CartSummary } from '../components/CartComponents';
 import styles from '../styles/App.module.css';
+import c from '../styles/Combo.module.css';
+
+const LUNCH_SLOTS = ['10:30–11:00', '11:00–11:30', '11:30–12:00', '12:00–12:30'];
+const isoDay = (offset) => {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const viDate = (iso) => iso.split('-').reverse().join('/');
 
 export function CheckoutPage() {
   const { cart, activeKitchen, subtotal, clearCart } = useCart();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', phone: '', address: '', note: '' });
+  const [form, setForm] = useState({
+    name: '', phone: '', address: '', note: '',
+    when: 'now', date: '', slot: LUNCH_SLOTS[2],
+    isGroup: false, groupName: '', groupSize: '5',
+  });
   const [errors, setErrors] = useState({});
   const [orderCreated, setOrderCreated] = useState(false);
+  const hasCombo = cart.items.some((item) => getProduct(item.productId)?.days);
+  const scheduled = hasCombo || form.when === 'later';
 
   if (!cart.items.length && !orderCreated) {
     return <Navigate to="/gio-hang" replace />;
@@ -29,6 +44,14 @@ export function CheckoutPage() {
     }
     if (fieldName === 'address') {
       return trimmed ? '' : 'Vui lòng nhập địa chỉ nhận món.';
+    }
+    if (fieldName === 'date' && scheduled) {
+      // ISO yyyy-mm-dd strings compare correctly as text
+      return value >= isoDay(1) && value <= isoDay(14) ? '' : 'Chọn ngày nhận trong 14 ngày tới, từ ngày mai.';
+    }
+    if (fieldName === 'groupSize' && form.isGroup) {
+      const n = Number(value);
+      return Number.isInteger(n) && n >= 2 && n <= 50 ? '' : 'Nhóm cần từ 2 đến 50 người.';
     }
     return '';
   };
@@ -53,6 +76,8 @@ export function CheckoutPage() {
       name: validateField('name', form.name),
       phone: validateField('phone', form.phone),
       address: validateField('address', form.address),
+      date: validateField('date', form.date),
+      groupSize: validateField('groupSize', form.groupSize),
     };
     const filteredErrors = Object.fromEntries(
       Object.entries(nextErrors).filter(([, msg]) => Boolean(msg))
@@ -86,6 +111,12 @@ export function CheckoutPage() {
         note: form.note.trim(),
       },
       subtotal,
+      schedule: scheduled
+        ? { date: viDate(form.date), slot: form.slot, weekly: hasCombo }
+        : null,
+      group: form.isGroup
+        ? { name: form.groupName.trim(), size: Number(form.groupSize) }
+        : null,
       createdAt: new Date().toLocaleString('vi-VN'),
       sourceType: 'demo',
     };
@@ -201,6 +232,98 @@ export function CheckoutPage() {
               </span>
             )}
           </div>
+
+          <fieldset className={c.group}>
+            <legend>{hasCombo ? 'Lịch giao combo tuần' : 'Thời gian nhận món'}</legend>
+            {!hasCombo && (
+              <div className={c.optionRow}>
+                <label>
+                  <input type="radio" name="when" checked={form.when === 'now'} onChange={() => handleFieldChange('when', 'now')} />
+                  Giao trưa nay
+                </label>
+                <label>
+                  <input type="radio" name="when" checked={form.when === 'later'} onChange={() => handleFieldChange('when', 'later')} />
+                  Đặt trước cho ngày khác
+                </label>
+              </div>
+            )}
+            {scheduled && (
+              <div className={c.inline}>
+                <div className={styles.formField}>
+                  <label htmlFor="order-date">
+                    {hasCombo ? 'Bắt đầu từ ngày' : 'Ngày nhận'} <span className={styles.requiredMark}>*</span>
+                  </label>
+                  <input
+                    id="order-date"
+                    type="date"
+                    min={isoDay(1)}
+                    max={isoDay(14)}
+                    value={form.date}
+                    onChange={(e) => handleFieldChange('date', e.target.value)}
+                    onBlur={() => handleFieldBlur('date')}
+                    aria-invalid={Boolean(errors.date)}
+                    aria-describedby={errors.date ? 'err-date' : undefined}
+                  />
+                  {errors.date && <span id="err-date" className={styles.fieldError}>{errors.date}</span>}
+                </div>
+                <div className={styles.formField}>
+                  <label htmlFor="order-slot">Khung giờ nhận</label>
+                  <select id="order-slot" value={form.slot} onChange={(e) => handleFieldChange('slot', e.target.value)}>
+                    {LUNCH_SLOTS.map((slot) => <option key={slot}>{slot}</option>)}
+                  </select>
+                </div>
+              </div>
+            )}
+            {hasCombo && <p className={c.hint}>Bếp giao 5 bữa trưa liên tiếp các ngày làm việc, cùng khung giờ.</p>}
+          </fieldset>
+
+          <fieldset className={c.group}>
+            <legend>Đơn nhóm</legend>
+            <div className={c.optionRow}>
+              <label>
+                <input type="checkbox" checked={form.isGroup} onChange={(e) => handleFieldChange('isGroup', e.target.checked)} />
+                Đặt chung cho cả nhóm / phòng ban
+              </label>
+            </div>
+            {form.isGroup && (
+              <>
+                <div className={c.inline}>
+                  <div className={styles.formField}>
+                    <label htmlFor="group-name">Tên nhóm (tùy chọn)</label>
+                    <input
+                      id="group-name"
+                      type="text"
+                      value={form.groupName}
+                      onChange={(e) => handleFieldChange('groupName', e.target.value)}
+                      placeholder="Ví dụ: Phòng Marketing tầng 5"
+                      maxLength={60}
+                    />
+                  </div>
+                  <div className={styles.formField}>
+                    <label htmlFor="group-size">Số người <span className={styles.requiredMark}>*</span></label>
+                    <input
+                      id="group-size"
+                      type="number"
+                      inputMode="numeric"
+                      min={2}
+                      max={50}
+                      value={form.groupSize}
+                      onChange={(e) => handleFieldChange('groupSize', e.target.value)}
+                      onBlur={() => handleFieldBlur('groupSize')}
+                      aria-invalid={Boolean(errors.groupSize)}
+                      aria-describedby={errors.groupSize ? 'err-group-size' : undefined}
+                    />
+                    {errors.groupSize && <span id="err-group-size" className={styles.fieldError}>{errors.groupSize}</span>}
+                  </div>
+                </div>
+                {!errors.groupSize && Number(form.groupSize) >= 2 && (
+                  <p className={c.hint}>
+                    Chia đều: khoảng {money(Math.ceil(subtotal / Number(form.groupSize) / 1000) * 1000)} / người (chưa gồm phí giao).
+                  </p>
+                )}
+              </>
+            )}
+          </fieldset>
 
           <div className={styles.formField}>
             <label htmlFor="recipient-note">Ghi chú cho bếp (tùy chọn)</label>

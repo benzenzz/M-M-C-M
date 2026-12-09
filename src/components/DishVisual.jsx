@@ -39,7 +39,7 @@ export const DISH_PHOTOS = {
 
 /** A dish served round, like a plate seen from above. Decorative; the card names the dish. */
 export function DishVisual({ product, size = 'md' }) {
-  const photo = DISH_PHOTOS[product.id];
+  const photo = DISH_PHOTOS[product.photoId ?? product.id];
   return (
     <span className={`${s.visual} ${s[size] ?? ''}`} aria-hidden="true">
       {photo && <img src={photo.src} alt="" loading="lazy" decoding="async" />}
@@ -49,7 +49,7 @@ export function DishVisual({ product, size = 'md' }) {
 
 /** Large dish on a turmeric blob, with its photo credit. */
 export function DishStage({ product, caption }) {
-  const photo = DISH_PHOTOS[product.id];
+  const photo = DISH_PHOTOS[product.photoId ?? product.id];
   return (
     <figure className={s.stage}>
       <span className={s.stageBlob} aria-hidden="true" />

@@ -1326,9 +1326,10 @@
 }
 
 .formField input,
+.formField select,
 .formField textarea {
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   padding: 10px 12px;
   border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-sm);

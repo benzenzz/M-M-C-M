@@ -6,6 +6,7 @@ import {
   getProduct,
   getProductsForKitchen,
   money,
+  NOTE_PRESETS,
 } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { AvailabilityBadge, Breadcrumbs } from '../components/DesignSystem';
@@ -19,12 +20,14 @@ export function ProductDetailPage() {
   const product = getProduct(productId);
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState('');
+  const [presets, setPresets] = useState([]);
   const [justAdded, setJustAdded] = useState(false);
   const { add, dialog } = useAddFlow();
 
   useEffect(() => {
     setQuantity(1);
     setNote('');
+    setPresets([]);
     setJustAdded(false);
   }, [productId]);
 
@@ -36,10 +39,10 @@ export function ProductDetailPage() {
     return getProductsForKitchen(kitchen.id).filter((item) => item.id !== product.id);
   }, [product, kitchen]);
 
-  if (!product) return <NotFoundPage />;
+  if (!product || product.days) return <NotFoundPage />;
 
   const handleAdd = () => {
-    const ok = add(product, quantity, note);
+    const ok = add(product, quantity, [...presets, note.trim()].filter(Boolean).join(', '));
     if (ok) {
       setJustAdded(true);
     }
@@ -116,12 +119,34 @@ export function ProductDetailPage() {
                 </div>
               </div>
 
+              <div className={styles.noteField}>
+                <span id="note-presets-label">Khẩu vị của bạn (chọn nhiều được)</span>
+                <div className={styles.chips} role="group" aria-labelledby="note-presets-label">
+                  {NOTE_PRESETS.map((preset) => {
+                    const on = presets.includes(preset);
+                    return (
+                      <button
+                        type="button"
+                        key={preset}
+                        aria-pressed={on}
+                        className={on ? styles.activeChip : styles.chip}
+                        onClick={() =>
+                          setPresets((list) => (on ? list.filter((p) => p !== preset) : [...list, preset]))
+                        }
+                      >
+                        {preset}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <label className={styles.noteField}>
-                <span>Bạn muốn bếp lưu ý gì cho phần ăn này? (tùy chọn)</span>
+                <span>Lưu ý thêm cho bếp (tùy chọn)</span>
                 <textarea
                   value={note}
                   onChange={(event) => setNote(event.target.value)}
-                  placeholder="Ví dụ: ít cay, tách riêng nước sốt"
+                  placeholder="Ví dụ: dị ứng đậu phộng, cơm mềm"
                   maxLength={240}
                 />
               </label>
