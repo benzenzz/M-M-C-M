@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { categories, getKitchen, kitchens, products } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
+import { useFavorites } from '../hooks/useFavorites';
+import { getRating } from '../components/ProductReviews';
 import { EmptyState } from '../components/DesignSystem';
 import kvFlying from '../assets/kv-mam-nha-bay.jpg';
 import kvTable from '../assets/kv-mam-nha-chieu.jpg';
@@ -11,6 +13,7 @@ import d from '../styles/Discovery.module.css';
 
 const SORT_OPTIONS = [
   { id: 'default', label: 'Sắp xếp: Mặc định' },
+  { id: 'rating', label: 'Đánh giá: cao đến thấp' },
   { id: 'price-asc', label: 'Giá: thấp đến cao' },
   { id: 'price-desc', label: 'Giá: cao đến thấp' },
   { id: 'name-asc', label: 'Tên món: A → Z' },
@@ -26,6 +29,8 @@ export function DiscoveryPage() {
   const kitchenFilter = searchParams.get('kitchen') ?? 'all';
   const sort = searchParams.get('sort') ?? 'default';
   const onlyAvailable = searchParams.get('available') === '1';
+  const onlyFavorites = searchParams.get('fav') === '1';
+  const favoriteIds = useFavorites();
 
   const updateParams = (updates) => {
     const next = new URLSearchParams(searchParams);
@@ -51,17 +56,22 @@ export function DiscoveryPage() {
       if (category !== 'all' && product.categoryId !== category) return false;
       if (kitchenFilter !== 'all' && product.kitchenId !== kitchenFilter) return false;
       if (onlyAvailable && !product.isAvailable) return false;
+      if (onlyFavorites && !favoriteIds.includes(product.id)) return false;
       if (!q) return true;
       const kitchenName = getKitchen(product.kitchenId)?.name ?? '';
       const haystack = `${product.name} ${product.description} ${kitchenName} ${product.tags.join(' ')}`.toLowerCase();
       return haystack.includes(q);
     });
 
+    if (sort === 'rating') {
+      const score = (p) => getRating(p.id);
+      return [...list].sort((a, b) => score(b).average - score(a).average || score(b).count - score(a).count);
+    }
     if (sort === 'price-asc') return [...list].sort((a, b) => a.priceVnd - b.priceVnd);
     if (sort === 'price-desc') return [...list].sort((a, b) => b.priceVnd - a.priceVnd);
     if (sort === 'name-asc') return [...list].sort((a, b) => a.name.localeCompare(b.name, 'vi'));
     return list;
-  }, [query, category, kitchenFilter, onlyAvailable, sort]);
+  }, [query, category, kitchenFilter, onlyAvailable, onlyFavorites, favoriteIds, sort]);
 
   const filteredKitchens = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -76,7 +86,8 @@ export function DiscoveryPage() {
     category !== 'all' ||
     kitchenFilter !== 'all' ||
     sort !== 'default' ||
-    onlyAvailable;
+    onlyAvailable ||
+    onlyFavorites;
 
   return (
     <section className={styles.page} aria-labelledby="discovery-heading">
@@ -249,6 +260,15 @@ export function DiscoveryPage() {
                     }
                   />
                   <span>Chỉ hiện món sẵn sàng</span>
+                </label>
+
+                <label className={styles.checkboxLabel}>
+                  <input
+                    type="checkbox"
+                    checked={onlyFavorites}
+                    onChange={(event) => updateParams({ fav: event.target.checked ? '1' : '' })}
+                  />
+                  <span>Món yêu thích ({favoriteIds.length})</span>
                 </label>
 
                 {hasActiveDishFilters && (

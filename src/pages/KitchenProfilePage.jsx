@@ -64,13 +64,13 @@ export function KitchenProfilePage() {
           <p className={styles.lead}>{kitchen.summary}</p>
 
           <div className={styles.kitchenStoryBox}>
-            <h2>Câu chuyện gian bếp</h2>
+            <h2>Câu chuyện thương hiệu</h2>
             <p>{kitchen.story}</p>
           </div>
 
           <dl className={styles.kitchenFacts}>
             <div>
-              <dt>Khu vực tham chiếu</dt>
+              <dt>Khu vực</dt>
               <dd>{kitchen.areaLabel}</dd>
             </div>
             <div>
@@ -82,10 +82,6 @@ export function KitchenProfilePage() {
               <dd>1 mâm / 1 căn bếp</dd>
             </div>
           </dl>
-
-          <p className={styles.microcopy}>
-            {kitchen.demoDisclosure}. Không hiển thị giờ mở cửa, đánh giá sao hay thông tin liên hệ thương mại chưa xác thực.
-          </p>
 
           <div className={styles.kitchenBackRow}>
             <Link className={styles.secondaryButton} to="/kham-pha?view=kitchens">
@@ -120,7 +116,7 @@ export function KitchenProfilePage() {
         )}
 
         {visibleDishes.length ? (
-          <div className={styles.productGrid} style={{ marginTop: '20px' }}>
+          <div className={styles.productGrid} style={{ marginTop: '1.25rem' }}>
             {visibleDishes.map((product) => (
               <DishCard
                 product={product}

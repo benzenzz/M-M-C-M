@@ -58,7 +58,7 @@ export function BrandMark({ variant = 'horizontal', tone = 'color', size, bg }) 
       <MamMark size={markSize} tone={tone} bg={bg} />
       <span className={styles.brandText}>
         <strong>MÂM NHÀ</strong>
-        {variant === 'horizontal' && <small>Nhiều bếp góp vị</small>}
+        {variant === 'horizontal' && <small>Gom đủ vị nhà</small>}
       </span>
     </span>
   );

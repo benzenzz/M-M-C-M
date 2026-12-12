@@ -151,6 +151,67 @@
   color: var(--card-meta);
 }
 
+/* Rating sits after the category on the same line: "Mâm Kho · ★ 4,7 (3)" */
+.rating {
+  margin-left: 0.5rem;
+  padding-left: 0.5rem;
+  border-left: 0.0625rem solid var(--color-border-strong);
+  color: var(--color-deep-brown);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Heart toggle, top-left corner of the card; filled when saved */
+.fav {
+  position: absolute;
+  z-index: 2; /* above the title link that stretches over the card */
+  top: 0.5rem;
+  left: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-brown-muted);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+/* Labelled variant for the dish page: outline pill with text */
+.favLabeled {
+  composes: fav;
+  position: static;
+  width: auto;
+  gap: 0.5rem;
+  grid-auto-flow: column;
+  padding: 0 1rem;
+  border: 0.0625rem solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.fav[aria-pressed='true'] {
+  color: var(--color-brick-red);
+}
+
+.fav[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+.fav:active {
+  transform: scale(0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fav:hover {
+    color: var(--color-brick-red);
+  }
+}
+
 .desc {
   margin: 0;
   font-size: 0.9375rem;

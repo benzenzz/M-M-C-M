@@ -10,9 +10,9 @@ import {
 } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { AvailabilityBadge, Breadcrumbs } from '../components/DesignSystem';
-import { DishCard } from '../components/CatalogCards';
+import { DishCard, FavoriteButton } from '../components/CatalogCards';
 import { DishStage } from '../components/DishVisual';
-import { ProductReviews } from '../components/ProductReviews';
+import { ProductReviews, RatingBadge } from '../components/ProductReviews';
 import { NotFoundPage } from './NotFoundPage';
 import styles from '../styles/App.module.css';
 
@@ -78,6 +78,8 @@ export function ProductDetailPage() {
 
           <div className={styles.pageMetaRow}>
             <AvailabilityBadge isAvailable={product.isAvailable} />
+            <RatingBadge productId={product.id} className={styles.detailRating} />
+            <FavoriteButton product={product} withLabel />
           </div>
 
           {kitchen && (

@@ -28,12 +28,13 @@
   left: 0;
   right: 0;
   bottom: -0.4375rem;
-  border-top: 1px dashed rgba(240, 230, 190, 0.55);
+  border-top: 0.0625rem dashed rgba(240, 230, 190, 0.55);
   pointer-events: none;
 }
 
 .hero {
-  --tray: clamp(16rem, min(36vw, calc(100dvh - 23rem)), 29rem);
+  /* 23rem of copy/picker/header + 2.75rem partner bar */
+  --tray: clamp(16rem, min(36vw, calc(100dvh - 25.75rem)), 29rem);
   --porcelain-ring: 0 0 0 0.3125rem var(--mn-porcelain), 0 0 0 0.40625rem var(--color-ceramic-blue),
     0 0 0 0.6875rem var(--mn-porcelain), 0 0 0 0.75rem var(--mn-ceramic-soft);
   position: relative;
@@ -41,7 +42,7 @@
   display: grid;
   grid-template-rows: 1fr auto;
   gap: 1.5rem;
-  min-height: calc(100dvh - 4.8125rem);
+  min-height: calc(100dvh - 7.5625rem); /* header 4.8125rem + partner bar 2.75rem */
   max-width: calc(var(--container-max) + 2 * var(--gutter));
   margin-inline: auto;
   padding: 1.5rem var(--gutter);
@@ -291,13 +292,112 @@
   width: 31%;
 }
 
+/* A kitchen's dish plate is a link to the dish */
+.plate {
+  display: block;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.plate:focus-visible {
+  outline-offset: 0.875rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plate:hover {
+    transform: scale(1.04);
+  }
+}
+
+/* Category tags pinned on the bowls of the tray photo */
+.spots {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spots li {
+  position: absolute;
+  top: var(--top);
+  transform: translate(-50%, -50%);
+}
+
+.spot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  padding: 0 0.75rem 0 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--mn-porcelain);
+  box-shadow: var(--shadow-lg), 0 0 0 0.0625rem var(--color-border-strong);
+  color: var(--mn-brown);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+/* 44px touch target around the smaller tag */
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: -0.375rem;
+}
+
+.spotDot {
+  width: 0.625rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--mn-brick);
+  box-shadow: 0 0 0 0.1875rem var(--mn-turmeric-soft);
+}
+
+.spot:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover {
+    background-color: var(--mn-turmeric);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .copy {
     animation: rise 520ms var(--ease-out) both;
   }
 
-  .tray img {
+  .photo,
+  .plate {
     animation: settle 620ms var(--ease-out) both;
+  }
+
+  .spots li {
+    animation: rise 420ms var(--ease-out) 300ms both;
+  }
+
+  .spots li:nth-child(2) {
+    animation-delay: 380ms;
+  }
+
+  .spots li:nth-child(3) {
+    animation-delay: 460ms;
+  }
+
+  .spots li:nth-child(4) {
+    animation-delay: 540ms;
   }
 
   .side1 {
@@ -422,8 +522,27 @@
 /* Mobile: copy, tray, then the picker scrolls sideways */
 @media (max-width: 767px) {
   .hero {
-    --tray: min(60vw, 14.5rem);
+    --tray: min(76vw, 18rem);
     min-height: 0;
+  }
+
+  /* Smaller tags without the dot so all four fit on the phone-sized tray */
+  .spots li {
+    top: var(--top-sm);
+  }
+
+  .spot {
+    min-height: 1.75rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .spot::before {
+    inset: -0.5rem -0.25rem;
+  }
+
+  .spotDot {
+    display: none;
   }
 
   .main {

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAccount } from '../context/AccountContext';
+import { BRAND_STORY } from '../data/demoData';
 import { BrandMark } from './BrandMark';
 import { Icon } from './BrandIcons';
 import { DemoBadge, ToastBanner } from './DesignSystem';
@@ -56,6 +57,18 @@ export function Header() {
 
   return (
     <>
+      {!isCheckoutFlow && (
+        <div className={hs.topbar}>
+          <nav className={hs.topbarInner} aria-label="Kênh đối tác">
+            <Link to="/bep-quan-ly" className={hs.topbarStrong}>
+              <Icon name="kitchen" size={18} />
+              Kênh người bán
+            </Link>
+            <Link to="/mo-bep">Mở bếp trên MÂM NHÀ</Link>
+            <Link to="/ho-tro">Hỗ trợ</Link>
+          </nav>
+        </div>
+      )}
       <header className={hs.header}>
         <div className={hs.inner}>
           <Link className={hs.brand} to="/" aria-label="MÂM NHÀ — Về trang chủ">
@@ -134,8 +147,11 @@ export function Header() {
             >
               Mâm của tôi ({itemCount})
             </Link>
-            <Link to="/mo-bep" className={location.pathname === '/mo-bep' ? hs.mobileLinkActive : hs.mobileLink}>
-              Mở bếp trên MÂM NHÀ
+            <Link
+              to="/bep-quan-ly"
+              className={location.pathname === '/bep-quan-ly' ? hs.mobileLinkActive : hs.mobileLink}
+            >
+              Kênh người bán
             </Link>
           </nav>
         )}
@@ -157,7 +173,11 @@ export function Footer() {
       <div className={styles.footerInner}>
         <div className={styles.footerBrandCol}>
           <BrandMark />
-          <p className={styles.footerTagline}>Nhiều bếp góp vị, một Mâm kết nối.</p>
+          <p className={styles.footerTagline}>
+            {BRAND_STORY.keyMessage[0]}
+            <br />
+            {BRAND_STORY.keyMessage[1]}
+          </p>
           <p className={styles.footerNotice}>
             Cơm trưa văn phòng nấu từ nhiều căn bếp nhà ở TP. HCM. Mỗi mâm một bếp, món nấu trong ngày.
           </p>
@@ -171,8 +191,16 @@ export function Footer() {
             <li><Link to="/kham-pha?view=kitchens">Các căn bếp</Link></li>
             <li><Link to="/combo-tuan">Combo tuần</Link></li>
             <li><Link to="/gio-hang">Mâm của tôi</Link></li>
-            <li><Link to="/mo-bep">Mở bếp trên MÂM NHÀ</Link></li>
             <li><Link to="/ho-tro">Hỗ trợ khách hàng</Link></li>
+          </ul>
+        </div>
+
+        <div className={styles.footerLinksCol}>
+          <h3>Đối tác</h3>
+          <ul>
+            <li><Link to="/mo-bep">Mở bếp trên MÂM NHÀ</Link></li>
+            <li><Link to="/bep-quan-ly">Kênh người bán</Link></li>
+            <li><Link to="/quan-tri">Kênh quản trị</Link></li>
           </ul>
         </div>
       </div>

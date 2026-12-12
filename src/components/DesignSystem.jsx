@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { DEMO_BADGE_TEXT } from '../data/demoData';
+import { Icon } from './BrandIcons';
 import styles from '../styles/App.module.css';
 
 export function DemoBadge({ text = DEMO_BADGE_TEXT, subtle = false }) {
@@ -129,6 +130,41 @@ export function ToastBanner({ message, onDismiss, actionTo, actionLabel }) {
  * Reusable accessible modal dialog backed by native HTML <dialog>.
  * Manages focus opening, Escape key cancellation, and safe backdrop closing.
  */
+/** Native modal for a form or a detail view. Escape and a backdrop click close it. */
+export function Dialog({ open, title, onClose, children, id = 'dialog' }) {
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const node = dialogRef.current;
+    if (node && open && !node.open) node.showModal();
+  }, [open]);
+
+  if (!open) return null;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className={styles.modal}
+      aria-labelledby={`${id}-title`}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === dialogRef.current) onClose();
+      }}
+    >
+      <div className={styles.modalHeader}>
+        <h2 id={`${id}-title`}>{title}</h2>
+        <button type="button" className={styles.modalCloseBtn} onClick={onClose} aria-label="Đóng hộp thoại">
+          <Icon name="close" size={20} />
+        </button>
+      </div>
+      {children}
+    </dialog>
+  );
+}
+
 export function ConfirmDialog({
   open,
   title,

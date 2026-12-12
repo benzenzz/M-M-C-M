@@ -197,6 +197,32 @@
   max-width: 34rem;
 }
 
+.meaningsTitle {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-deep-brown);
+}
+
+.meanings {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meanings li {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-brown-muted);
+}
+
+.meanings strong {
+  color: var(--color-deep-brown);
+}
+
 /* Why */
 .features {
   list-style: none;
@@ -308,6 +334,82 @@
 
 .kitchenGrid > li > * {
   flex: 1;
+}
+
+.head .lead {
+  max-width: 46rem;
+  margin: 0.75rem 0 0;
+}
+
+/* Weekly combo card: round dish, kitchen, Monday's menu, price */
+.combo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background-color: var(--color-porcelain);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.combo h3 {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+}
+
+.comboWeek {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-brick-red-hover);
+}
+
+.comboDay {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-brown-muted);
+}
+
+.comboDay span {
+  font-weight: 600;
+  color: var(--color-deep-brown);
+}
+
+.comboPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: auto 0 0; /* price and link line up across cards */
+  padding-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.comboPrice strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-brick-red-hover);
+}
+
+.comboPrice s {
+  font-size: 0.875rem;
+  color: var(--color-brown-muted);
+}
+
+.comboLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-deep-brown);
+  text-decoration: underline;
+  text-decoration-color: var(--color-turmeric-yellow);
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.25em;
 }
 
 /* Menu wall: a plaster wall with a picture rail; each dish hangs in an old wooden frame on a cord. */
@@ -515,6 +617,51 @@
   color: var(--color-brick-red-hover);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.plaque {
+  position: relative;
+}
+
+.plaque h3 {
+  padding-inline: 1.75rem;
+}
+
+.plaqueRating {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-deep-brown);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Heart in the label's top-right corner */
+.plaqueFav {
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-brown-muted);
+  cursor: pointer;
+}
+
+.plaqueFav[aria-pressed='true'] {
+  color: var(--color-brick-red);
+}
+
+.plaqueFav[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plaqueFav:hover {
+    color: var(--color-brick-red);
+  }
 }
 
 .plaqueBtn {

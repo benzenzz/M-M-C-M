@@ -57,7 +57,7 @@ export default function App() {
               <Route path="/mon/:productId" element={<ProductDetailPage />} />
               <Route path="/gio-hang" element={<CartPage />} />
               <Route path="/xac-nhan-don" element={<CheckoutPage />} />
-              <Route path="/don-minh-hoa/:orderId" element={<ConfirmationPage />} />
+              <Route path="/don-hang/:orderId" element={<ConfirmationPage />} />
               <Route path="/nhan-dien" element={<BrandSystemPage />} />
               <Route path="/bep-quan-ly" element={<SellerDashboardPage />} />
               <Route path="/mo-bep" element={<SellerSignupPage />} />

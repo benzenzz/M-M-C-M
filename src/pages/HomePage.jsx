@@ -1,9 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BRAND_STORY, categories, getKitchen, getProductsForCategory, kitchens, money, products } from '../data/demoData';
+import {
+  BRAND_STORY,
+  categories,
+  getKitchen,
+  getProductsForCategory,
+  kitchens,
+  money,
+  products,
+  weeklyCombos,
+} from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { useReveal } from '../hooks/useReveal';
-import { KitchenCard } from '../components/CatalogCards';
+import { FavoriteButton, KitchenCard } from '../components/CatalogCards';
+import { getRating, RatingBadge } from '../components/ProductReviews';
 import { DISH_PHOTOS, DishVisual } from '../components/DishVisual';
 import { Icon } from '../components/BrandIcons';
 import { HomeHero } from '../components/HomeHero';
@@ -48,9 +58,13 @@ export function HomePage() {
   const [storyIndex, setStoryIndex] = useState(0);
   useReveal([tab]);
 
+  // Open dishes first, then the best rated
   const menu = getProductsForCategory(tab)
     .slice()
-    .sort((a, b) => Number(b.isAvailable) - Number(a.isAvailable))
+    .sort(
+      (a, b) =>
+        Number(b.isAvailable) - Number(a.isAvailable) || getRating(b.id).average - getRating(a.id).average
+    )
     .slice(0, 4);
   const story = kitchens[storyIndex];
   const storyDish = products.find((p) => p.kitchenId === story.id && p.isAvailable);
@@ -81,9 +95,17 @@ export function HomePage() {
             <div className={h.aboutCopy} data-reveal>
               <p className={h.pill}>Về MÂM NHÀ</p>
               <h2 id="about-heading" className={h.h2Left}>
-                Một sàn cơm trưa, nhiều căn bếp nhà
+                {BRAND_STORY.bigIdea}
               </h2>
               <p className={h.body}>{BRAND_STORY.body}</p>
+              <h3 className={h.meaningsTitle}>Ý nghĩa của MÂM</h3>
+              <ul className={h.meanings}>
+                {BRAND_STORY.meanings.map((m) => (
+                  <li key={m.title}>
+                    <strong>{m.title}</strong> {m.text}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -131,6 +153,7 @@ export function HomePage() {
               <h2 id="menu-heading" className={h.h2}>
                 Món ngon hôm nay từ nhiều bếp
               </h2>
+              <p className={h.lead}>Xếp theo đánh giá của người đã đặt.</p>
             </header>
             <div className={h.tabs} role="group" aria-label="Lọc món theo mâm">
               {[{ id: 'all', label: 'Tất cả' }, ...MENU_TABS].map((c) => (
@@ -155,6 +178,36 @@ export function HomePage() {
             <div className={h.center}>
               <Link className={h.outline} to={tab === 'all' ? '/kham-pha' : `/kham-pha?category=${tab}`}>
                 Khám phá món hôm nay <Icon name="arrow" size={18} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Weekly combo: order once, lunch Mon–Fri */}
+        <section className={h.sectionTint} aria-labelledby="combo-heading">
+          <div className={h.inner}>
+            <header className={h.head} data-reveal>
+              <p className={h.pill}>Combo tuần</p>
+              <h2 id="combo-heading" className={h.h2}>
+                Đặt một lần, có cơm trưa cả tuần
+              </h2>
+              <p className={h.lead}>
+                Bếp giao từ Thứ 2 đến Thứ 6, mỗi ngày hai món. Rẻ hơn 10% so với đặt lẻ từng ngày.
+              </p>
+            </header>
+            <ul className={h.kitchenGrid}>
+              {weeklyCombos.slice(0, 3).map((combo, i) => (
+                <li key={combo.id} data-reveal style={{ '--d': `${i * 90}ms` }}>
+                  <ComboCard combo={combo} />
+                </li>
+              ))}
+            </ul>
+            <div className={h.center}>
+              <Link className={h.primaryDark} to="/combo-tuan">
+                Xem cả {weeklyCombos.length} combo tuần
+                <span className={h.primaryIcon}>
+                  <Icon name="arrow" size={18} />
+                </span>
               </Link>
             </div>
           </div>
@@ -252,6 +305,29 @@ export function HomePage() {
   );
 }
 
+/** A weekly combo: kitchen, Monday's dishes as a taste of the week, price against ordering day by day. */
+function ComboCard({ combo }) {
+  const kitchen = getKitchen(combo.kitchenId);
+  const monday = combo.days[0].productIds.map((id) => products.find((p) => p.id === id)?.name).join(' + ');
+  return (
+    <article className={h.combo}>
+      <DishVisual product={combo} />
+      <h3>{kitchen?.name}</h3>
+      <p className={h.comboWeek}>5 bữa trưa · Thứ 2 – Thứ 6</p>
+      <p className={h.comboDay}>
+        <span>Thứ 2:</span> {monday}
+      </p>
+      <p className={h.comboPrice}>
+        <strong>{money(combo.priceVnd)}</strong>
+        <s aria-label={`Giá đặt lẻ ${money(combo.fullPriceVnd)}`}>{money(combo.fullPriceVnd)}</s>
+      </p>
+      <Link className={h.comboLink} to="/combo-tuan">
+        Xem thực đơn 5 ngày <span aria-hidden="true">→</span>
+      </Link>
+    </article>
+  );
+}
+
 /** One dish as a framed painting with a museum label under it. */
 function FramedDish({ product, onAdd }) {
   const kitchen = getKitchen(product.kitchenId);
@@ -269,6 +345,8 @@ function FramedDish({ product, onAdd }) {
         <p>
           {kitchen?.name} · <b>{money(product.priceVnd)}</b>
         </p>
+        <RatingBadge productId={product.id} className={h.plaqueRating} />
+        <FavoriteButton product={product} className={h.plaqueFav} />
         <button
           type="button"
           className={h.plaqueBtn}

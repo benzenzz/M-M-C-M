@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { VOUCHERS, XU_WELCOME, money } from '../data/demoData';
+import { VOUCHERS, XU_WELCOME, getKitchen, money, products } from '../data/demoData';
 import { useAccount } from '../context/AccountContext';
+import { useFavorites } from '../hooks/useFavorites';
 import styles from '../styles/App.module.css';
 import a from '../styles/Account.module.css';
 
@@ -77,6 +78,8 @@ function SignInForm() {
 
 export function AccountPage() {
   const { account, signOut } = useAccount();
+  const favoriteIds = useFavorites();
+  const favorites = favoriteIds.map((id) => products.find((p) => p.id === id)).filter(Boolean);
 
   if (!account) {
     return (
@@ -117,6 +120,27 @@ export function AccountPage() {
             ))}
           </ul>
           <p className={a.note}>Chọn voucher ở bước xác nhận đơn, mỗi đơn dùng một voucher.</p>
+        </section>
+
+        <section className={`${a.card} ${a.wide}`} aria-labelledby="fav-heading">
+          <h2 id="fav-heading">Món yêu thích</h2>
+          {favorites.length ? (
+            <ul className={a.orders}>
+              {favorites.map((p) => (
+                <li key={p.id}>
+                  <div>
+                    <Link to={`/mon/${p.id}`}><strong>{p.name}</strong></Link>
+                    <span>{getKitchen(p.kitchenId)?.name}{p.isAvailable ? '' : ' · Tạm hết'}</span>
+                  </div>
+                  <span>{money(p.priceVnd)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={a.note}>
+              Bấm hình trái tim trên món để lưu vào đây. <Link to="/kham-pha">Xem thực đơn</Link>
+            </p>
+          )}
         </section>
 
         <section className={`${a.card} ${a.wide}`} aria-labelledby="orders-heading">

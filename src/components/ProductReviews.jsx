@@ -21,6 +21,26 @@ function readSaved() {
 
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 
+/** Average and count of a dish's reviews (built-in + written in this browser); average 0 when none. */
+export function getRating(productId) {
+  const list = [...readSaved(), ...SEED_REVIEWS].filter((x) => x.productId === productId);
+  return { average: list.length ? list.reduce((sum, x) => sum + x.rating, 0) / list.length : 0, count: list.length };
+}
+
+export const formatRating = (average) =>
+  average.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/** "★ 4,7 (3 đánh giá)", or nothing before the first review. */
+export function RatingBadge({ productId, className }) {
+  const { average, count } = getRating(productId);
+  if (!count) return null;
+  return (
+    <span className={className} aria-label={`${formatRating(average)} trên 5 sao, ${count} đánh giá`}>
+      <span aria-hidden="true">★ {formatRating(average)} ({count})</span>
+    </span>
+  );
+}
+
 export function ProductReviews({ product }) {
   const { account } = useAccount();
   const [saved, setSaved] = useState(readSaved);

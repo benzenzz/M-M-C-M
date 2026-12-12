@@ -13,14 +13,14 @@ const COLOURS = [
   { name: 'Brick Red', hex: '#C8452F', role: 'Màu thương hiệu duy nhất: nút chính, mảng màu poster, logo', share: '≈ 15%' },
   { name: 'Rice Cream', hex: '#FAF3E3', role: 'Nền trang', share: '≈ 55%' },
   { name: 'Porcelain', hex: '#FFFDF9', role: 'Bề mặt: thẻ, header, ô nhập', share: '≈ 15%' },
-  { name: 'Deep Brown', hex: '#4A2E22', role: 'Chữ và nét mực minh họa', share: '≈ 10%' },
+  { name: 'Deep Brown', hex: '#4A2E22', role: 'Chữ và nét mực hình vẽ', share: '≈ 10%' },
   { name: 'Turmeric', hex: '#F2B544', role: 'Điểm nhấn nhỏ: số lượng giỏ, focus, nhãn', share: '≤ 5%' },
-  { name: 'Vegetable Green', hex: '#5E8C4A', role: 'Chỉ dùng trong minh họa rau và trạng thái “còn món”', share: 'trang trí' },
+  { name: 'Vegetable Green', hex: '#5E8C4A', role: 'Chỉ dùng trong hình vẽ rau và trạng thái “còn món”', share: 'trang trí' },
 ];
 
 const TYPE = [
-  { cls: s.tDisplay, spec: 'Space Grotesk 700 · 76/78 · −3% · IN HOA', text: 'Trưa nay, ăn mâm nhà!' },
-  { cls: s.tH1, spec: 'Space Grotesk 700 · 56/64 · −1.5%', text: 'Nhiều bếp góp vị' },
+  { cls: s.tDisplay, spec: 'Space Grotesk 700 · 76/78 · −3% · IN HOA', text: 'Ăn ngon khỏi nghĩ, gom đủ vị nhà.' },
+  { cls: s.tH1, spec: 'Space Grotesk 700 · 56/64 · −1.5%', text: 'Bữa ăn tiện lợi, MÂM NHÀ chẳng vơi.' },
   { cls: s.tH2, spec: 'Space Grotesk 600 · 40/46 · −1.5%', text: 'Chọn mâm theo vị hôm nay' },
   { cls: s.tH3, spec: 'Space Grotesk 600 · 22/28', text: 'Cá kho tiêu · Bếp Nắng' },
   { cls: s.tLead, spec: 'Be Vietnam Pro 400 · 19/30', text: 'Chọn bữa cơm quen thuộc từ những căn bếp riêng, món nào cũng ghi rõ bếp nấu.' },
@@ -37,9 +37,9 @@ const CAT_ICONS = [
 ];
 
 export function BrandSystemPage() {
-  const dish = getProduct('ca-kho-demo');
-  const kitchen = getKitchen('bep-nang-demo');
-  const kitchenDishes = getProductsForKitchen('bep-nang-demo');
+  const dish = getProduct('ca-kho');
+  const kitchen = getKitchen('bep-nang');
+  const kitchenDishes = getProductsForKitchen('bep-nang');
 
   return (
     <div className={s.page}>
@@ -47,8 +47,8 @@ export function BrandSystemPage() {
         <p className={s.kicker}>Hệ nhận diện · bản kiểm tra hệ thống</p>
         <h1>MÂM NHÀ — một mâm, nhiều bếp</h1>
         <p>
-          Trang nội bộ để kiểm tra logo, màu, chữ, hoa văn, biểu tượng và minh họa có cùng một ngôn ngữ hay
-          không. Quy tắc đầy đủ: <code>docs/design/MAM_NHA_BRAND_GUIDELINES.md</code>. Dữ liệu bếp và món là minh họa.
+          Trang nội bộ để kiểm tra logo, màu, chữ, hoa văn, biểu tượng và hình vẽ có cùng một ngôn ngữ hay
+          không. Quy tắc đầy đủ: <code>docs/design/MAM_NHA_BRAND_GUIDELINES.md</code>.
         </p>
       </header>
 
@@ -141,13 +141,13 @@ export function BrandSystemPage() {
             <img src={trayPhoto} alt="" className={s.posterArt} />
             <div className={s.posterFoot}>
               <BrandMark variant="compact" tone="inverted" bg="#C8452F" size={36} />
-              <span>Nhiều bếp góp vị, một Mâm kết nối.</span>
+              <span>Bữa ăn tiện lợi, MÂM NHÀ chẳng vơi.</span>
             </div>
           </article>
 
           <div className={s.cardStack}>
             <article className={s.product}>
-              <img src={caKhoPhoto} alt="Cá kho tộ trong nồi đất (ảnh minh họa, Charles Haynes, CC BY-SA 2.0)" width="560" height="420" />
+              <img src={caKhoPhoto} alt="Cá kho tộ trong nồi đất (ảnh: Charles Haynes, CC BY-SA 2.0)" width="560" height="420" />
               <div className={s.productBody}>
                 <p className={s.productKitchen}><Icon name="kitchen" size={18} /> {kitchen.name}</p>
                 <h3>{dish.name}</h3>
@@ -156,7 +156,7 @@ export function BrandSystemPage() {
                   <b>{money(dish.priceVnd)}</b>
                   <Link to={`/mon/${dish.id}`} className={s.productCta}>Xem món <Icon name="arrow" size={18} /></Link>
                 </div>
-                <p className={s.productMeta}>Ảnh minh họa: Charles Haynes, CC BY-SA 2.0, Wikimedia Commons</p>
+                <p className={s.productMeta}>Ảnh: Charles Haynes, CC BY-SA 2.0, Wikimedia Commons</p>
               </div>
             </article>
 

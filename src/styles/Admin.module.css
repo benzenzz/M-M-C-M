@@ -50,6 +50,7 @@
 }
 
 .scroll {
+  position: relative; /* keeps visually hidden headers inside the scroller */
   overflow-x: auto;
   border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-md);

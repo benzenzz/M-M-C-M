@@ -592,6 +592,13 @@
   margin-bottom: 10px;
 }
 
+.detailRating {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-deep-brown);
+  font-variant-numeric: tabular-nums;
+}
+
 .pageIntro h1 {
   font-size: var(--mn-text-h1);
   font-weight: 700;
@@ -1619,13 +1626,19 @@
 }
 
 .modalCloseBtn {
-  min-width: 40px;
-  min-height: 40px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
   font-size: 22px;
   cursor: pointer;
+}
+
+.modalHeader h2 {
+  margin: 0;
 }
 
 .modal h2 {
@@ -1739,7 +1752,7 @@
   margin-inline: auto;
   padding: 4rem var(--gutter) 2.5rem;
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: var(--space-8);
 }
 

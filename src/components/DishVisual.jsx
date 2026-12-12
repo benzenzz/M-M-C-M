@@ -19,22 +19,22 @@ import canhMang from '../assets/food/canh-mang.jpg';
 import s from '../styles/Cards.module.css';
 
 export const DISH_PHOTOS = {
-  'ca-kho-demo': { src: caKhoTieu, credit: 'Phương Huy, phạm vi công cộng' },
-  'canh-chua-demo': { src: canhChua, credit: 'Phương Huy, phạm vi công cộng' },
-  'cai-thia-nam-demo': { src: caiThiaXaoNam, credit: 'Phương Huy, phạm vi công cộng' },
-  'dau-hu-demo': { src: dauHuSotCa, credit: 'Phương Huy, CC BY-SA 4.0' },
-  'rau-xao-demo': { src: rauMuongXao, credit: 'Andy Wright, CC BY 2.0' },
-  'nam-kho-tieu-demo': { src: dauHuKho, credit: 'Phương Huy, CC0' },
-  'canh-rong-bien-demo': { src: canhRongBien, credit: 'Phương Huy, CC BY-SA 4.0' },
-  'ga-rim-demo': { src: gaKho, credit: 'Phương Huy, CC BY-SA 4.0' },
-  'canh-bi-demo': { src: canhBiDao, credit: 'Phương Huy, CC BY-SA 4.0' },
-  'cha-trung-hap-demo': { src: chaTrungHap, credit: 'Phương Huy, CC0' },
-  'thit-kho-trung-demo': { src: thitKhoTrung, credit: 'HungryHuy, CC BY 2.0' },
-  'suon-ram-man-demo': { src: suonXao, credit: 'Blemo25, CC BY-SA 4.0' },
-  'rau-luoc-kho-quet-demo': { src: khoQuet, credit: 'Phương Huy, phạm vi công cộng' },
-  'ca-loc-kho-to-hue-demo': { src: caKhoTo, credit: 'Charles Haynes, CC BY-SA 2.0' },
-  'tom-rim-thit-demo': { src: tomRimThit, credit: 'Phương Huy, CC0' },
-  'canh-rau-tap-tang-demo': { src: canhMang, credit: 'Viethavvh, CC BY-SA 4.0' },
+  'ca-kho': { src: caKhoTieu, credit: 'Phương Huy, phạm vi công cộng' },
+  'canh-chua': { src: canhChua, credit: 'Phương Huy, phạm vi công cộng' },
+  'cai-thia-nam': { src: caiThiaXaoNam, credit: 'Phương Huy, phạm vi công cộng' },
+  'dau-hu': { src: dauHuSotCa, credit: 'Phương Huy, CC BY-SA 4.0' },
+  'rau-xao': { src: rauMuongXao, credit: 'Andy Wright, CC BY 2.0' },
+  'nam-kho-tieu': { src: dauHuKho, credit: 'Phương Huy, CC0' },
+  'canh-rong-bien': { src: canhRongBien, credit: 'Phương Huy, CC BY-SA 4.0' },
+  'ga-rim': { src: gaKho, credit: 'Phương Huy, CC BY-SA 4.0' },
+  'canh-bi': { src: canhBiDao, credit: 'Phương Huy, CC BY-SA 4.0' },
+  'cha-trung-hap': { src: chaTrungHap, credit: 'Phương Huy, CC0' },
+  'thit-kho-trung': { src: thitKhoTrung, credit: 'HungryHuy, CC BY 2.0' },
+  'suon-ram-man': { src: suonXao, credit: 'Blemo25, CC BY-SA 4.0' },
+  'rau-luoc-kho-quet': { src: khoQuet, credit: 'Phương Huy, phạm vi công cộng' },
+  'ca-loc-kho-to-hue': { src: caKhoTo, credit: 'Charles Haynes, CC BY-SA 2.0' },
+  'tom-rim-thit': { src: tomRimThit, credit: 'Phương Huy, CC0' },
+  'canh-rau-tap-tang': { src: canhMang, credit: 'Viethavvh, CC BY-SA 4.0' },
 };
 
 /** A dish served round, like a plate seen from above. Decorative; the card names the dish. */

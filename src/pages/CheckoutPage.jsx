@@ -151,7 +151,7 @@ export function CheckoutPage() {
     if (account) recordOrder(order, spentXu, earnedXu);
     setOrderCreated(true);
     clearCart();
-    navigate(`/don-minh-hoa/${order.id}`, { state: { order } });
+    navigate(`/don-hang/${order.id}`, { state: { order } });
   };
 
   const errorKeys = Object.keys(errors);

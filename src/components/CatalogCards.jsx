@@ -1,7 +1,33 @@
 import { Link } from 'react-router-dom';
 import { getCategory, getKitchen, getProductsForKitchen, money } from '../data/demoData';
+import { useCart } from '../context/CartContext';
+import { toggleFavorite, useFavorites } from '../hooks/useFavorites';
 import { DISH_PHOTOS, DishVisual } from './DishVisual';
+import { Icon } from './BrandIcons';
+import { RatingBadge } from './ProductReviews';
 import s from '../styles/Cards.module.css';
+
+/** Heart toggle that saves a dish to "Món yêu thích". */
+export function FavoriteButton({ product, withLabel = false, className = withLabel ? s.favLabeled : s.fav }) {
+  const saved = useFavorites().includes(product.id);
+  const { showToast } = useCart();
+  return (
+    <button
+      type="button"
+      className={className}
+      aria-pressed={saved}
+      aria-label={`Lưu ${product.name} vào món yêu thích`}
+      title={saved ? 'Bỏ khỏi món yêu thích' : 'Lưu vào món yêu thích'}
+      onClick={() => {
+        toggleFavorite(product.id);
+        showToast(saved ? `Đã bỏ ${product.name} khỏi món yêu thích.` : `Đã lưu ${product.name} vào món yêu thích.`);
+      }}
+    >
+      <Icon name="favorite" size={20} />
+      {withLabel && <span aria-hidden="true">{saved ? 'Đã lưu yêu thích' : 'Lưu yêu thích'}</span>}
+    </button>
+  );
+}
 
 export function KitchenCard({ kitchen, poster = false }) {
   const dishes = getProductsForKitchen(kitchen.id);
@@ -77,6 +103,7 @@ export function DishCard({ product, onAdd, hideKitchenLink = false, highlight = 
         <DishVisual product={product} />
       </Link>
       {!product.isAvailable && <span className={s.soldOut}>Tạm hết</span>}
+      <FavoriteButton product={product} />
       <h3 className={s.title}>
         <Link to={`/mon/${product.id}`}>{product.name}</Link>
       </h3>
@@ -87,7 +114,10 @@ export function DishCard({ product, onAdd, hideKitchenLink = false, highlight = 
       ) : (
         <p className={s.sub}>{product.description}</p>
       )}
-      <p className={s.meta}>{category?.label ?? 'Món nhà'}</p>
+      <p className={s.meta}>
+        {category?.label ?? 'Món nhà'}
+        <RatingBadge productId={product.id} className={s.rating} />
+      </p>
       <div className={s.foot}>
         <strong className={s.price}>{money(product.priceVnd)}</strong>
         {addButton}

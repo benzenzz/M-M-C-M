@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { kitchens, money, products } from '../data/demoData';
+import { categories, kitchens, money, products } from '../data/demoData';
 import { DISH_PHOTOS } from './DishVisual';
 import { Icon } from './BrandIcons';
 // Wikimedia Commons, credits in the footer and docs/design/ASSET_MANIFEST.md.
@@ -12,12 +12,21 @@ const openCount = products.filter((p) => p.isAvailable).length;
 
 // Each kitchen's suggested tray: one main dish and two sides.
 const KITCHEN_TRAYS = {
-  'bep-nang-demo': ['ca-kho-demo', 'canh-chua-demo', 'cai-thia-nam-demo'],
-  'bep-xanh-demo': ['dau-hu-demo', 'canh-rong-bien-demo', 'nam-kho-tieu-demo'],
-  'bep-pho-demo': ['ga-rim-demo', 'cha-trung-hap-demo', 'canh-bi-demo'],
-  'bep-ma-nau-demo': ['thit-kho-trung-demo', 'rau-luoc-kho-quet-demo', 'suon-ram-man-demo'],
-  'bep-hue-demo': ['ca-loc-kho-to-hue-demo', 'canh-rau-tap-tang-demo', 'tom-rim-thit-demo'],
+  'bep-nang': ['ca-kho', 'canh-chua', 'cai-thia-nam'],
+  'bep-xanh': ['dau-hu', 'canh-rong-bien', 'nam-kho-tieu'],
+  'bep-pho': ['ga-rim', 'cha-trung-hap', 'canh-bi'],
+  'bep-ma-nau': ['thit-kho-trung', 'rau-luoc-kho-quet', 'suon-ram-man'],
+  'bep-hue': ['ca-loc-kho-to-hue', 'canh-rau-tap-tang', 'tom-rim-thit'],
 };
+
+// Tags pinned on the bowls of the tray photo (centre of each bowl, % of the tray); each opens that mâm's dishes.
+// topSm: on phones the two lower tags move apart so they do not overlap.
+const CATEGORY_SPOTS = [
+  { id: 'mon-kho', top: '27%', left: '42%' },
+  { id: 'mon-canh', top: '37%', left: '76%' },
+  { id: 'mon-rau', top: '61%', topSm: '55%', left: '29%' },
+  { id: 'mon-chien', top: '70%', topSm: '77%', left: '64%' },
+].map((spot) => ({ ...spot, label: categories.find((c) => c.id === spot.id).label }));
 
 const TRAYS = [
   {
@@ -25,8 +34,8 @@ const TRAYS = [
     label: 'Mâm Nhà',
     thumb: heroTray,
     kicker: `Cơm trưa văn phòng · ${openCount} món đang mở`,
-    title: 'Trưa nay, ăn mâm nhà.',
-    text: `${kitchens.length} căn bếp nhà ở TP. HCM, nấu trong ngày, mỗi bếp một vị.`,
+    title: 'Ăn ngon khỏi nghĩ, gom đủ vị nhà.',
+    text: `Bữa ăn tiện lợi, MÂM NHÀ chẳng vơi: ${kitchens.length} căn bếp nhà ở TP. HCM, nấu trong ngày, mỗi bếp một vị.`,
     primary: { to: '/kham-pha', label: 'Xem thực đơn hôm nay' },
     secondary: { to: '/kham-pha?view=kitchens', label: 'Các căn bếp' },
   },
@@ -56,7 +65,7 @@ export function HomeHero() {
     <div className={s.mat}>
     <section className={s.hero} aria-labelledby="hero-heading">
       <h1 id="hero-heading" className={s.visuallyHidden}>
-        MÂM NHÀ: cơm trưa từ nhiều căn bếp nhà
+        MÂM NHÀ: ăn ngon khỏi nghĩ, gom đủ vị nhà
       </h1>
       <div className={s.ground} aria-hidden="true">
         <span className={s.sun} />
@@ -96,21 +105,37 @@ export function HomeHero() {
           </div>
         </div>
 
-        <div className={s.stage} aria-hidden="true">
-          <span className={s.waves} />
+        <div className={s.stage}>
+          <span className={s.waves} aria-hidden="true" />
           <div className={s.tray} key={tray.id} data-kind={tray.dishes ? 'kitchen' : 'photo'}>
             {tray.dishes ? (
               tray.dishes.map((d, n) => (
-                <img
+                <Link
                   key={d.id}
-                  className={[s.main1, s.side1, s.side2][n]}
-                  src={DISH_PHOTOS[d.id].src}
-                  alt=""
-                  decoding="async"
-                />
+                  to={`/mon/${d.id}`}
+                  className={`${s.plate} ${[s.main1, s.side1, s.side2][n]}`}
+                  aria-label={`Xem món ${d.name}`}
+                >
+                  <img src={DISH_PHOTOS[d.id].src} alt="" decoding="async" />
+                </Link>
               ))
             ) : (
-              <img className={s.photo} src={heroTray} alt="" width="900" height="900" fetchPriority="high" decoding="async" />
+              <>
+                <img className={s.photo} src={heroTray} alt="" width="900" height="900" fetchPriority="high" decoding="async" />
+                <ul className={s.spots} aria-label="Chọn món theo mâm">
+                  {CATEGORY_SPOTS.map((spot) => (
+                    <li
+                      key={spot.id}
+                      style={{ '--top': spot.top, '--top-sm': spot.topSm ?? spot.top, left: spot.left }}
+                    >
+                      <Link className={s.spot} to={`/kham-pha?category=${spot.id}`}>
+                        <span className={s.spotDot} aria-hidden="true" />
+                        {spot.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </div>
         </div>

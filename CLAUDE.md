@@ -38,9 +38,9 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 | `/mon/:productId` | Chi tiết món | `src/pages/ProductDetailPage.jsx` |
 | `/gio-hang` | Giỏ hàng | `src/pages/CartPage.jsx` |
 | `/xac-nhan-don` | Checkout mô phỏng | `src/pages/CheckoutPage.jsx` |
-| `/don-minh-hoa/:orderId` | Xác nhận đơn | `src/pages/ConfirmationPage.jsx` |
+| `/don-hang/:orderId` | Xác nhận đơn | `src/pages/ConfirmationPage.jsx` |
 | `/mo-bep` | Đăng ký mở bếp (seller signup, local state only) | `src/pages/SellerSignupPage.jsx` |
-| `/bep-quan-ly` | Bếp quản lý (seller, sample orders, local state only) | `src/pages/SellerDashboardPage.jsx` |
+| `/bep-quan-ly` | Kênh người bán: `?muc=` tong-quan / don-hang / thuc-don / gian-hang (sections in `src/components/seller/`; store info + menu edits in localStorage `mam-nha-seller-v1`, orders page state) | `src/pages/SellerDashboardPage.jsx` |
 | `/tai-khoan` | Đăng nhập / tài khoản (Mâm Xu, voucher, đơn đã đặt; localStorage only) | `src/pages/AccountPage.jsx` |
 | `/ho-tro` | Hỗ trợ khách hàng (FAQ + yêu cầu hỗ trợ, `?don=` prefills order) | `src/pages/SupportPage.jsx` |
 | `/quan-tri` | Quản trị toàn sàn (đơn, bếp, món, đánh giá, hỗ trợ, voucher; page state only, not linked publicly) | `src/pages/AdminPage.jsx` |
