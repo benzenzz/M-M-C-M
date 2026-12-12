@@ -47,16 +47,13 @@ export function DishVisual({ product, size = 'md' }) {
   );
 }
 
-/** Large dish on a turmeric blob, with its photo credit. */
+/** Large dish on a turmeric blob. Photo credits live in the footer. */
 export function DishStage({ product, caption }) {
-  const photo = DISH_PHOTOS[product.photoId ?? product.id];
   return (
     <figure className={s.stage}>
       <span className={s.stageBlob} aria-hidden="true" />
       <DishVisual product={product} size="lg" />
-      <figcaption className={s.stageCaption}>
-        {caption ?? (photo ? `Ảnh: ${photo.credit}, Wikimedia Commons` : 'Chưa có ảnh món')}
-      </figcaption>
+      {caption && <figcaption className={s.stageCaption}>{caption}</figcaption>}
     </figure>
   );
 }

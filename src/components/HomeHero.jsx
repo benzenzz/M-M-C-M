@@ -8,7 +8,6 @@ import heroTray from '../assets/food/hero-mam-com-tray.jpg';
 import s from '../styles/HomeHero.module.css';
 
 const byId = (id) => products.find((p) => p.id === id);
-const openCount = products.filter((p) => p.isAvailable).length;
 
 // Each kitchen's suggested tray: one main dish and two sides.
 const KITCHEN_TRAYS = {
@@ -31,11 +30,11 @@ const CATEGORY_SPOTS = [
 const TRAYS = [
   {
     id: 'mam',
-    label: 'Mâm Nhà',
+    label: 'Tất cả bếp',
     thumb: heroTray,
-    kicker: `Cơm trưa văn phòng · ${openCount} món đang mở`,
+    kicker: 'Nhiều bếp góp vị, một Mâm kết nối',
     title: 'Ăn ngon khỏi nghĩ, gom đủ vị nhà.',
-    text: `Bữa ăn tiện lợi, MÂM NHÀ chẳng vơi: ${kitchens.length} căn bếp nhà ở TP. HCM, nấu trong ngày, mỗi bếp một vị.`,
+    text: 'Bữa ăn tiện lợi, MÂM NHÀ chẳng vơi. Trưa nay ăn cơm nhà!',
     primary: { to: '/kham-pha', label: 'Xem thực đơn hôm nay' },
     secondary: { to: '/kham-pha?view=kitchens', label: 'Các căn bếp' },
   },
@@ -147,7 +146,7 @@ export function HomeHero() {
         </p>
         <ul>
           {TRAYS.map((t) => (
-            <li key={t.id}>
+            <li key={t.id} className={t.id === 'mam' ? s.pickAll : undefined}>
               <button
                 type="button"
                 className={s.pick}

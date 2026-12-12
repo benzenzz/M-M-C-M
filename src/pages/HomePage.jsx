@@ -53,7 +53,7 @@ const EDGE_DECOR = [
 const MENU_TABS = categories.filter((c) => c.id !== 'all');
 
 export function HomePage() {
-  const { add, dialog } = useAddFlow();
+  const { choose, dialog } = useAddFlow();
   const [tab, setTab] = useState('all');
   const [storyIndex, setStoryIndex] = useState(0);
   useReveal([tab]);
@@ -171,7 +171,7 @@ export function HomePage() {
             <ul className={h.gallery} aria-live="polite">
               {menu.map((product, i) => (
                 <li key={product.id} data-reveal style={{ '--d': `${i * 80}ms` }}>
-                  <FramedDish product={product} onAdd={add} />
+                  <FramedDish product={product} onAdd={choose} />
                 </li>
               ))}
             </ul>
@@ -189,7 +189,7 @@ export function HomePage() {
             <header className={h.head} data-reveal>
               <p className={h.pill}>Combo tuần</p>
               <h2 id="combo-heading" className={h.h2}>
-                Đặt một lần, có cơm trưa cả tuần
+                Chọn một lần, an tâm cả tuần
               </h2>
               <p className={h.lead}>
                 Bếp giao từ Thứ 2 đến Thứ 6, mỗi ngày hai món. Rẻ hơn 10% so với đặt lẻ từng ngày.
@@ -204,7 +204,7 @@ export function HomePage() {
             </ul>
             <div className={h.center}>
               <Link className={h.primaryDark} to="/combo-tuan">
-                Xem cả {weeklyCombos.length} combo tuần
+                Xem các combo tuần
                 <span className={h.primaryIcon}>
                   <Icon name="arrow" size={18} />
                 </span>
@@ -230,7 +230,7 @@ export function HomePage() {
           </ul>
           <div className={h.center}>
             <Link className={h.outline} to="/kham-pha?view=kitchens">
-              Xem cả {kitchens.length} căn bếp <Icon name="arrow" size={18} />
+              Xem các căn bếp <Icon name="arrow" size={18} />
             </Link>
           </div>
         </section>
@@ -287,7 +287,7 @@ export function HomePage() {
             <div>
               <h2 id="cta-heading">Trưa nay ăn gì? Mở mâm xem món hôm nay</h2>
               <p>
-                {products.filter((p) => p.isAvailable).length} món từ {kitchens.length} căn bếp đang chờ bạn chọn.
+                Món nấu trong ngày từ nhiều căn bếp đang chờ bạn chọn.
               </p>
             </div>
             <Link className={h.primaryDark} to="/kham-pha">

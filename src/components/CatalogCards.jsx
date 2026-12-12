@@ -48,7 +48,6 @@ export function KitchenCard({ kitchen, poster = false }) {
         <div className={s.posterFoot}>
           <span className={s.posterMeta}>
             <span>{kitchen.areaLabel}</span>
-            <strong className={s.price}>{dishes.length} món</strong>
           </span>
           <Link className={s.visit} to={`/bep/${kitchen.id}`} aria-label={`Ghé ${kitchen.name}`}>
             Ghé bếp <span aria-hidden="true">→</span>
@@ -67,7 +66,6 @@ export function KitchenCard({ kitchen, poster = false }) {
         <Link to={`/bep/${kitchen.id}`}>{kitchen.name}</Link>
       </h3>
       <p className={s.sub}>{kitchen.cuisineStyle}</p>
-      <p className={s.meta}>{dishes.length} món trong thực đơn</p>
       <p className={s.desc}>{kitchen.summary}</p>
       <div className={s.foot}>
         <span className={s.note}>{kitchen.areaLabel}</span>

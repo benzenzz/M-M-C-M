@@ -1,17 +1,19 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getCategory, getKitchen, getProductsForKitchen } from '../data/demoData';
+import { getCategory, getKitchen, getProduct, getProductsForKitchen, money, weeklyCombos } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { Breadcrumbs, EmptyState } from '../components/DesignSystem';
 import { DishCard } from '../components/CatalogCards';
 import { DishStage } from '../components/DishVisual';
 import { NotFoundPage } from './NotFoundPage';
 import styles from '../styles/App.module.css';
+import c from '../styles/Combo.module.css';
 
 export function KitchenProfilePage() {
   const { kitchenId } = useParams();
   const kitchen = getKitchen(kitchenId);
-  const { add, dialog } = useAddFlow();
+  const combo = weeklyCombos.find((item) => item.kitchenId === kitchenId);
+  const { add, choose, dialog } = useAddFlow();
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   const allKitchenDishes = useMemo(
@@ -22,11 +24,10 @@ export function KitchenProfilePage() {
   const kitchenCategories = useMemo(() => {
     const ids = new Set(allKitchenDishes.map((d) => d.categoryId));
     return [
-      { id: 'all', label: `Tất cả (${allKitchenDishes.length})` },
+      { id: 'all', label: 'Tất cả' },
       ...[...ids].map((id) => {
         const cat = getCategory(id);
-        const count = allKitchenDishes.filter((d) => d.categoryId === id).length;
-        return { id, label: `${cat?.label ?? id} (${count})` };
+        return { id, label: cat?.label ?? id };
       }),
     ];
   }, [allKitchenDishes]);
@@ -74,10 +75,6 @@ export function KitchenProfilePage() {
               <dd>{kitchen.areaLabel}</dd>
             </div>
             <div>
-              <dt>Số món</dt>
-              <dd>{allKitchenDishes.length} món</dd>
-            </div>
-            <div>
               <dt>Quy tắc đặt món</dt>
               <dd>1 mâm / 1 căn bếp</dd>
             </div>
@@ -90,6 +87,34 @@ export function KitchenProfilePage() {
           </div>
         </div>
       </div>
+
+      {combo && (
+        <section className={styles.section} aria-labelledby="kitchen-combo-heading">
+          <div className={styles.sectionHeaderRow}>
+            <div className={styles.sectionHeading}>
+              <h2 id="kitchen-combo-heading">Combo tuần của {kitchen.name}</h2>
+            </div>
+          </div>
+          <article className={`${c.card} ${c.kitchenCombo}`}>
+            <ol className={c.days}>
+              {combo.days.map((day) => (
+                <li key={day.label}>
+                  <strong>{day.label}</strong>
+                  <span>{day.productIds.map((id) => getProduct(id)?.name).join(' + ')}</span>
+                </li>
+              ))}
+            </ol>
+            <p className={c.price}>
+              <strong>{money(combo.priceVnd)}</strong>
+              <s aria-label={`Giá đặt lẻ ${money(combo.fullPriceVnd)}`}>{money(combo.fullPriceVnd)}</s>
+              <span>/ 5 bữa trưa</span>
+            </p>
+            <button type="button" className={styles.primaryButton} onClick={() => add(combo, 1, '')}>
+              Đặt combo tuần này
+            </button>
+          </article>
+        </section>
+      )}
 
       {/* Dish-level section */}
       <section className={styles.section} aria-labelledby="kitchen-menu-heading">
@@ -120,7 +145,7 @@ export function KitchenProfilePage() {
             {visibleDishes.map((product) => (
               <DishCard
                 product={product}
-                onAdd={add}
+                onAdd={choose}
                 hideKitchenLink
                 key={product.id}
               />

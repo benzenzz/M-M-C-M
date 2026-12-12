@@ -302,6 +302,7 @@ export function CheckoutPage() {
 
           <fieldset className={c.group}>
             <legend>Đơn nhóm</legend>
+            <p className={c.hint}>Đồng nghiệp cùng đặt, mâm trưa thêm vui.</p>
             <div className={c.optionRow}>
               <label>
                 <input type="checkbox" checked={form.isGroup} onChange={(e) => handleFieldChange('isGroup', e.target.checked)} />

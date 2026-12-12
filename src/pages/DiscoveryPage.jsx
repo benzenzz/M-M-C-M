@@ -20,7 +20,7 @@ const SORT_OPTIONS = [
 ];
 
 export function DiscoveryPage() {
-  const { add, dialog } = useAddFlow();
+  const { choose, dialog } = useAddFlow();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const view = searchParams.get('view') === 'kitchens' ? 'kitchens' : 'dishes';
@@ -108,8 +108,8 @@ export function DiscoveryPage() {
           </h1>
           <p className={d.lead}>
             {view === 'kitchens'
-              ? `${kitchens.length} căn bếp nhà ở TP. HCM. Ghé hồ sơ từng bếp để xem thực đơn và cách nấu.`
-              : `${products.filter((p) => p.isAvailable).length} món nấu trong ngày từ ${kitchens.length} căn bếp. Lọc theo mâm, theo bếp, hoặc tìm theo tên món.`}
+              ? 'Nhiều căn bếp nhà ở TP. HCM. Ghé hồ sơ từng bếp để xem thực đơn và cách nấu.'
+              : 'Món nấu trong ngày từ nhiều căn bếp. Lọc theo mâm, theo bếp, hoặc tìm theo tên món.'}
           </p>
           <div className={styles.viewTabs} role="tablist" aria-label="Chế độ xem khám phá">
             <button
@@ -119,7 +119,7 @@ export function DiscoveryPage() {
               className={view === 'dishes' ? styles.viewTabActive : styles.viewTab}
               onClick={() => updateParams({ view: 'dishes' })}
             >
-              Khám phá món ({products.length})
+              Khám phá món
             </button>
             <button
               type="button"
@@ -128,7 +128,7 @@ export function DiscoveryPage() {
               className={view === 'kitchens' ? styles.viewTabActive : styles.viewTab}
               onClick={() => updateParams({ view: 'kitchens' })}
             >
-              Các căn bếp ({kitchens.length})
+              Các căn bếp
             </button>
           </div>
         </div>
@@ -162,7 +162,7 @@ export function DiscoveryPage() {
 
           <div className={styles.resultSummaryRow}>
             <p>
-              Hiển thị <strong>{filteredKitchens.length}</strong> / {kitchens.length} căn bếp
+              Hiển thị <strong>{filteredKitchens.length}</strong> căn bếp
             </p>
             <button
               type="button"
@@ -210,7 +210,7 @@ export function DiscoveryPage() {
                   value={kitchenFilter}
                   onChange={(event) => updateParams({ kitchen: event.target.value })}
                 >
-                  <option value="all">Tất cả căn bếp ({kitchens.length})</option>
+                  <option value="all">Tất cả căn bếp</option>
                   {kitchens.map((k) => (
                     <option key={k.id} value={k.id}>
                       {k.name}
@@ -286,7 +286,7 @@ export function DiscoveryPage() {
 
           <div className={styles.resultSummaryRow} aria-live="polite">
             <p>
-              Hiển thị <strong>{filteredDishes.length}</strong> / {products.length} món
+              Hiển thị <strong>{filteredDishes.length}</strong> món
               {kitchenFilter !== 'all' && (
                 <> · Đang lọc từ <strong>{getKitchen(kitchenFilter)?.name}</strong></>
               )}
@@ -300,7 +300,7 @@ export function DiscoveryPage() {
             <>
               <div className={styles.productGrid}>
                 {filteredDishes.map((product) => (
-                  <DishCard product={product} onAdd={add} key={product.id} />
+                  <DishCard product={product} onAdd={choose} key={product.id} />
                 ))}
               </div>
               <div className={styles.listFooterPrompt}>

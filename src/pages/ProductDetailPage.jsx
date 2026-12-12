@@ -6,8 +6,8 @@ import {
   getProduct,
   getProductsForKitchen,
   money,
-  NOTE_PRESETS,
 } from '../data/demoData';
+import { DishOptions } from '../components/DishOptions';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { AvailabilityBadge, Breadcrumbs } from '../components/DesignSystem';
 import { DishCard, FavoriteButton } from '../components/CatalogCards';
@@ -19,16 +19,10 @@ import styles from '../styles/App.module.css';
 export function ProductDetailPage() {
   const { productId } = useParams();
   const product = getProduct(productId);
-  const [quantity, setQuantity] = useState(1);
-  const [note, setNote] = useState('');
-  const [presets, setPresets] = useState([]);
   const [justAdded, setJustAdded] = useState(false);
-  const { add, dialog } = useAddFlow();
+  const { add, choose, dialog } = useAddFlow();
 
   useEffect(() => {
-    setQuantity(1);
-    setNote('');
-    setPresets([]);
     setJustAdded(false);
   }, [productId]);
 
@@ -41,13 +35,6 @@ export function ProductDetailPage() {
   }, [product, kitchen]);
 
   if (!product || product.days) return <NotFoundPage />;
-
-  const handleAdd = () => {
-    const ok = add(product, quantity, [...presets, note.trim()].filter(Boolean).join(', '));
-    if (ok) {
-      setJustAdded(true);
-    }
-  };
 
   return (
     <section className={styles.page} aria-labelledby="product-heading">
@@ -100,71 +87,17 @@ export function ProductDetailPage() {
 
 
           {product.isAvailable ? (
-            <div className={styles.detailForm}>
-              <div className={styles.detailQtyRow}>
-                <span className={styles.detailQtyLabel}>Số lượng phần</span>
-                <div className={styles.quantity}>
-                  <button
-                    type="button"
-                    aria-label="Giảm số lượng"
-                    onClick={() => setQuantity((v) => Math.max(1, v - 1))}
-                  >
-                    −
-                  </button>
-                  <span aria-live="polite">{quantity}</span>
-                  <button
-                    type="button"
-                    aria-label="Tăng số lượng"
-                    onClick={() => setQuantity((v) => Math.min(99, v + 1))}
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.noteField}>
-                <span id="note-presets-label">Khẩu vị của bạn (chọn nhiều được)</span>
-                <div className={styles.chips} role="group" aria-labelledby="note-presets-label">
-                  {NOTE_PRESETS.map((preset) => {
-                    const on = presets.includes(preset);
-                    return (
-                      <button
-                        type="button"
-                        key={preset}
-                        aria-pressed={on}
-                        className={on ? styles.activeChip : styles.chip}
-                        onClick={() =>
-                          setPresets((list) => (on ? list.filter((p) => p !== preset) : [...list, preset]))
-                        }
-                      >
-                        {preset}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <label className={styles.noteField}>
-                <span>Lưu ý thêm cho bếp (tùy chọn)</span>
-                <textarea
-                  value={note}
-                  onChange={(event) => setNote(event.target.value)}
-                  placeholder="Ví dụ: dị ứng đậu phộng, cơm mềm"
-                  maxLength={240}
-                />
-              </label>
-
-              <div className={styles.detailActionRow}>
-                <button type="button" className={styles.primaryButton} onClick={handleAdd}>
-                  Thêm vào mâm · {money(product.priceVnd * quantity)}
-                </button>
-                {justAdded && (
-                  <Link className={styles.secondaryButton} to="/gio-hang">
-                    Xem Mâm của tôi →
-                  </Link>
-                )}
-              </div>
-            </div>
+            <DishOptions
+              key={product.id}
+              product={product}
+              onSubmit={(quantity, note) => setJustAdded(add(product, quantity, note))}
+            >
+              {justAdded && (
+                <Link className={styles.secondaryButton} to="/gio-hang">
+                  Xem Mâm của tôi →
+                </Link>
+              )}
+            </DishOptions>
           ) : (
             <div className={styles.unavailableBox} role="status">
               <strong>Món này hiện tạm hết.</strong>
@@ -197,7 +130,7 @@ export function ProductDetailPage() {
           </div>
           <div className={styles.productGrid}>
             {sameKitchenDishes.map((item) => (
-              <DishCard product={item} onAdd={add} hideKitchenLink key={item.id} />
+              <DishCard product={item} onAdd={choose} hideKitchenLink key={item.id} />
             ))}
           </div>
         </section>

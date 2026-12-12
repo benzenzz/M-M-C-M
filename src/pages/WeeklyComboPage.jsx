@@ -16,7 +16,7 @@ export function WeeklyComboPage() {
       <div className={styles.pageIntro}>
         <h1 id="combo-heading">Combo tuần</h1>
         <p className={styles.lead}>
-          Đặt một lần cho cả tuần: bếp giao cơm trưa từ Thứ 2 đến Thứ 6, rẻ hơn 10% so với đặt lẻ từng ngày.
+          Chọn một lần, an tâm cả tuần: bếp giao cơm trưa từ Thứ 2 đến Thứ 6, rẻ hơn 10% so với đặt lẻ từng ngày.
           Chọn ngày bắt đầu ở bước xác nhận đơn.
         </p>
       </div>

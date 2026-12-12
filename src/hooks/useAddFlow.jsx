@@ -1,15 +1,19 @@
 import { useState } from 'react';
-import { getKitchen } from '../data/demoData';
+import { getKitchen, money } from '../data/demoData';
 import { useCart } from '../context/CartContext';
 import { CartConflictDialog } from '../components/CartComponents';
+import { Dialog } from '../components/DesignSystem';
+import { DishOptions } from '../components/DishOptions';
 
 /**
  * Shared hook for adding a dish to the single-kitchen cart,
  * handling same-kitchen feedback and cross-kitchen conflict confirmation.
+ * `add` puts a dish in straight away; `choose` (dish cards) first asks for portions, taste and a note.
  */
 export function useAddFlow() {
   const { addProduct, replaceWith, showToast } = useCart();
   const [conflict, setConflict] = useState(null);
+  const [choosing, setChoosing] = useState(null);
 
   const add = (product, quantity = 1, note = '') => {
     const result = addProduct(product.id, quantity, note);
@@ -41,12 +45,32 @@ export function useAddFlow() {
   };
 
   const dialog = (
-    <CartConflictDialog
-      product={conflict?.product ?? null}
-      onClose={() => setConflict(null)}
-      onReplace={confirmReplace}
-    />
+    <>
+      <Dialog open={Boolean(choosing)} title={choosing?.name ?? ''} onClose={() => setChoosing(null)} id="dish-options">
+        {choosing && (
+          <>
+            <p>
+              {getKitchen(choosing.kitchenId)?.name} · {money(choosing.priceVnd)} / phần
+            </p>
+            <DishOptions
+              product={choosing}
+              idPrefix="dish-options"
+              onSubmit={(quantity, note) => {
+                const product = choosing;
+                setChoosing(null);
+                add(product, quantity, note);
+              }}
+            />
+          </>
+        )}
+      </Dialog>
+      <CartConflictDialog
+        product={conflict?.product ?? null}
+        onClose={() => setConflict(null)}
+        onReplace={confirmReplace}
+      />
+    </>
   );
 
-  return { add, dialog };
+  return { add, choose: setChoosing, dialog };
 }

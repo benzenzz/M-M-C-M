@@ -2,6 +2,33 @@
   max-width: 32rem;
 }
 
+/* Sign in / sign up switch at the top of the form card: underlined tabs, so the turmeric submit stays the only filled action */
+.authTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 0.0625rem solid var(--color-border);
+}
+
+.authTabs button {
+  min-height: 2.75rem;
+  margin-bottom: -0.0625rem;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-bottom: 0.125rem solid transparent;
+  background: transparent;
+  color: var(--color-brown-muted);
+  font: inherit;
+  font-size: var(--mn-text-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.authTabs button[aria-pressed='true'] {
+  color: var(--color-deep-brown);
+  border-bottom-color: var(--color-brick-red);
+  font-weight: 700;
+}
+
 .card {
   display: grid;
   gap: 1rem;

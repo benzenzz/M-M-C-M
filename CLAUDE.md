@@ -41,7 +41,7 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 | `/don-hang/:orderId` | Xác nhận đơn | `src/pages/ConfirmationPage.jsx` |
 | `/mo-bep` | Đăng ký mở bếp (seller signup, local state only) | `src/pages/SellerSignupPage.jsx` |
 | `/bep-quan-ly` | Kênh người bán: `?muc=` tong-quan / don-hang / thuc-don / gian-hang (sections in `src/components/seller/`; store info + menu edits in localStorage `mam-nha-seller-v1`, orders page state) | `src/pages/SellerDashboardPage.jsx` |
-| `/tai-khoan` | Đăng nhập / tài khoản (Mâm Xu, voucher, đơn đã đặt; localStorage only) | `src/pages/AccountPage.jsx` |
+| `/tai-khoan` | Đăng nhập / đăng ký (`?che-do=dang-ky`; phone + password, SHA-256 hash in localStorage `mam-nha-users-v1`), tài khoản (Mâm Xu, voucher, đơn đã đặt) | `src/pages/AccountPage.jsx` |
 | `/ho-tro` | Hỗ trợ khách hàng (FAQ + yêu cầu hỗ trợ, `?don=` prefills order) | `src/pages/SupportPage.jsx` |
 | `/quan-tri` | Quản trị toàn sàn (đơn, bếp, món, đánh giá, hỗ trợ, voucher; page state only, not linked publicly) | `src/pages/AdminPage.jsx` |
 | `*` | 404 | `src/pages/NotFoundPage.jsx` |
@@ -97,7 +97,9 @@ Build base path: `/M-M-C-M/` (GitHub Pages).
 - Visual direction: Asian minimalism (rice-paper ground, Lora + Be Vietnam Pro, seigaiha waves, red seal, lacquer tray).
 - Home hero (`HomeHero.jsx`): fits one screen; kitchen picker (circular plates) swaps the kitchen's tray in place, no arrows.
 - Home menu: dishes hung as framed paintings on a wall. Discovery hero: vintage food-poster print; filter panel is not sticky.
-- Fictional kitchen names (not real restaurants) for public demo.
+- Fictional kitchen names (not real restaurants) for public demo. 2026-12-13: the 5 bếp will become categories holding the 11 team-invented shops from the report (MN001–006, MN012–016); the 5 real restaurants (MN007–011) stay off the site.
+- Dish cards open the same options dialog as the dish page (`useAddFlow().choose`, `src/components/DishOptions.jsx`); `add` stays for combos.
+- No per-image photo credit captions; credits live in the footer only.
 - Simulated checkout with 4 illustrative fields + explicit no-submit notice.
 - SVG vector illustrations as image placeholders.
 

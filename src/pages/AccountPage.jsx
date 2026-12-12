@@ -7,28 +7,79 @@ import styles from '../styles/App.module.css';
 import a from '../styles/Account.module.css';
 
 const PHONE_RE = /^0\d{8,10}$/;
+const USERS_KEY = 'mam-nha-users-v1';
+const cleanPhone = (value) => value.replace(/[\s.-]/g, '');
 
-function SignInForm() {
+// shortcut: accounts and password hashes live in this browser only; move to a server with real auth when one exists
+function readUsers() {
+  try {
+    const users = JSON.parse(localStorage.getItem(USERS_KEY));
+    return users && typeof users === 'object' ? users : {};
+  } catch {
+    // corrupt or blocked storage reads as no saved accounts, same as a first visit
+    return {};
+  }
+}
+
+async function hashPassword(phone, password) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${phone}:${password}`));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function AuthForm() {
   const { signIn } = useAccount();
   const navigate = useNavigate();
-  const [params] = useSearchParams();
-  const [form, setForm] = useState({ name: '', phone: '' });
+  const [params, setParams] = useSearchParams();
+  const signup = params.get('che-do') === 'dang-ky';
+  const keys = signup ? ['name', 'phone', 'password', 'confirm'] : ['phone', 'password'];
+  const [form, setForm] = useState({ name: '', phone: '', password: '', confirm: '' });
   const [errors, setErrors] = useState({});
 
   const check = (key, value) => {
     if (key === 'name') return value.trim() ? '' : 'Vui lòng nhập tên của bạn.';
-    return PHONE_RE.test(value.replace(/[\s.-]/g, '')) ? '' : 'Nhập số điện thoại gồm 9–11 chữ số bắt đầu bằng 0.';
+    if (key === 'phone') return PHONE_RE.test(cleanPhone(value)) ? '' : 'Nhập số điện thoại gồm 9–11 chữ số bắt đầu bằng 0.';
+    if (key === 'password') {
+      if (!signup) return value ? '' : 'Vui lòng nhập mật khẩu.';
+      return value.length >= 6 ? '' : 'Mật khẩu cần ít nhất 6 ký tự.';
+    }
+    return value === form.password ? '' : 'Mật khẩu nhập lại chưa khớp.';
   };
 
-  const submit = (event) => {
+  const switchMode = (toSignup) => {
+    setErrors({});
+    const next = new URLSearchParams(params);
+    if (toSignup) next.set('che-do', 'dang-ky');
+    else next.delete('che-do');
+    setParams(next, { replace: true });
+  };
+
+  const submit = async (event) => {
     event.preventDefault();
-    const next = { name: check('name', form.name), phone: check('phone', form.phone) };
+    const next = Object.fromEntries(keys.map((key) => [key, check(key, form[key])]));
+    const phone = cleanPhone(form.phone);
+    const users = readUsers();
+    if (!next.phone && signup && users[phone]) next.phone = 'Số này đã có tài khoản. Chọn Đăng nhập ở trên.';
+    if (!next.phone && !signup && !users[phone]) next.phone = 'Số này chưa có tài khoản. Chọn Đăng ký ở trên.';
+    if (!signup && !next.phone && !next.password && (await hashPassword(phone, form.password)) !== users[phone].hash) {
+      next.password = 'Mật khẩu chưa đúng.';
+    }
     setErrors(next);
-    if (next.name || next.phone) {
-      document.getElementById(next.name ? 'login-name' : 'login-phone')?.focus();
+    const firstError = keys.find((key) => next[key]);
+    if (firstError) {
+      document.getElementById(`login-${firstError}`)?.focus();
       return;
     }
-    signIn(form.name.trim(), form.phone.replace(/[\s.-]/g, ''));
+
+    let name = users[phone]?.name;
+    if (signup) {
+      name = form.name.trim();
+      try {
+        localStorage.setItem(USERS_KEY, JSON.stringify({ ...users, [phone]: { name, hash: await hashPassword(phone, form.password) } }));
+      } catch {
+        /* storage blocked: the account still works for this visit */
+      }
+    }
+    signIn(name, phone);
     const back = params.get('tiep');
     // only follow in-app paths so the param cannot send people off-site
     navigate(back?.startsWith('/') && !back.startsWith('//') ? back : '/tai-khoan', { replace: true });
@@ -58,16 +109,23 @@ function SignInForm() {
   return (
     <div className={a.narrow}>
       <div className={styles.pageIntro}>
-        <h1 id="account-heading">Đăng nhập</h1>
+        <h1 id="account-heading">{signup ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
         <p className={styles.lead}>
-          Tích Mâm Xu sau mỗi đơn và viết đánh giá món. Tặng {XU_WELCOME.toLocaleString('vi-VN')} xu lần đầu.
+          {signup
+            ? `Tích Mâm Xu sau mỗi đơn và viết đánh giá món. Tặng ${XU_WELCOME.toLocaleString('vi-VN')} xu khi tạo tài khoản.`
+            : 'Dùng Mâm Xu, xem đơn đã đặt và viết đánh giá món.'}
         </p>
       </div>
-      <form className={a.card} onSubmit={submit} noValidate>
-        {field('name', 'Tên của bạn', { type: 'text', autoComplete: 'name', placeholder: 'Ví dụ: Nguyễn Minh Anh', maxLength: 60 })}
+      <form className={a.card} onSubmit={submit} noValidate key={signup ? 'signup' : 'signin'}>
+        <div className={a.authTabs} role="group" aria-label="Đăng nhập hoặc tạo tài khoản">
+          <button type="button" aria-pressed={!signup} onClick={() => switchMode(false)}>Đăng nhập</button>
+          <button type="button" aria-pressed={signup} onClick={() => switchMode(true)}>Đăng ký</button>
+        </div>
+        {signup && field('name', 'Tên của bạn', { type: 'text', autoComplete: 'name', placeholder: 'Ví dụ: Nguyễn Minh Anh', maxLength: 60 })}
         {field('phone', 'Số điện thoại', { type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: 'Ví dụ: 0900000123' })}
-        <p className={a.note}>Không cần mật khẩu.</p>
-        <button type="submit" className={styles.primaryButton}>Đăng nhập</button>
+        {field('password', 'Mật khẩu', { type: 'password', autoComplete: signup ? 'new-password' : 'current-password', maxLength: 64 })}
+        {signup && field('confirm', 'Nhập lại mật khẩu', { type: 'password', autoComplete: 'new-password', maxLength: 64 })}
+        <button type="submit" className={styles.primaryButton}>{signup ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
       </form>
       <p className={a.note}>
         Đặt món không cần đăng nhập: <Link to="/kham-pha">xem thực đơn</Link>.
@@ -84,7 +142,7 @@ export function AccountPage() {
   if (!account) {
     return (
       <section className={styles.page} aria-labelledby="account-heading">
-        <SignInForm />
+        <AuthForm />
       </section>
     );
   }

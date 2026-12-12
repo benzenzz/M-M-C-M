@@ -1909,11 +1909,12 @@
     aspect-ratio: 16 / 10;
   }
 
-  .detailForm {
+  /* Sticky add bar on the dish page only; in the add dialog the button stays inside the dialog */
+  .detailBuyBox .detailForm {
     padding-bottom: 76px;
   }
 
-  .detailActionRow {
+  .detailBuyBox .detailActionRow {
     position: fixed;
     left: 0;
     right: 0;

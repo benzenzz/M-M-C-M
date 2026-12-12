@@ -448,6 +448,12 @@
   gap: clamp(0.5rem, 2vw, 1.5rem);
 }
 
+/* "All kitchens" is the platform's own view, not a kitchen: a rule sets it apart from the plates */
+.pickAll {
+  padding-right: clamp(0.5rem, 2vw, 1.5rem);
+  border-right: 0.0625rem solid var(--color-border);
+}
+
 .pick {
   display: grid;
   justify-items: center;
