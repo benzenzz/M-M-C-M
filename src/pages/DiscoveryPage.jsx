@@ -11,7 +11,7 @@ import { DishCard, KitchenCard } from '../components/CatalogCards';
 import styles from '../styles/App.module.css';
 import d from '../styles/Discovery.module.css';
 
-const SORT_OPTIONS = [
+export const SORT_OPTIONS = [
   { id: 'default', label: 'Sắp xếp: Mặc định' },
   { id: 'rating', label: 'Đánh giá: cao đến thấp' },
   { id: 'price-asc', label: 'Giá: thấp đến cao' },

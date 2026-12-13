@@ -1,5 +1,7 @@
-/* Homepage hero: one screen on rice paper. Copy left, a lacquer tray right, the kitchen picker underneath.
-   Ground: a flat red sun and blue-and-white seigaiha waves, both quiet. Transform/opacity only. */
+/* Homepage hero, rebuilt from the team's reference board (2561 × 1429 px).
+   Wide screens: every piece sits where it sits on the board. --u is one reference pixel, so
+   positions and sizes below are the board's own numbers (origin moved to 120,120).
+   Narrow screens: the same pieces stack in reading order, sized as on a 1440px screen. */
 
 .visuallyHidden {
   position: absolute;
@@ -11,584 +13,682 @@
   white-space: nowrap;
 }
 
-/* Straw-mat (chiếu cói) ground, full width, bound with an olive cloth edge like a real mat */
-.mat {
-  /* darker secondary tones so small text keeps 4.5:1 on the straw */
-  --color-brown-muted: #5C5049;
-  --color-brown-subtle: rgba(43, 33, 28, 0.84);
-  --color-brick-red-hover: #962E1C;
-  position: relative;
-  background: url('../assets/chieu-coi-tile.jpg') 0 0 / 18rem 18rem repeat;
-  border-bottom: 0.75rem solid var(--mn-mat-binding);
-}
-
-.mat::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.4375rem;
-  border-top: 0.0625rem dashed rgba(240, 230, 190, 0.55);
-  pointer-events: none;
+.scene {
+  --hero-cream: #FCF0DA;
+  --hero-panel: #FBF2E1;
+  --hero-red: #BB4330;    /* 5.3:1 with white */
+  --hero-green: #5A7843;  /* 5.0:1 with white */
+  --hero-ink: #382717;
+  --hero-on: #FFFFFF;
+  --hero-red-deep: #9E3826;
+  --hero-green-deep: #4C6838;
+  --hero-ink-deep: #24180E;
+  --hero-muted: #7A6550;  /* 5.0:1 on the panel */
+  --hero-line: #DCCBB0;
+  --hero-track: #F2E0CA;
+  --hero-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(58, 31, 14, 0.14);
+  --u: 0.03875rem; /* one reference pixel at a 1440px screen */
+  background:
+    radial-gradient(ellipse 55% 70% at 18% 0%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 92% 100%, rgba(214, 180, 140, 0.18), transparent 70%),
+    var(--hero-cream);
+  color: var(--hero-ink);
+  overflow-x: clip;
 }
 
 .hero {
-  /* 23rem of copy/picker/header + 2.75rem partner bar */
-  --tray: clamp(16rem, min(36vw, calc(100dvh - 25.75rem)), 29rem);
-  --porcelain-ring: 0 0 0 0.3125rem var(--mn-porcelain), 0 0 0 0.40625rem var(--color-ceramic-blue),
-    0 0 0 0.6875rem var(--mn-porcelain), 0 0 0 0.75rem var(--mn-ceramic-soft);
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  gap: 1.5rem;
-  min-height: calc(100dvh - 7.5625rem); /* header 4.8125rem + partner bar 2.75rem */
-  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  container-type: inline-size;
   margin-inline: auto;
-  padding: 1.5rem var(--gutter);
-  overflow: clip;
 }
 
-/* Ground */
-.ground {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 1.5rem var(--gutter, 1.25rem) 2.5rem;
 }
 
-.sun {
-  position: absolute;
-  top: 8%;
-  right: 6%;
-  width: calc(var(--tray) * 0.5);
+/* ---------- Pieces ---------- */
+
+.ornaments,
+.blockRed,
+.blockTall,
+.blockGreen {
+  display: none;
+}
+
+.blockRed,
+.blockTall,
+.blockGreen {
+  border-radius: calc(20 * var(--u));
+  box-shadow: var(--hero-shadow);
+}
+
+.blockRed,
+.blockTall { background: var(--hero-red); }
+.blockGreen { background: var(--hero-green); }
+
+/* The tray: on phones only the round tray shows, cut out of the board photo. */
+.board {
+  order: 2;
+  align-self: center;
+  width: min(100%, 26rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background-color: var(--mn-brick);
+  overflow: hidden;
+  filter: drop-shadow(0 0.75rem 1.25rem rgba(58, 31, 14, 0.22));
 }
 
-.waves {
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  right: 0;
-  bottom: -4%;
-  height: 58%;
-  background: var(--mn-pattern-seigaiha) 0 0 / 2.5rem 1.25rem;
-  opacity: 0.55;
-  -webkit-mask-image: radial-gradient(ellipse 60% 85% at 50% 100%, var(--mn-brown) 30%, transparent 72%);
-  mask-image: radial-gradient(ellipse 60% 85% at 50% 100%, var(--mn-brown) 30%, transparent 72%);
+.board img {
+  display: block;
+  /* a 1096px circle (just inside the rim) centred at 622,562 inside the 1238 × 1166 image */
+  width: 112.96%;
+  max-width: none;
+  height: auto;
+  margin: -1.28% 0 0 -6.75%;
 }
 
-/* Copy + tray */
-.main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 3rem;
+/* Search bar */
+.form {
+  display: contents;
 }
 
-.copy {
-  display: grid;
-  justify-items: start;
-  gap: clamp(0.75rem, 1.8dvh, 1.25rem);
-  max-width: 34rem;
-}
-
-.kicker {
+.search {
+  order: 3;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-brown-muted);
+  gap: calc(16 * var(--u));
+  min-height: max(2.75rem, calc(87 * var(--u)));
+  padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u)) calc(30 * var(--u));
+  border-radius: 62.5rem;
+  background: var(--hero-panel);
+  box-shadow: var(--hero-shadow), inset 0 0 0 0.0625rem rgba(58, 31, 14, 0.06);
 }
 
-/* A small red chop, the kind pressed onto a painting: a square with a tray ring */
-.seal {
+.searchIcon {
+  display: flex;
+  color: var(--hero-muted);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--hero-ink);
+}
+
+.search input::placeholder {
+  color: var(--hero-muted);
+}
+
+.search input:focus {
+  outline: none;
+}
+
+.search:focus-within {
+  box-shadow: var(--hero-shadow), 0 0 0 0.1875rem var(--focus-ring);
+}
+
+.searchGo {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--mn-brick);
+  width: max(2.75rem, calc(75 * var(--u)));
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hero-green);
+  color: var(--hero-on);
+  cursor: pointer;
 }
 
-.seal::after {
+/* Filter panel */
+.filters {
+  order: 4;
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--u));
+  padding: calc(30 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: var(--hero-panel);
+  box-shadow: var(--hero-shadow), inset 0 0 0 0.0625rem rgba(58, 31, 14, 0.06);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(16 * var(--u));
+}
+
+.pill {
+  position: relative;
+}
+
+.pill::after {
   content: '';
-  width: 1.25rem;
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-right: 0.09375rem solid var(--hero-muted);
+  border-bottom: 0.09375rem solid var(--hero-muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.pill select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 2.25rem 0 0.875rem;
+  border: 0.09375rem solid var(--hero-line);
+  border-radius: 62.5rem;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--hero-ink);
+  text-overflow: ellipsis;
+  appearance: none;
+  cursor: pointer;
+}
+
+.group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.group summary::-webkit-details-marker {
+  display: none;
+}
+
+.down {
+  display: flex;
+  color: var(--hero-muted);
+  transform: rotate(90deg);
+}
+
+.group:not([open]) .down {
+  transform: none;
+}
+
+.group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.group a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  color: var(--hero-ink);
+  text-decoration: none;
+}
+
+.group a > svg {
+  margin-left: auto;
+  color: var(--hero-muted);
+}
+
+.catIcon {
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 0.09375rem solid var(--hero-line);
+  border-radius: var(--radius-sm);
+  color: var(--hero-red);
+}
+
+
+/* Top-right pill: all kitchens */
+.allKitchens {
+  order: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: max(2.75rem, calc(87 * var(--u)));
+  padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u)) calc(34 * var(--u));
+  border-radius: 62.5rem;
+  background: var(--hero-panel);
+  box-shadow: var(--hero-shadow), inset 0 0 0 0.0625rem rgba(58, 31, 14, 0.06);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hero-ink);
+  text-decoration: none;
+}
+
+.allKitchensIcon {
+  display: grid;
+  place-items: center;
+  width: max(2.25rem, calc(72 * var(--u)));
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 0.1875rem solid var(--mn-porcelain);
+  background: var(--hero-green);
+  color: var(--hero-on);
+}
+
+/* Red message card: the brand line, or the picked kitchen */
+.message {
+  order: 1;
+  display: flex;
+  min-height: 12rem;
+  padding: calc(28 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: var(--hero-red);
+  box-shadow: var(--hero-shadow);
+  color: var(--hero-on);
+}
+
+.messageInner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(12 * var(--u));
+}
+
+.kicker {
+  margin: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .title {
   margin: 0;
-  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-
-.text {
-  margin: 0;
-  max-width: 30rem;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--color-brown-subtle);
-}
-
-/* The kitchen's suggested tray, as a short ruled list */
-.menu {
-  width: min(100%, 26rem);
-  border-top: 0.0625rem solid var(--color-border-strong);
-}
-
-.menuHead {
-  margin: 0;
-  padding: 0.5rem 0;
-  font-size: 0.8125rem;
-  color: var(--color-brown-muted);
-}
-
-.menuHead b {
-  color: var(--color-brick-red-hover);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
   font-weight: 700;
+  line-height: 1.2;
+  color: var(--hero-on);
 }
 
-.menu ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.menu li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.375rem 0;
-  border-top: 0.0625rem dashed var(--color-border);
-  font-size: 0.9375rem;
-}
-
-.menu li a {
-  color: var(--color-deep-brown);
-  text-decoration: none;
-}
-
-.menu li span {
-  font-variant-numeric: tabular-nums;
-  color: var(--color-brown-muted);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .menu li a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
-}
-
-.primary,
-.secondary {
+.cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0 1.5rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.9375rem;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  color: var(--hero-on);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 0.0625rem;
+  text-underline-offset: 0.25em;
 }
 
-.primary {
-  background-color: var(--mn-brown);
-  color: var(--mn-porcelain);
-}
-
-.secondary {
-  color: var(--mn-brown);
-  box-shadow: inset 0 0 0 0.0625rem var(--color-border-strong);
-}
-
-.primary:active,
-.secondary:active {
-  transform: scale(0.98);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .primary:hover {
-    background-color: var(--mn-brown-hover);
-  }
-
-  .secondary:hover {
-    box-shadow: inset 0 0 0 0.0625rem var(--mn-brown);
-  }
-}
-
-/* Tray */
-.stage {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-}
-
-.tray {
-  position: relative;
-  width: var(--tray);
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
-
-/* A lacquered wooden mâm: dark field, one lighter inner lip */
-.tray[data-kind='kitchen'] {
-  background-color: var(--mn-lacquer);
-  box-shadow: inset 0 0 0 0.5rem var(--mn-lacquer-lip), inset 0 0 0 0.5625rem var(--mn-lacquer-gold);
-}
-
-.photo,
-.main1,
-.side1,
-.side2 {
-  position: absolute;
-  aspect-ratio: 1;
-  height: auto;
-  object-fit: cover;
-  border-radius: 50%;
-  box-shadow: var(--porcelain-ring);
-}
-
-.photo {
-  inset: 0.75rem;
-  width: calc(100% - 1.5rem);
-}
-
-.main1 {
-  top: 11%;
-  left: 9%;
-  width: 50%;
-}
-
-.side1 {
-  top: 18%;
-  right: 9%;
-  width: 30%;
-}
-
-.side2 {
-  bottom: 9%;
-  right: 23%;
-  width: 31%;
-}
-
-/* A kitchen's dish plate is a link to the dish */
-.plate {
-  display: block;
-  transition: transform var(--duration-normal) var(--ease-out);
-}
-
-.plate img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.plate:focus-visible {
-  outline-offset: 0.875rem;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .plate:hover {
-    transform: scale(1.04);
-  }
-}
-
-/* Category tags pinned on the bowls of the tray photo */
-.spots {
-  position: absolute;
-  inset: 0;
+/* Green kitchen rows */
+.picker {
+  order: 6;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.spots li {
+.picker button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem;
+  width: 100%;
+  min-height: max(2.75rem, calc(62 * var(--u)));
+  padding: 0 calc(16 * var(--u)) 0 calc(20 * var(--u));
+  border: 0;
+  border-radius: calc(12 * var(--u));
+  background: var(--hero-green);
+  box-shadow: var(--hero-shadow);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--hero-on);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.picker button[aria-pressed='true'] {
+  background: var(--hero-ink);
+}
+
+.picker svg {
+  flex-shrink: 0;
+}
+
+/* Combo bars: five single meals vs the weekly combo */
+.bars {
+  order: 7;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  min-height: max(1.75rem, calc(46 * var(--u)));
+  border-radius: calc(12 * var(--u));
+  background: var(--hero-green);
+  box-shadow: var(--hero-shadow);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--hero-on);
+}
+
+.bar span {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-inline: calc(22 * var(--u));
+}
+
+.bar[data-track] {
+  background: var(--hero-track);
+  box-shadow: none;
+}
+
+.bar[data-track] span {
+  width: 90%;
+  border-radius: calc(12 * var(--u));
+  background: var(--hero-green);
+  box-shadow: var(--hero-shadow);
+}
+
+.bar b {
+  margin-inline: auto;
+  font-weight: 700;
+  color: var(--hero-ink);
+}
+
+/* Green combo card */
+.combo {
+  order: 8;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(10 * var(--u));
+  min-height: 9rem;
+  padding: calc(32 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: var(--hero-green);
+  box-shadow: var(--hero-shadow);
+  color: var(--hero-on);
+}
+
+.combo h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--hero-on);
+}
+
+.combo p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Calendar */
+.calendar {
+  order: 9;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  padding: calc(20 * var(--u)) calc(22 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: var(--hero-panel);
+  box-shadow: var(--hero-shadow), inset 0 0 0 0.0625rem rgba(58, 31, 14, 0.06);
+}
+
+.calHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(48 * var(--u));
+}
+
+.calHead p {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.calNav {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hero-ink);
+  cursor: pointer;
+}
+
+/* 44px hit area around the small arrow */
+.calNav::before {
+  content: '';
   position: absolute;
-  top: var(--top);
+  inset: 50% auto auto 50%;
+  width: 2.75rem;
+  height: 2.75rem;
   transform: translate(-50%, -50%);
 }
 
-.spot {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2rem;
-  padding: 0 0.75rem 0 0.5rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--mn-porcelain);
-  box-shadow: var(--shadow-lg), 0 0 0 0.0625rem var(--color-border-strong);
-  color: var(--mn-brown);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+.flip {
+  display: flex;
+  transform: scaleX(-1);
 }
 
-/* 44px touch target around the smaller tag */
-.spot::before {
-  content: '';
-  position: absolute;
-  inset: -0.375rem;
+.calGrid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.spotDot {
-  width: 0.625rem;
+.calGrid th {
+  padding-bottom: calc(6 * var(--u));
+  font-weight: 600;
+  color: var(--hero-muted);
+}
+
+.calGrid td {
+  height: calc(34 * var(--u));
+  min-height: 1.25rem;
+  padding: 0;
+}
+
+.calGrid td span {
+  display: inline-grid;
+  place-items: center;
+  width: max(1.25rem, calc(32 * var(--u)));
   aspect-ratio: 1;
   border-radius: 50%;
-  background-color: var(--mn-brick);
-  box-shadow: 0 0 0 0.1875rem var(--mn-turmeric-soft);
 }
 
-.spot:active {
-  transform: scale(0.97);
+.calGrid td[aria-current='date'] span {
+  background: var(--hero-red);
+  color: var(--hero-on);
+  font-weight: 700;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .spot:hover {
-    background-color: var(--mn-turmeric);
+.calCta {
+  display: grid;
+  place-items: center;
+  min-height: max(2.75rem, calc(52 * var(--u)));
+  margin-top: auto;
+  border-radius: 62.5rem;
+  background: var(--hero-red);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--hero-on);
+  text-decoration: none;
+}
+
+/* ---------- Wide screens: the reference layout ---------- */
+
+@media (min-width: 76rem) {
+  .hero {
+    /* fit one screen under the header, never narrower than 75rem, never wider than 120rem */
+    width: clamp(75rem, calc((100dvh - 7.5625rem) * 1.917), min(100%, 120rem));
   }
+
+  .stage {
+    --u: calc(100cqw / 2320);
+    display: block;
+    max-width: none;
+    height: calc(1210 * var(--u));
+    padding: 0;
+  }
+
+  .stage [data-place] {
+    position: absolute;
+    left: calc((var(--x) - 120) * var(--u));
+    top: calc((var(--y) - 120) * var(--u));
+    width: calc(var(--w) * var(--u));
+  }
+
+  .ornaments {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .blockRed,
+  .blockTall,
+  .blockGreen {
+    display: block;
+    height: calc(var(--h) * var(--u));
+  }
+
+  .blockRed { --x: 460; --y: 143; --w: 323; --h: 297; z-index: 2; }
+  .blockGreen { --x: 360; --y: 980; --w: 155; --h: 310; z-index: 1; }
+
+  .board {
+    --x: 660; --y: 150; --w: 1238;
+    z-index: 1;
+    aspect-ratio: auto;
+    border-radius: 0;
+    overflow: visible;
+    filter: drop-shadow(0 calc(12 * var(--u)) calc(26 * var(--u)) rgba(58, 31, 14, 0.2));
+  }
+
+  .board img {
+    width: 100%;
+    margin: 0;
+  }
+
+  .search { --x: 162; --y: 250; --w: 598; z-index: 5; }
+
+  .filters { --x: 162; --y: 390; --w: 506; z-index: 4; min-height: calc(655 * var(--u)); }
+
+  .blockTall { --x: 512; --y: 908; --w: 180; --h: 407; z-index: 3; }
+
+  .allKitchens { --x: 1850; --y: 145; --w: 428; z-index: 3; }
+
+  .stage .message {
+    --y: 290; --w: 314;
+    z-index: 3;
+    min-height: calc(377 * var(--u));
+    /* sits just left of the kitchen rows so they never cover the copy */
+    left: calc(2290 * var(--u) - max(10rem, calc(225 * var(--u))) - 324 * var(--u));
+  }
+
+  /* right edge pinned at 2410; grows leftwards when the names need room */
+  .stage .picker {
+    --y: 318;
+    z-index: 4;
+    width: max(10rem, calc(225 * var(--u)));
+    left: calc(2290 * var(--u) - max(10rem, calc(225 * var(--u))));
+  }
+
+  .bars { --x: 1898; --y: 790; --w: 502; z-index: 3; }
+
+  .combo { --x: 1730; --y: 908; --w: 307; z-index: 3; height: calc(408 * var(--u)); }
+
+  /* the arrow keeps a 44px hit area through ::before */
+  .calNav { width: calc(40 * var(--u)); }
+
+  .calendar { --x: 2090; --y: 905; --w: 308; z-index: 4; min-height: calc(398 * var(--u)); }
 }
+
+/* ---------- Motion and hover ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .copy {
-    animation: rise 520ms var(--ease-out) both;
+  .stage [data-place],
+  .stage .search,
+  .stage .filters {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .photo,
-  .plate {
-    animation: settle 620ms var(--ease-out) both;
+  .board { animation-duration: 0.9s !important; }
+  .search, .blockRed { animation-delay: 0.08s !important; }
+  .filters, .blockGreen, .blockTall { animation-delay: 0.16s !important; }
+  .allKitchens, .message { animation-delay: 0.12s !important; }
+  .picker, .bars { animation-delay: 0.2s !important; }
+  .combo, .calendar { animation-delay: 0.28s !important; }
+
+  .messageInner {
+    animation: fade 0.35s ease-out both;
   }
 
-  .spots li {
-    animation: rise 420ms var(--ease-out) 300ms both;
-  }
-
-  .spots li:nth-child(2) {
-    animation-delay: 380ms;
-  }
-
-  .spots li:nth-child(3) {
-    animation-delay: 460ms;
-  }
-
-  .spots li:nth-child(4) {
-    animation-delay: 540ms;
-  }
-
-  .side1 {
-    animation-delay: 70ms;
-  }
-
-  .side2 {
-    animation-delay: 140ms;
+  .picker button,
+  .group a,
+  .allKitchens,
+  .calCta,
+  .searchGo {
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
 }
 
 @keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
+  from { opacity: 0; translate: 0 0.75rem; }
 }
 
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: scale(0.94) rotate(-6deg);
-  }
-}
-
-/* Kitchen picker */
-.picker {
-  display: grid;
-  justify-items: center;
-  gap: 0.75rem;
-  padding-top: 1rem;
-  border-top: 0.0625rem solid var(--color-border);
-}
-
-.pickerLabel {
-  margin: 0;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-brown-muted);
-}
-
-.picker ul {
-  list-style: none;
-  margin: 0;
-  padding: 0.75rem 0.25rem 0.25rem;
-  display: flex;
-  justify-content: center;
-  gap: clamp(0.5rem, 2vw, 1.5rem);
-}
-
-/* "All kitchens" is the platform's own view, not a kitchen: a rule sets it apart from the plates */
-.pickAll {
-  padding-right: clamp(0.5rem, 2vw, 1.5rem);
-  border-right: 0.0625rem solid var(--color-border);
-}
-
-.pick {
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  min-width: 5.5rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  color: var(--color-brown-muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.pick img {
-  width: clamp(3.25rem, 7dvh, 4.25rem);
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-  box-shadow: 0 0 0 0.1875rem var(--mn-porcelain), 0 0 0 0.25rem var(--color-border-strong);
-  transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
-}
-
-.pick[aria-pressed='true'] {
-  color: var(--mn-brown);
-  font-weight: 700;
-}
-
-.pick[aria-pressed='true'] img {
-  transform: translateY(-0.25rem);
-  box-shadow: 0 0 0 0.1875rem var(--mn-porcelain), 0 0 0 0.3125rem var(--mn-brick);
-}
-
-.pick:focus-visible {
-  outline-offset: 0.5rem;
-  border-radius: var(--radius-sm);
+@keyframes fade {
+  from { opacity: 0; }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .pick:hover {
-    color: var(--mn-brown);
-  }
-
-  .pick:hover img {
-    transform: translateY(-0.25rem);
-  }
-}
-
-/* Short laptop screens: keep everything in one frame */
-@media (min-width: 768px) and (max-height: 760px) {
-  .title {
-    font-size: clamp(2rem, 3.4vw, 2.75rem);
-  }
-
-  .text {
-    font-size: 1rem;
-  }
-
-  .menu li {
-    padding-block: 0.25rem;
-  }
-}
-
-/* Tablet */
-@media (max-width: 1023px) {
-  .hero {
-    --tray: clamp(15rem, 40vw, 22rem);
-  }
-
-}
-
-/* Mobile: copy, tray, then the picker scrolls sideways */
-@media (max-width: 767px) {
-  .hero {
-    --tray: min(76vw, 18rem);
-    min-height: 0;
-  }
-
-  /* Smaller tags without the dot so all four fit on the phone-sized tray */
-  .spots li {
-    top: var(--top-sm);
-  }
-
-  .spot {
-    min-height: 1.75rem;
-    padding: 0 0.5rem;
-    font-size: 0.75rem;
-  }
-
-  .spot::before {
-    inset: -0.5rem -0.25rem;
-  }
-
-  .spotDot {
-    display: none;
-  }
-
-  .main {
-    grid-template-columns: 1fr;
-  }
-
-  .stage {
-    order: -1;
-  }
-
-  .sun {
-    top: 1rem;
-    right: 1rem;
-  }
-
-  .picker {
-    justify-items: stretch;
-  }
-
-  .pickerLabel {
-    text-align: center;
-  }
-
-  .picker ul {
-    justify-content: flex-start;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    /* Fade the edges the plates slide under */
-    -webkit-mask-image: linear-gradient(90deg, transparent, var(--mn-brown) 1.25rem, var(--mn-brown) calc(100% - 1.25rem), transparent);
-    mask-image: linear-gradient(90deg, transparent, var(--mn-brown) 1.25rem, var(--mn-brown) calc(100% - 1.25rem), transparent);
-    padding-inline: 1.5rem;
-    scrollbar-width: none;
-  }
-
-  .picker li {
-    scroll-snap-align: start;
-  }
-
-  .pick {
-    min-width: 4.75rem;
-    font-size: 0.8125rem;
-  }
+  .picker button:hover { background: var(--hero-green-deep); }
+  .picker button[aria-pressed='true']:hover { background: var(--hero-ink-deep); }
+  .group a:hover { color: var(--hero-red); }
+  .allKitchens:hover { transform: translateY(-0.125rem); }
+  .calCta:hover { background: var(--hero-red-deep); }
+  .searchGo:hover { background: var(--hero-green-deep); }
+  .cta:hover { text-decoration-thickness: 0.125rem; }
+  .pill select:hover { border-color: var(--hero-muted); }
 }

@@ -1,54 +1,56 @@
 :root {
 
   /* Hero slider colour fields: centre glow → deeper edge, one per slide (brand hues; Huế purple for Bếp Quê Xứ Huế) */
-  --gradient-hero-mam: radial-gradient(ellipse 70% 75% at 50% 42%, #fbd77f 0%, #f2b544 45%, #c98418 100%);
-  --gradient-hero-nang: radial-gradient(ellipse 70% 75% at 50% 42%, #f6a865 0%, #df7638 48%, #a3471f 100%);
-  --gradient-hero-xanh: radial-gradient(ellipse 70% 75% at 50% 42%, #9cc07c 0%, #5e8c4a 48%, #35552a 100%);
-  --gradient-hero-pho: radial-gradient(ellipse 70% 75% at 50% 42%, #ec7f66 0%, #c8452f 48%, #86281a 100%);
+  --gradient-hero-mam: radial-gradient(ellipse 70% 75% at 50% 42%, #fbe3d0 0%, #f6c9a8 45%, #f08a3c 100%);
+  --gradient-hero-nang: radial-gradient(ellipse 70% 75% at 50% 42%, #f6b27a 0%, #f08a3c 48%, #b4531f 100%);
+  --gradient-hero-xanh: radial-gradient(ellipse 70% 75% at 50% 42%, #a8c57f 0%, #6e9a3c 48%, #3f5c20 100%);
+  --gradient-hero-pho: radial-gradient(ellipse 70% 75% at 50% 42%, #f08a3c 0%, #d9572b 48%, #8f3315 100%);
   --gradient-hero-ma-nau: radial-gradient(ellipse 70% 75% at 50% 42%, #b98762 0%, #7a4a32 50%, #3e251b 100%);
   --gradient-hero-hue: radial-gradient(ellipse 70% 75% at 50% 42%, #ad8dbb 0%, #7b5a86 50%, #4a3154 100%);
-  --shadow-plate: 0 2rem 3rem -1rem rgb(43 33 28 / 0.45);
-  --shadow-plate-sm: 0 1rem 1.5rem -0.75rem rgb(43 33 28 / 0.45);
+  --shadow-plate: 0 2rem 3rem -1rem rgb(58 31 14 / 0.45);
+  --shadow-plate-sm: 0 1rem 1.5rem -0.75rem rgb(58 31 14 / 0.45);
   --color-on-tone-hover: rgb(255 253 249 / 0.18);
-  /* ===== MÂM NHÀ — Ref theme (v3, 2026-12-08) =====
+  /* ===== MÂM NHÀ — Canva brand palette (v4, 2026-12-13): Kem #FBF3EA, Đào nhạt #FBE3D0, Đào #F6C9A8,
+     Cam #F08A3C, Cam gạch #D9572B, Nâu đất #643417, Xanh lá #6E9A3C. Montserrat headings.
+     Older v3 note: =====
      White ground, turmeric as the action colour, warm near-black ink, brick only for the logo,
      prices and small accents. Legacy token names are kept and remapped
      so every page follows. */
 
   /* Colour */
-  --color-rice-cream: #F6F1E7;          /* page ground */
-  --color-rice-cream-deep: #EFE7D7;     /* soft turmeric surface (alternate sections, chips) */
-  --color-porcelain: #FBF8F2;           /* cards: unbleached paper */
-  --color-brick-red: #C8452F;
-  --color-brick-red-hover: #B23A25;     /* red text: prices, meta (5.6:1 on white) */
-  --color-brick-red-soft: rgba(200, 69, 47, 0.08);
-  --color-deep-brown: #2B211C;          /* ink */
-  --color-brown-muted: #776A62;         /* secondary text, 5.2:1 on white */
-  --color-brown-subtle: rgba(43, 33, 28, 0.72);
-  --color-border: rgba(43, 33, 28, 0.1);
-  --color-border-strong: rgba(43, 33, 28, 0.2);
-  --color-vegetable-green: #46703A;
-  --color-green-soft: rgba(94, 140, 74, 0.12);
-  --color-turmeric-yellow: #F2B544;     /* primary action fill; ink text on it (9.9:1) */
-  --color-turmeric-hover: #E9A72C;
-  --color-turmeric-soft: #F5E6C4;
+  --color-rice-cream: #FBF3EA;          /* page ground */
+  --color-rice-cream-deep: #F7E9DA;     /* soft turmeric surface (alternate sections, chips) */
+  --color-porcelain: #FFFBF6;           /* cards: unbleached paper */
+  --color-brick-red: #D9572B;
+  --color-brick-red-hover: #B8461F;     /* red text: prices, meta (4.9:1 on Kem) */
+  --color-brick-red-soft: rgba(217, 87, 43, 0.1);
+  --color-deep-brown: #3A1F0E;          /* ink: deep Nâu đất, 6:1 on Cam */
+  --color-brown-muted: #7F5B46;         /* secondary text, 5.5:1 on Kem */
+  --color-brown-subtle: rgba(58, 31, 14, 0.72);
+  --color-border: rgba(100, 52, 23, 0.12);
+  --color-border-strong: rgba(100, 52, 23, 0.22);
+  --color-vegetable-green: #4C7426;
+  --color-green-soft: rgba(110, 154, 60, 0.14);
+  --color-turmeric-yellow: #F08A3C;     /* Cam: primary action fill; ink text on it (6:1) */
+  --color-turmeric-hover: #E67A2C;
+  --color-turmeric-soft: #FBE3D0;     /* Đào nhạt */
   --color-ceramic-blue: #2E4C78;
-  --color-charcoal: #2B211C;
-  --color-danger: #B23A25;
-  --color-disabled: #E9E3DC;
-  --color-roasted: #EFE7D7;
-  --color-roasted-deep: #2B211C;
-  --color-text-success: #3C6A41;
+  --color-charcoal: #3A1F0E;
+  --color-danger: #B8461F;
+  --color-disabled: #EDE3D9;
+  --color-roasted: #F7E9DA;
+  --color-roasted-deep: #3A1F0E;
+  --color-text-success: #4C7426;
   --focus-ring: #B07A0C;                /* deep turmeric: 3.7:1 on white, visible on yellow too */
 
   /* Type: one family, Vietnamese subset */
-  --font-heading: 'Lora', 'Noto Serif', Georgia, serif;
+  --font-heading: 'Montserrat', 'Be Vietnam Pro', system-ui, sans-serif;
   --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: var(--font-heading);
   --font-hero: var(--font-heading);
   --font-ink: var(--font-heading);
-  --color-paper-raw: #EFE7D7;
-  --color-ink-brown: #2B211C;
+  --color-paper-raw: #F7E9DA;
+  --color-ink-brown: #3A1F0E;
   --paper-texture: none;
 
   /* Spacing scale */
@@ -74,9 +76,9 @@
   --stroke-brand: 1.75px;
 
   /* Elevation: soft, diffused, warm */
-  --shadow-sm: 0 1px 2px rgba(43, 33, 28, 0.04);
-  --shadow-md: 0 6px 18px rgba(43, 33, 28, 0.06);
-  --shadow-lg: 0 16px 40px rgba(43, 33, 28, 0.1);
+  --shadow-sm: 0 1px 2px rgba(100, 52, 23, 0.05);
+  --shadow-md: 0 6px 18px rgba(100, 52, 23, 0.08);
+  --shadow-lg: 0 16px 40px rgba(100, 52, 23, 0.14);
   --shadow-yellow: none;
 
   /* Motion */
@@ -87,20 +89,20 @@
   --layout-density: comfortable;
 
   /* --mn-* names (used by the brand components) */
-  --mn-rice: #F6F1E7;
-  --mn-rice-deep: #EFE7D7;
-  --mn-porcelain: #FBF8F2;
-  --mn-brick: #C8452F;
-  --mn-brick-ink: #B23A25;
-  --mn-brick-deep: #A33520;
-  --mn-brown: #2B211C;
-  --mn-brown-muted: #776A62;
-  --mn-green: #5E8C4A;
-  --mn-green-ink: #46703A;
-  --mn-turmeric: #F2B544;
-  --mn-turmeric-soft: #F5E6C4;
-  --mn-line: rgba(43, 33, 28, 0.1);
-  --mn-line-strong: rgba(43, 33, 28, 0.2);
+  --mn-rice: #FBF3EA;
+  --mn-rice-deep: #F7E9DA;
+  --mn-porcelain: #FFFBF6;
+  --mn-brick: #D9572B;
+  --mn-brick-ink: #B8461F;
+  --mn-brick-deep: #9E3C1A;
+  --mn-brown: #3A1F0E;
+  --mn-brown-muted: #7F5B46;
+  --mn-green: #6E9A3C;
+  --mn-green-ink: #4C7426;
+  --mn-turmeric: #F08A3C;
+  --mn-turmeric-soft: #FBE3D0;
+  --mn-line: rgba(100, 52, 23, 0.12);
+  --mn-line-strong: rgba(100, 52, 23, 0.22);
   --mn-line-on-brick: rgba(255, 253, 249, 0.28);
   --mn-shadow-sm: var(--shadow-sm);
   --mn-shadow-md: var(--shadow-md);
@@ -112,22 +114,22 @@
   --mn-ink: var(--mn-brown);
   --mn-accent: var(--mn-brick);
   --mn-caramel: #8A4A2B;
-  --mn-brown-hover: #43342C;
+  --mn-brown-hover: #643417;
   --mn-ceramic: #2E4C78;
   --mn-ceramic-soft: rgb(46 76 120 / 0.45);
   --mn-lacquer: #5A3828;          /* wooden mâm tray */
   --mn-lacquer-lip: #6D4533;
-  --mn-lacquer-gold: rgb(242 181 68 / 0.35);
+  --mn-lacquer-gold: rgb(240 138 60 / 0.35);
   --mn-frame: #3B271E;            /* antique picture frame */
   --mn-frame-gilt: #B08A4A;
-  --mn-mat-binding: #55642B;          /* olive cloth edge of a straw mat */
-  --mn-mat: #F3ECDD;              /* frame mat board */
+  --mn-mat-binding: #6E9A3C;          /* olive cloth edge of a straw mat */
+  --mn-mat: #FBF3EA;              /* frame mat board */
   --mn-leaf: #8DB36B;
 
   --mn-font-display: var(--font-heading);
   --mn-font-body: var(--font-body);
   --mn-text-display: clamp(2.5rem, 4.6vw, 3.75rem);   /* 40 → 60px hero */
-  --mn-text-h1: clamp(2rem, 3.4vw, 2.75rem);          /* 32 → 44px page titles */
+  --mn-text-h1: clamp(1.875rem, 3.4vw, 2.75rem);          /* 30 → 44px page titles */
   --mn-text-h2: clamp(1.75rem, 2.6vw, 2.25rem);       /* 28 → 36px section titles */
   --mn-text-h3: 1.125rem;                             /* 18px card titles */
   --mn-text-lead: 1.0625rem;                          /* 17px */
@@ -145,12 +147,17 @@
   --mn-radius-pill: 6px;
 
   /* Pattern family (one geometry: the mâm tile) */
-  --mn-pattern-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23C8452F' fill-opacity='1'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3Ccircle cx='0' cy='48' r='8'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='24' cy='24' r='3.6'/%3E%3Cellipse cx='24' cy='0' rx='1.6' ry='3.4'/%3E%3Cellipse cx='24' cy='48' rx='1.6' ry='3.4'/%3E%3Cellipse cx='0' cy='24' rx='3.4' ry='1.6'/%3E%3Cellipse cx='48' cy='24' rx='3.4' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23C8452F' stroke-opacity='1' stroke-width='2.4'/%3E%3C/svg%3E");
-  --mn-pattern-tile-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23C8452F' fill-opacity='0.09'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3Ccircle cx='0' cy='48' r='8'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='24' cy='24' r='3.6'/%3E%3Cellipse cx='24' cy='0' rx='1.6' ry='3.4'/%3E%3Cellipse cx='24' cy='48' rx='1.6' ry='3.4'/%3E%3Cellipse cx='0' cy='24' rx='3.4' ry='1.6'/%3E%3Cellipse cx='48' cy='24' rx='3.4' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23C8452F' stroke-opacity='0.09' stroke-width='2.4'/%3E%3C/svg%3E");
+  --mn-pattern-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23D9572B' fill-opacity='1'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3Ccircle cx='0' cy='48' r='8'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='24' cy='24' r='3.6'/%3E%3Cellipse cx='24' cy='0' rx='1.6' ry='3.4'/%3E%3Cellipse cx='24' cy='48' rx='1.6' ry='3.4'/%3E%3Cellipse cx='0' cy='24' rx='3.4' ry='1.6'/%3E%3Cellipse cx='48' cy='24' rx='3.4' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23D9572B' stroke-opacity='1' stroke-width='2.4'/%3E%3C/svg%3E");
+  --mn-pattern-tile-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23D9572B' fill-opacity='0.09'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3Ccircle cx='0' cy='48' r='8'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='24' cy='24' r='3.6'/%3E%3Cellipse cx='24' cy='0' rx='1.6' ry='3.4'/%3E%3Cellipse cx='24' cy='48' rx='1.6' ry='3.4'/%3E%3Cellipse cx='0' cy='24' rx='3.4' ry='1.6'/%3E%3Cellipse cx='48' cy='24' rx='3.4' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23D9572B' stroke-opacity='0.09' stroke-width='2.4'/%3E%3C/svg%3E");
   --mn-pattern-tile-on-brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23FFFDF9' fill-opacity='0.13'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3Ccircle cx='0' cy='48' r='8'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='24' cy='24' r='3.6'/%3E%3Cellipse cx='24' cy='0' rx='1.6' ry='3.4'/%3E%3Cellipse cx='24' cy='48' rx='1.6' ry='3.4'/%3E%3Cellipse cx='0' cy='24' rx='3.4' ry='1.6'/%3E%3Cellipse cx='48' cy='24' rx='3.4' ry='1.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23FFFDF9' stroke-opacity='0.13' stroke-width='2.4'/%3E%3C/svg%3E");
-  --mn-pattern-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Crect width='28' height='12' fill='%23F2E6CC'/%3E%3Cpath d='M4 3h12a6 6 0 0 1-12 0z' fill='%23C8452F'/%3E%3Crect x='8' y='8.6' width='4' height='1.8' rx='.5' fill='%23C8452F'/%3E%3Cellipse cx='22.5' cy='6' rx='1.3' ry='2.7' transform='rotate(28 22.5 6)' fill='%234A2E22'/%3E%3C/svg%3E");
-  --mn-pattern-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='%234A2E22' fill-opacity='.12'%3E%3Cellipse cx='8' cy='9' rx='1.4' ry='3' transform='rotate(30 8 9)'/%3E%3Cellipse cx='29' cy='6' rx='1.4' ry='3' transform='rotate(-50 29 6)'/%3E%3Cellipse cx='19' cy='25' rx='1.4' ry='3' transform='rotate(80 19 25)'/%3E%3Cellipse cx='37' cy='32' rx='1.4' ry='3' transform='rotate(15 37 32)'/%3E%3Cellipse cx='7' cy='37' rx='1.4' ry='3' transform='rotate(-20 7 37)'/%3E%3C/g%3E%3C/svg%3E");
+  --mn-pattern-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Crect width='28' height='12' fill='%23FBE3D0'/%3E%3Cpath d='M4 3h12a6 6 0 0 1-12 0z' fill='%23D9572B'/%3E%3Crect x='8' y='8.6' width='4' height='1.8' rx='.5' fill='%23D9572B'/%3E%3Cellipse cx='22.5' cy='6' rx='1.3' ry='2.7' transform='rotate(28 22.5 6)' fill='%23643417'/%3E%3C/svg%3E");
+  --mn-pattern-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='%23643417' fill-opacity='.12'%3E%3Cellipse cx='8' cy='9' rx='1.4' ry='3' transform='rotate(30 8 9)'/%3E%3Cellipse cx='29' cy='6' rx='1.4' ry='3' transform='rotate(-50 29 6)'/%3E%3Cellipse cx='19' cy='25' rx='1.4' ry='3' transform='rotate(80 19 25)'/%3E%3Cellipse cx='37' cy='32' rx='1.4' ry='3' transform='rotate(15 37 32)'/%3E%3Cellipse cx='7' cy='37' rx='1.4' ry='3' transform='rotate(-20 7 37)'/%3E%3C/g%3E%3C/svg%3E");
   --mn-texture-print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .18 0 0 0 0 .13 0 0 0 .7 -.26'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   /* Seigaiha (blue-and-white porcelain waves) for hero and poster grounds; use at low opacity. */
   --mn-pattern-seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg stroke-width='1'%3E%3Cg transform='translate%280 -20%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2840 -20%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2820 -10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%28-20 -10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2860 -10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%280 0%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2840 0%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2820 10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%28-20 10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2860 10%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%280 20%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2840 20%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2820 30%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%28-20 30%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2860 30%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%280 40%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3Cg transform='translate%2840 40%29'%3E%3Ccircle r='19.5' fill='%23F6F1E7' stroke='%232E4C78'/%3E%3Ccircle r='14' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='8.5' fill='none' stroke='%232E4C78'/%3E%3Ccircle r='3.5' fill='none' stroke='%232E4C78'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  /* Headings in Nâu đất (9.3:1 on Kem) */
+  --color-heading: #643417;
+  --color-peach: #F6C9A8;
+  /* Blue-and-white bowl rim (lotus petals between double lines), faint, for the footer edge */
+  --mn-pattern-ceramic-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='34' viewBox='0 0 48 34'%3E%3Cg fill='none' stroke='%232E4C78' stroke-opacity='.4' stroke-width='1.2'%3E%3Cpath d='M0 2h48M0 5.5h48M0 32.5h48'/%3E%3Cpath d='M4 32 C5 21 14 14 24 11 C34 14 43 21 44 32'/%3E%3Cpath d='M13 32 C14 25 19 20 24 18 C29 20 34 25 35 32'/%3E%3Cpath d='M0 13 L3 18 L0 23 M48 13 L45 18 L48 23'/%3E%3C/g%3E%3Ccircle cx='24' cy='26.5' r='2' fill='%232E4C78' fill-opacity='.4'/%3E%3C/svg%3E");
 }

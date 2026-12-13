@@ -178,9 +178,6 @@ export function Footer() {
             <br />
             {BRAND_STORY.keyMessage[1]}
           </p>
-          <p className={styles.footerNotice}>
-            Cơm trưa văn phòng nấu từ nhiều căn bếp nhà ở TP. HCM. Mỗi mâm một bếp, món nấu trong ngày.
-          </p>
         </div>
 
         <div className={styles.footerLinksCol}>

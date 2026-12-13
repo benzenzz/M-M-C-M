@@ -42,6 +42,10 @@ export function KitchenProfilePage() {
 
   if (!kitchen) return <NotFoundPage />;
 
+  // From the kitchen's own dishes, so the range never disagrees with the menu below.
+  const prices = allKitchenDishes.map((d) => d.priceVnd);
+  const priceRange = `${money(Math.min(...prices))} – ${money(Math.max(...prices))}`;
+
   return (
     <section className={styles.page} aria-labelledby="kitchen-heading">
       <Breadcrumbs
@@ -64,27 +68,24 @@ export function KitchenProfilePage() {
           <p className={styles.kitchenStyleLarge}>{kitchen.cuisineStyle}</p>
           <p className={styles.lead}>{kitchen.summary}</p>
 
-          <div className={styles.kitchenStoryBox}>
-            <h2>Câu chuyện thương hiệu</h2>
-            <p>{kitchen.story}</p>
-          </div>
-
           <dl className={styles.kitchenFacts}>
             <div>
-              <dt>Khu vực</dt>
+              <dt>Địa chỉ</dt>
               <dd>{kitchen.areaLabel}</dd>
             </div>
             <div>
-              <dt>Quy tắc đặt món</dt>
-              <dd>1 mâm / 1 căn bếp</dd>
+              <dt>Giờ mở cửa</dt>
+              <dd>{kitchen.hours}</dd>
+            </div>
+            <div>
+              <dt>Khoảng giá món lẻ</dt>
+              <dd>{priceRange}</dd>
+            </div>
+            <div>
+              <dt>Thời gian chuẩn bị</dt>
+              <dd>{kitchen.prepTime}</dd>
             </div>
           </dl>
-
-          <div className={styles.kitchenBackRow}>
-            <Link className={styles.secondaryButton} to="/kham-pha?view=kitchens">
-              ← Quay lại danh sách căn bếp
-            </Link>
-          </div>
         </div>
       </div>
 

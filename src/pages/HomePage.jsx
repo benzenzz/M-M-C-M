@@ -28,17 +28,17 @@ const FEATURES = [
   {
     icon: 'kitchen',
     title: 'Biết rõ bếp nấu',
-    text: 'Món nào cũng ghi tên căn bếp đã nấu, kèm hồ sơ bếp để bạn xem trước phong cách nấu.',
+    text: 'Món nào cũng ghi tên bếp đã nấu.',
   },
   {
     icon: 'cart',
     title: 'Một mâm, một bếp',
-    text: 'Mỗi giỏ chỉ giữ món của một bếp. Chọn bếp khác, MÂM NHÀ hỏi bạn trước.',
+    text: 'Mỗi mâm chỉ gồm món của một bếp.',
   },
   {
     icon: 'canh',
     title: 'Chọn theo vị mâm',
-    text: 'Lọc nhanh theo Mâm Kho, Chiên & Rim, Rau & Chay hay Canh để dọn đủ một bữa trưa.',
+    text: 'Kho, chiên, rau hay canh, đủ một bữa trưa.',
   },
 ];
 
@@ -102,7 +102,7 @@ export function HomePage() {
               <ul className={h.meanings}>
                 {BRAND_STORY.meanings.map((m) => (
                   <li key={m.title}>
-                    <strong>{m.title}</strong> {m.text}
+                    <strong>{m.title}</strong>
                   </li>
                 ))}
               </ul>
@@ -113,8 +113,7 @@ export function HomePage() {
         {/* Why */}
         <section className={h.section} aria-labelledby="why-heading">
           <header className={h.head} data-reveal>
-            <p className={h.pill}>Vì sao chọn</p>
-            <h2 id="why-heading" className={h.h2}>
+                        <h2 id="why-heading" className={h.h2}>
               Vì sao chọn MÂM NHÀ?
             </h2>
           </header>
@@ -136,13 +135,9 @@ export function HomePage() {
         <section className={h.band} aria-labelledby="band-heading">
           <img className={h.bandPhoto} src={bandPhoto} alt="Mâm cơm nhà trên chiếu: cơm, tôm xào, sườn kho, canh rau, rau muống xào" loading="lazy" decoding="async" width="736" height="920" />
           <div className={h.bandCopy} data-reveal>
-            <p className={h.bandKicker}>Bữa trưa văn phòng</p>
             <h2 id="band-heading" className={h.bandTitle}>
-              Một tô canh, một đĩa kho, một món rau.
+              Mang mâm cơm nhà đến bàn làm việc.
             </h2>
-            <p className={h.bandText}>
-              Mỗi bếp chỉ nấu vừa đủ phần trong ngày, để cơm tới bàn bạn còn ấm như bữa cơm ở nhà.
-            </p>
           </div>
         </section>
 
@@ -153,7 +148,6 @@ export function HomePage() {
               <h2 id="menu-heading" className={h.h2}>
                 Món ngon hôm nay từ nhiều bếp
               </h2>
-              <p className={h.lead}>Xếp theo đánh giá của người đã đặt.</p>
             </header>
             <div className={h.tabs} role="group" aria-label="Lọc món theo mâm">
               {[{ id: 'all', label: 'Tất cả' }, ...MENU_TABS].map((c) => (
@@ -192,7 +186,7 @@ export function HomePage() {
                 Chọn một lần, an tâm cả tuần
               </h2>
               <p className={h.lead}>
-                Bếp giao từ Thứ 2 đến Thứ 6, mỗi ngày hai món. Rẻ hơn 10% so với đặt lẻ từng ngày.
+                Thứ 2 – Thứ 6, rẻ hơn 10% so với đặt lẻ.
               </p>
             </header>
             <ul className={h.kitchenGrid}>
@@ -256,12 +250,12 @@ export function HomePage() {
                 />
               </svg>
               <blockquote>
-                <p>{story.story}</p>
+                <p>{story.summary}</p>
               </blockquote>
               <figcaption>
                 <b>{story.name}</b>
                 <span>
-                  {story.cuisineStyle} · {story.areaLabel}
+                  {story.cuisineStyle}
                 </span>
               </figcaption>
               <div className={h.voiceNav}>
@@ -285,10 +279,7 @@ export function HomePage() {
         <section className={h.section} aria-labelledby="cta-heading">
           <div className={h.cta} data-reveal>
             <div>
-              <h2 id="cta-heading">Trưa nay ăn gì? Mở mâm xem món hôm nay</h2>
-              <p>
-                Món nấu trong ngày từ nhiều căn bếp đang chờ bạn chọn.
-              </p>
+              <h2 id="cta-heading">Trưa nay, ăn cơm nhà!</h2>
             </div>
             <Link className={h.primaryDark} to="/kham-pha">
               Khám phá món hôm nay
@@ -308,22 +299,15 @@ export function HomePage() {
 /** A weekly combo: kitchen, Monday's dishes as a taste of the week, price against ordering day by day. */
 function ComboCard({ combo }) {
   const kitchen = getKitchen(combo.kitchenId);
-  const monday = combo.days[0].productIds.map((id) => products.find((p) => p.id === id)?.name).join(' + ');
   return (
     <article className={h.combo}>
       <DishVisual product={combo} />
       <h3>{kitchen?.name}</h3>
       <p className={h.comboWeek}>5 bữa trưa · Thứ 2 – Thứ 6</p>
-      <p className={h.comboDay}>
-        <span>Thứ 2:</span> {monday}
-      </p>
       <p className={h.comboPrice}>
         <strong>{money(combo.priceVnd)}</strong>
         <s aria-label={`Giá đặt lẻ ${money(combo.fullPriceVnd)}`}>{money(combo.fullPriceVnd)}</s>
       </p>
-      <Link className={h.comboLink} to="/combo-tuan">
-        Xem thực đơn 5 ngày <span aria-hidden="true">→</span>
-      </Link>
     </article>
   );
 }
