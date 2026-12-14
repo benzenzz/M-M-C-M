@@ -34,7 +34,7 @@ export function KitchenCard({ kitchen, poster = false }) {
   const signature = dishes.find((d) => d.isAvailable) ?? dishes[0];
 
   if (poster) {
-    const photo = signature && DISH_PHOTOS[signature.id];
+    const photo = signature && (signature.photo || DISH_PHOTOS[signature.id]?.src);
     return (
       <article className={s.poster}>
         <h3 className={s.posterTitle}>
@@ -42,7 +42,7 @@ export function KitchenCard({ kitchen, poster = false }) {
         </h3>
         <p className={s.sub}>{kitchen.cuisineStyle}</p>
         <span className={s.posterArt} aria-hidden="true">
-          {photo && <img src={photo.src} alt="" loading="lazy" decoding="async" />}
+          {photo && <img src={photo} alt="" loading="lazy" decoding="async" />}
         </span>
         <p className={s.desc}>{kitchen.summary}</p>
         <div className={s.posterFoot}>

@@ -777,6 +777,67 @@
   accent-color: var(--color-brick-red-hover);
 }
 
+/* In the dish form a picked taste chip is a state, not an action: soft fill so the orange add button leads */
+.detailForm .activeChip {
+  background-color: var(--color-turmeric-soft);
+  border-color: var(--color-brick-red);
+}
+
+/* "Lưu khẩu vị…" in the dish form: same weight as the form's other labels, full touch row */
+.rememberLabel {
+  min-height: 44px;
+  padding-inline: 0;
+  font-weight: 700;
+}
+
+.rememberLabel input {
+  width: 24px;
+  height: 24px;
+}
+
+/* Paid extras in the dish form */
+.addOnField {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.addOnField legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.addOnPrice {
+  margin-left: auto;
+  padding-left: 16px;
+  color: var(--color-brick-red-hover);
+}
+
+.addOnField .checkboxLabel {
+  display: flex;
+}
+
+.formHint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-brown-muted);
+}
+
+.formHint a {
+  color: var(--color-deep-brown);
+  font-weight: 600;
+}
+
+/* A saved taste note can be a sentence: let its chip wrap instead of overflowing the dialog */
+.chips .chip,
+.chips .activeChip {
+  max-width: 100%;
+  text-align: left;
+}
+
 .resetButton {
   min-height: 40px;
   padding: 8px 14px;

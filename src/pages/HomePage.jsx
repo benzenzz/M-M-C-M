@@ -18,7 +18,7 @@ import { DISH_PHOTOS, DishVisual } from '../components/DishVisual';
 import { Icon } from '../components/BrandIcons';
 import { HomeHero } from '../components/HomeHero';
 import { FoodArt } from '../components/BrandArt';
-// Photos: Wikimedia Commons, credits in the footer and docs/design/ASSET_MANIFEST.md.
+// Photos: team folder 04-WEBSITE-MATERIALS + Wikimedia Commons; sources in docs/design/ASSET_MANIFEST.md.
 import aboutPhoto from '../assets/food/thit-kho-trung.jpg';
 import aboutSide from '../assets/food/ca-kho-to.jpg';
 import bandPhoto from '../assets/kv-mam-nha-chieu.jpg';
@@ -319,7 +319,7 @@ function FramedDish({ product, onAdd }) {
     <article className={h.artwork}>
       <Link to={`/mon/${product.id}`} className={h.frame} tabIndex={-1} aria-hidden="true">
         <span className={h.mat}>
-          <img src={DISH_PHOTOS[product.id]?.src} alt="" loading="lazy" decoding="async" />
+          <img src={product.photo || DISH_PHOTOS[product.id]?.src} alt="" loading="lazy" decoding="async" />
         </span>
       </Link>
       <div className={h.plaque}>

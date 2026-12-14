@@ -2,13 +2,28 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { categories as allCategories, money } from '../../data/demoData';
 import { Dialog } from '../DesignSystem';
-import { DishVisual } from '../DishVisual';
+import { DISH_PHOTOS, DishVisual } from '../DishVisual';
 import styles from '../../styles/App.module.css';
 import s from '../../styles/Seller.module.css';
 import ad from '../../styles/Admin.module.css';
 
 const categories = allCategories.filter((c) => c.id !== 'all');
 const categoryLabel = (id) => categories.find((c) => c.id === id)?.label ?? 'Chưa phân loại';
+const MAX_PHOTO = 5 * 1024 * 1024;
+const PHOTO_EDGE = 480;
+
+/** Shrinks a picked photo to a 480 px JPEG data URL (~50 KB), so several dishes fit in browser storage. */
+async function shrinkPhoto(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, PHOTO_EDGE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL('image/jpeg', 0.85);
+}
+
 const fold = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
 
 function DishForm({ dish, onSave, onClose }) {
@@ -17,9 +32,26 @@ function DishForm({ dish, onSave, onClose }) {
     description: dish?.description ?? '',
     price: dish ? String(dish.priceVnd) : '',
     categoryId: dish?.categoryId ?? categories[0].id,
+    photo: dish?.photo ?? '',
   });
   const [errors, setErrors] = useState({});
+  const [photoError, setPhotoError] = useState('');
   const set = (key) => (event) => setForm((f) => ({ ...f, [key]: event.target.value }));
+
+  const pickPhoto = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) return setPhotoError('Chọn tệp ảnh JPG, PNG hoặc WebP.');
+    if (file.size > MAX_PHOTO) return setPhotoError('Ảnh lớn hơn 5 MB. Chọn ảnh nhỏ hơn.');
+    try {
+      const photo = await shrinkPhoto(file);
+      setPhotoError('');
+      setForm((f) => ({ ...f, photo }));
+    } catch {
+      setPhotoError('Không đọc được ảnh này. Thử ảnh khác.');
+    }
+  };
 
   const submit = (event) => {
     event.preventDefault();
@@ -32,13 +64,22 @@ function DishForm({ dish, onSave, onClose }) {
       document.getElementById(`dish-${Object.keys(found)[0]}`)?.focus();
       return;
     }
-    onSave({ name: form.name.trim(), description: form.description.trim(), priceVnd: price, categoryId: form.categoryId });
+    onSave({ name: form.name.trim(), description: form.description.trim(), priceVnd: price, categoryId: form.categoryId, photo: form.photo });
   };
 
   const aria = (key) => ({ id: `dish-${key}`, 'aria-invalid': Boolean(errors[key]), 'aria-describedby': errors[key] ? `dish-${key}-error` : undefined });
 
   return (
     <form className={s.dialogForm} onSubmit={submit} noValidate>
+      <div className={s.coverRow}>
+        <DishVisual product={{ id: dish?.id ?? '', photo: form.photo }} size="sm" />
+        <div className={s.coverPick}>
+          <input id="dish-photo" type="file" accept="image/jpeg,image/png,image/webp" className={styles.visuallyHidden} onChange={pickPhoto} aria-describedby="dish-photo-hint" />
+          <label htmlFor="dish-photo" className={styles.secondaryButton}>{form.photo || DISH_PHOTOS[dish?.id] ? 'Đổi hình món' : 'Tải hình món'}</label>
+          <p id="dish-photo-hint" className={s.hint}>Ảnh JPG, PNG hoặc WebP, tối đa 5 MB. Khách thấy hình này trên thẻ món.</p>
+          {photoError && <p role="alert" className={styles.fieldError}>{photoError}</p>}
+        </div>
+      </div>
       <div className={styles.formField}>
         <label htmlFor="dish-name">Tên món</label>
         <input {...aria('name')} value={form.name} onChange={set('name')} maxLength={60} />
@@ -149,7 +190,7 @@ export function MenuManager({ kitchenId, dishes, onChange, showToast }) {
             <li key={dish.id} className={dish.isAvailable ? undefined : s.menuOff}>
               <DishVisual product={dish} size="sm" />
               <div className={s.menuText}>
-                {dish.slug ? <Link to={`/mon/${dish.id}`} className={s.dishName}>{dish.name}</Link> : <span className={s.dishName}>{dish.name}</span>}
+                <Link to={`/mon/${dish.id}`} className={s.dishName}>{dish.name}</Link>
                 <span className={s.dishPrice}>{categoryLabel(dish.categoryId)} · {money(dish.priceVnd)}</span>
               </div>
               <button type="button" role="switch" aria-checked={dish.isAvailable} aria-label={`Bán ${dish.name}`} className={s.switch} onClick={() => toggle(dish)}>

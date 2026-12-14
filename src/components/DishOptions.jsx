@@ -1,20 +1,34 @@
 import { useState } from 'react';
-import { money, NOTE_PRESETS } from '../data/demoData';
+import { Link } from 'react-router-dom';
+import { ADD_ONS, addOnsVnd, money, NOTE_PRESETS } from '../data/demoData';
+import { NOTES_MAX, useAccount } from '../context/AccountContext';
 import styles from '../styles/App.module.css';
 
 /**
  * Portion count, taste presets and a note for one dish.
  * The dish page and the "Thêm vào mâm" dialog both use it, so buyers always get the same choices.
+ * A signed-in buyer's saved taste notes show as chips, the first one already picked, and the
+ * presets + note of this order can be saved for next time.
  */
 export function DishOptions({ product, onSubmit, idPrefix = 'dish', children }) {
   const [quantity, setQuantity] = useState(1);
   const [presets, setPresets] = useState([]);
   const [note, setNote] = useState('');
+  const { account, saveNote } = useAccount();
+  const savedNotes = account?.notes ?? [];
+  const [picked, setPicked] = useState(() => savedNotes.slice(0, 1));
+  const [remember, setRemember] = useState(false);
+  const [addOns, setAddOns] = useState([]);
+  const unitVnd = product.priceVnd + addOnsVnd(addOns);
 
   const submit = (event) => {
     event.preventDefault();
-    onSubmit(quantity, [...presets, note.trim()].filter(Boolean).join(', '));
+    const own = [...presets, note.trim()].filter(Boolean).join(', ');
+    if (remember && own) saveNote(own);
+    onSubmit(quantity, [...picked, own].filter(Boolean).join(', '), addOns);
   };
+
+  const toggle = (setList, item, on) => setList((list) => (on ? list.filter((p) => p !== item) : [...list, item]));
 
   return (
     <form className={styles.detailForm} onSubmit={submit}>
@@ -31,6 +45,43 @@ export function DishOptions({ product, onSubmit, idPrefix = 'dish', children }) 
         </div>
       </div>
 
+      <fieldset className={styles.addOnField}>
+        <legend>Món thêm (mỗi phần)</legend>
+        {ADD_ONS.map((a) => (
+          <label key={a.id} className={`${styles.checkboxLabel} ${styles.rememberLabel}`}>
+            <input
+              type="checkbox"
+              checked={addOns.includes(a.id)}
+              onChange={() => toggle(setAddOns, a.id, addOns.includes(a.id))}
+            />
+            {a.label}
+            <span className={styles.addOnPrice}>+{money(a.priceVnd)}</span>
+          </label>
+        ))}
+      </fieldset>
+
+      {savedNotes.length > 0 && (
+        <div className={styles.noteField}>
+          <span id={`${idPrefix}-saved-label`}>Ghi chú khẩu vị đã lưu</span>
+          <div className={styles.chips} role="group" aria-labelledby={`${idPrefix}-saved-label`}>
+            {savedNotes.map((saved) => {
+              const on = picked.includes(saved);
+              return (
+                <button
+                  type="button"
+                  key={saved}
+                  aria-pressed={on}
+                  className={on ? styles.activeChip : styles.chip}
+                  onClick={() => toggle(setPicked, saved, on)}
+                >
+                  {saved}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className={styles.noteField}>
         <span id={`${idPrefix}-presets-label`}>Khẩu vị của bạn (chọn nhiều được)</span>
         <div className={styles.chips} role="group" aria-labelledby={`${idPrefix}-presets-label`}>
@@ -42,7 +93,7 @@ export function DishOptions({ product, onSubmit, idPrefix = 'dish', children }) 
                 key={preset}
                 aria-pressed={on}
                 className={on ? styles.activeChip : styles.chip}
-                onClick={() => setPresets((list) => (on ? list.filter((p) => p !== preset) : [...list, preset]))}
+                onClick={() => toggle(setPresets, preset, on)}
               >
                 {preset}
               </button>
@@ -61,9 +112,24 @@ export function DishOptions({ product, onSubmit, idPrefix = 'dish', children }) 
         />
       </label>
 
+      {account && savedNotes.length >= NOTES_MAX ? (
+        <p className={styles.formHint}>
+          Bạn đã lưu đủ {NOTES_MAX} ghi chú khẩu vị. <Link to="/tai-khoan">Xóa bớt ở Tài khoản</Link> để lưu thêm.
+        </p>
+      ) : account ? (
+        <label className={`${styles.checkboxLabel} ${styles.rememberLabel}`}>
+          <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+          Lưu khẩu vị và lưu ý này cho lần sau
+        </label>
+      ) : (
+        <p className={styles.formHint}>
+          <Link to="/tai-khoan">Đăng nhập</Link> để lưu ghi chú khẩu vị, lần sau khỏi gõ lại.
+        </p>
+      )}
+
       <div className={styles.detailActionRow}>
         <button type="submit" className={styles.primaryButton}>
-          Thêm vào mâm · {money(product.priceVnd * quantity)}
+          Thêm vào mâm · {money(unitVnd * quantity)}
         </button>
         {children}
       </div>

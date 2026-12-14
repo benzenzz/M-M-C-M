@@ -1,5 +1,6 @@
-// Open-licence photos of the dish type (not of the fictional kitchens), from Wikimedia Commons.
-// Credits: docs/design/ASSET_MANIFEST.md and the footer.
+// Dish photos: 14 from the team's folder 04-WEBSITE-MATERIALS/food (2026-12-13);
+// thịt kho trứng and canh măng are still Wikimedia Commons, credited in the footer.
+// Sources: docs/design/ASSET_MANIFEST.md.
 import caKhoTieu from '../assets/food/ca-kho-tieu.jpg';
 import canhChua from '../assets/food/canh-chua.jpg';
 import caiThiaXaoNam from '../assets/food/cai-thia-xao-nam.jpg';
@@ -19,30 +20,31 @@ import canhMang from '../assets/food/canh-mang.jpg';
 import s from '../styles/Cards.module.css';
 
 export const DISH_PHOTOS = {
-  'ca-kho': { src: caKhoTieu, credit: 'Phương Huy, phạm vi công cộng' },
-  'canh-chua': { src: canhChua, credit: 'Phương Huy, phạm vi công cộng' },
-  'cai-thia-nam': { src: caiThiaXaoNam, credit: 'Phương Huy, phạm vi công cộng' },
-  'dau-hu': { src: dauHuSotCa, credit: 'Phương Huy, CC BY-SA 4.0' },
-  'rau-xao': { src: rauMuongXao, credit: 'Andy Wright, CC BY 2.0' },
-  'nam-kho-tieu': { src: dauHuKho, credit: 'Phương Huy, CC0' },
-  'canh-rong-bien': { src: canhRongBien, credit: 'Phương Huy, CC BY-SA 4.0' },
-  'ga-rim': { src: gaKho, credit: 'Phương Huy, CC BY-SA 4.0' },
-  'canh-bi': { src: canhBiDao, credit: 'Phương Huy, CC BY-SA 4.0' },
-  'cha-trung-hap': { src: chaTrungHap, credit: 'Phương Huy, CC0' },
+  'ca-kho': { src: caKhoTieu },
+  'canh-chua': { src: canhChua },
+  'cai-thia-nam': { src: caiThiaXaoNam },
+  'dau-hu': { src: dauHuSotCa },
+  'rau-xao': { src: rauMuongXao },
+  'nam-kho-tieu': { src: dauHuKho },
+  'canh-rong-bien': { src: canhRongBien },
+  'ga-rim': { src: gaKho },
+  'canh-bi': { src: canhBiDao },
+  'cha-trung-hap': { src: chaTrungHap },
   'thit-kho-trung': { src: thitKhoTrung, credit: 'HungryHuy, CC BY 2.0' },
-  'suon-ram-man': { src: suonXao, credit: 'Blemo25, CC BY-SA 4.0' },
-  'rau-luoc-kho-quet': { src: khoQuet, credit: 'Phương Huy, phạm vi công cộng' },
-  'ca-loc-kho-to-hue': { src: caKhoTo, credit: 'Charles Haynes, CC BY-SA 2.0' },
-  'tom-rim-thit': { src: tomRimThit, credit: 'Phương Huy, CC0' },
+  'suon-ram-man': { src: suonXao },
+  'rau-luoc-kho-quet': { src: khoQuet },
+  'ca-loc-kho-to-hue': { src: caKhoTo },
+  'tom-rim-thit': { src: tomRimThit },
   'canh-rau-tap-tang': { src: canhMang, credit: 'Viethavvh, CC BY-SA 4.0' },
 };
 
 /** A dish served round, like a plate seen from above. Decorative; the card names the dish. */
 export function DishVisual({ product, size = 'md' }) {
-  const photo = DISH_PHOTOS[product.photoId ?? product.id];
+  // A seller-uploaded photo (data URL) wins over the built-in one.
+  const src = product.photo || DISH_PHOTOS[product.photoId ?? product.id]?.src;
   return (
     <span className={`${s.visual} ${s[size] ?? ''}`} aria-hidden="true">
-      {photo && <img src={photo.src} alt="" loading="lazy" decoding="async" />}
+      {src && <img src={src} alt="" loading="lazy" decoding="async" />}
     </span>
   );
 }

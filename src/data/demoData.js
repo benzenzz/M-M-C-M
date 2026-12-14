@@ -464,33 +464,115 @@ export const money = (value) =>
 
 export const getKitchen = (id) => kitchens.find((item) => item.id === id) ?? null;
 export const WEEK_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
-export const NOTE_PRESETS = ['Ít cay', 'Cay nhiều', 'Không cay', 'Không hành', 'Không ngò', 'Thêm cơm', 'Tách nước sốt'];
+export const NOTE_PRESETS = ['Ít cay', 'Cay nhiều', 'Không cay', 'Ít cơm', 'Không hành', 'Không ngò', 'Tách nước sốt'];
+
+/** Paid extras per portion (report: "Tùy chọn thêm"). Taste presets above are free; these change the price. */
+export const ADD_ONS = [
+  { id: 'them-com', label: 'Thêm cơm', priceVnd: 5000 },
+  { id: 'them-trung', label: 'Thêm trứng', priceVnd: 7000 },
+  { id: 'them-rau', label: 'Thêm rau', priceVnd: 8000 },
+];
+/** Known add-on ids only, in list order, so the same choice always gives the same cart line. */
+export const cleanAddOns = (ids) => ADD_ONS.filter((a) => Array.isArray(ids) && ids.includes(a.id)).map((a) => a.id);
+export const addOnsVnd = (ids) => ADD_ONS.reduce((sum, a) => sum + (ids?.includes(a.id) ? a.priceVnd : 0), 0);
+export const addOnsLabel = (ids) => ADD_ONS.filter((a) => ids?.includes(a.id)).map((a) => a.label).join(', ');
+/** A cart line is one dish with one set of add-ons: same dish, other add-ons = another line. */
+export const lineKey = (item) => [item.productId, ...(item.addOns ?? [])].join('+');
+
+// Weekly lunch menus, built like the team report: each day the buyer picks one of three mains;
+// the vegetable and the soup are set by the kitchen for that day.
+const COMBO_MENUS = {
+  'bep-nang': { mealVnd: 65000, days: [
+    [['Cá kho tiêu', 'Thịt kho trứng', 'Đậu hũ kho nấm'], 'Rau luộc', 'Canh chua rau củ'],
+    [['Cá lóc chiên sả', 'Gà kho gừng', 'Đậu hũ chiên sả'], 'Rau muống xào tỏi', 'Canh bí đao'],
+    [['Cá kho tộ', 'Thịt rim nước mắm', 'Nấm kho tiêu'], 'Cải thìa xào nấm', 'Canh chua cá'],
+    [['Tôm rim', 'Sườn ram', 'Đậu hũ sốt cà'], 'Bắp cải xào', 'Canh rau ngót'],
+    [['Cá kho tiêu', 'Gà rô ti', 'Nấm kho'], 'Rau theo mùa', 'Canh bí đỏ'],
+  ] },
+  'bep-xanh': { mealVnd: 59000, days: [
+    [['Đậu hũ sốt cà chua', 'Nấm kho tiêu', 'Cà tím kho'], 'Cải thìa luộc', 'Canh bí đỏ chay'],
+    [['Đậu hũ kho tiêu', 'Nấm xào rau củ', 'Đậu hũ chiên sả'], 'Bắp cải xào', 'Canh rong biển đậu hũ non'],
+    [['Nấm rim tương', 'Đậu hũ sốt nấm', 'Rau củ kho'], 'Rau muống luộc', 'Canh bầu chay'],
+    [['Đậu hũ kho nấm', 'Nấm xào sả', 'Cà tím sốt nấm'], 'Đậu que xào', 'Canh rau ngót chay'],
+    [['Nấm kho gừng', 'Đậu hũ rim mè', 'Đậu hũ sốt rau củ'], 'Rau củ luộc', 'Canh cải xanh chay'],
+  ] },
+  'bep-pho': { mealVnd: 62000, days: [
+    [['Gà rim gừng', 'Chả trứng hấp thịt bằm', 'Đậu hũ sốt cà'], 'Rau luộc', 'Canh bí đao'],
+    [['Thịt kho trứng', 'Cá chiên', 'Đậu hũ chiên sả'], 'Rau muống xào', 'Canh rau củ'],
+    [['Thịt rim', 'Bò xào rau củ', 'Nấm kho tiêu'], 'Cải luộc', 'Canh chua'],
+    [['Cá kho tộ', 'Gà rô ti', 'Đậu hũ sốt cà'], 'Bắp cải xào', 'Canh rau ngót'],
+    [['Gà rim gừng', 'Trứng hấp', 'Nấm kho'], 'Rau theo mùa', 'Canh bí đỏ'],
+  ] },
+  'bep-ma-nau': { mealVnd: 69000, days: [
+    [['Thịt kho trứng', 'Cá kho', 'Đậu hũ kho nấm'], 'Rau luộc chấm kho quẹt', 'Canh bí xanh'],
+    [['Sườn non ram mặn ngọt', 'Cá thác lác chiên', 'Đậu hũ chiên giòn'], 'Cải thìa xào', 'Canh bí đỏ'],
+    [['Gà kho gừng', 'Cá kho tiêu', 'Đậu hũ sốt cà'], 'Rau muống xào tỏi', 'Canh chua'],
+    [['Tôm rim', 'Thịt kho trứng', 'Nấm kho tiêu'], 'Bông cải xào', 'Canh rau ngót'],
+    [['Cá kho tộ', 'Sườn ram', 'Đậu hũ sốt nấm'], 'Rau củ luộc', 'Canh khổ qua'],
+  ] },
+  'bep-hue': { mealVnd: 75000, days: [
+    [['Cá kho tộ sả ớt', 'Gà kho rô ti', 'Đậu hũ kho lá quế'], 'Rau muống xào tỏi', 'Canh măng'],
+    [['Tôm rim ba rọi', 'Cá chiên', 'Đậu hũ sốt me'], 'Cải thìa xào nấm', 'Canh chua cá'],
+    [['Bò kho', 'Gà kho rô ti', 'Đậu hũ kho lá quế'], 'Rau luộc kho quẹt', 'Canh khế nấu hến'],
+    [['Cá kho tộ sả ớt', 'Thịt heo ram', 'Đậu hũ sốt sả'], 'Rau muống xào tỏi', 'Canh bầu nấu tôm'],
+    [['Cá lóc chiên', 'Tôm rim ba rọi', 'Đậu hũ sốt me'], 'Rau củ luộc', 'Canh chua cá'],
+  ] },
+};
 
 /**
- * One weekly combo per kitchen: lunch Mon–Fri, two of the kitchen's available dishes a day, 10% off.
- * A combo is cart-compatible (id, kitchenId, name, priceVnd, isAvailable) so the cart treats it as one line.
+ * One weekly combo per kitchen: lunch Mon–Fri, one meal a day (a main of the buyer's choice + vegetable + soup),
+ * 10% off five single meals. Cart-compatible (id, kitchenId, name, priceVnd, isAvailable); the chosen mains
+ * travel in the cart line's note.
  */
 export const weeklyCombos = kitchens.map((kitchen) => {
-  const dishes = products.filter((p) => p.kitchenId === kitchen.id && p.isAvailable);
-  const days = WEEK_DAYS.map((label, i) => ({
-    label,
-    productIds: [...new Set([dishes[i % dishes.length].id, dishes[(i + 1) % dishes.length].id])],
-  }));
-  const fullPrice = days.reduce(
-    (sum, day) => sum + day.productIds.reduce((s, id) => s + products.find((p) => p.id === id).priceVnd, 0),
-    0
-  );
+  const menu = COMBO_MENUS[kitchen.id];
+  const fullPrice = menu.mealVnd * WEEK_DAYS.length;
   return {
     id: `combo-tuan-${kitchen.id}`,
     kitchenId: kitchen.id,
     name: `Combo tuần ${kitchen.name}`,
-    days,
+    days: WEEK_DAYS.map((label, i) => {
+      const [mains, side, soup] = menu.days[i];
+      return { label, mains, side, soup };
+    }),
+    mealVnd: menu.mealVnd,
     fullPriceVnd: fullPrice,
     priceVnd: Math.round((fullPrice * 0.9) / 1000) * 1000,
     isAvailable: true,
-    photoId: dishes[0].id,
+    photoId: products.find((p) => p.kitchenId === kitchen.id && p.isAvailable).id,
   };
 });
+
+/** Cart note for a combo: the main picked for each day, e.g. "Thứ 2: Cá kho tiêu; Thứ 3: …". */
+export const comboNote = (combo, picks) =>
+  combo.days.map((day, i) => `${day.label}: ${day.mains[picks[i]] ?? day.mains[0]}`).join('; ');
+
+const BUILT_IN_PRODUCTS = products.slice();
+
+/**
+ * Menus saved in Kênh người bán ({ [kitchenId]: dishes }) replace that kitchen's built-in dishes in `products`,
+ * so dishes a seller adds, edits, photographs or switches off show on the buyer side too.
+ * Mutates `products` in place: every page reads it on render.
+ */
+export function applySellerMenus(menus) {
+  const next = kitchens.flatMap((k) =>
+    Array.isArray(menus[k.id])
+      ? menus[k.id].map((d) => ({
+          slug: d.id,
+          description: '',
+          tags: [],
+          motif: 'dish',
+          imageAlt: d.name,
+          sourceType: 'demo',
+          demoDisclosure: '',
+          ...d,
+          kitchenId: k.id,
+          isAvailable: d.isAvailable !== false,
+        }))
+      : BUILT_IN_PRODUCTS.filter((p) => p.kitchenId === k.id)
+  );
+  products.splice(0, products.length, ...next);
+}
 
 export const getProduct = (id) =>
   products.find((item) => item.id === id) ?? weeklyCombos.find((item) => item.id === id) ?? null;
@@ -510,6 +592,52 @@ export const VOUCHERS = [
   { code: 'COMTRUA20', label: 'Giảm 20.000 ₫ cho đơn từ 120.000 ₫', minVnd: 120000, flatVnd: 20000 },
   { code: 'NHOM15', label: 'Đơn nhóm từ 5 người: giảm 15%, tối đa 60.000 ₫', minVnd: 0, minGroup: 5, rate: 0.15, maxVnd: 60000 },
 ];
+
+/** Customer-facing line for a voucher, e.g. "Giảm 10%, tối đa 30.000 ₫ cho đơn từ 100.000 ₫". */
+export const voucherLabel = ({ rate, maxVnd, flatVnd, minVnd }) =>
+  (flatVnd ? `Giảm ${money(flatVnd)}` : `Giảm ${Math.round(rate * 100)}%, tối đa ${money(maxVnd)}`) +
+  (minVnd ? ` cho đơn từ ${money(minVnd)}` : '');
+
+// Vouchers made on /quan-tri and the codes it stopped. VOUCHERS is rebuilt in place so every page reads the same list.
+const VOUCHER_KEY = 'mam-nha-vouchers-v1';
+const BUILT_IN_VOUCHERS = VOUCHERS.slice();
+const isInt = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+export const validVoucher = (v) =>
+  Boolean(v) && /^[A-Z0-9]{4,12}$/.test(v.code) && isInt(v.minVnd, 0, 1000000) &&
+  (v.flatVnd ? isInt(v.flatVnd, 1000, 200000) : v.rate > 0 && v.rate <= 0.5 && isInt(v.maxVnd, 1000, 200000));
+
+export function readVoucherStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(VOUCHER_KEY));
+    return {
+      added: Array.isArray(raw?.added) ? raw.added.filter(validVoucher).map((v) => ({ ...v, label: voucherLabel(v) })) : [],
+      off: Array.isArray(raw?.off) ? raw.off.filter((c) => typeof c === 'string') : [],
+    };
+  } catch {
+    // no storage or unreadable: only the built-in vouchers, all running
+    return { added: [], off: [] };
+  }
+}
+
+function applyVouchers({ added, off }) {
+  VOUCHERS.splice(0, VOUCHERS.length, ...[...BUILT_IN_VOUCHERS, ...added].map((v) => ({ ...v, off: off.includes(v.code) })));
+}
+
+/** Saves and applies; false when the browser refused to store it. */
+export function saveVoucherStore(store) {
+  try {
+    localStorage.setItem(VOUCHER_KEY, JSON.stringify(store));
+  } catch {
+    return false;
+  }
+  applyVouchers(store);
+  return true;
+}
+
+applyVouchers(readVoucherStore());
+
+/** Vouchers a customer can pick: the ones admin has not stopped. */
+export const liveVouchers = () => VOUCHERS.filter((v) => !v.off);
 
 /** Why a voucher cannot be used, or '' when it can. */
 export const voucherBlocker = (voucher, subtotal, groupSize) => {

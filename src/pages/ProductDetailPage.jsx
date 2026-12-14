@@ -90,7 +90,7 @@ export function ProductDetailPage() {
             <DishOptions
               key={product.id}
               product={product}
-              onSubmit={(quantity, note) => setJustAdded(add(product, quantity, note))}
+              onSubmit={(quantity, note, addOns) => setJustAdded(add(product, quantity, note, addOns))}
             >
               {justAdded && (
                 <Link className={styles.secondaryButton} to="/gio-hang">

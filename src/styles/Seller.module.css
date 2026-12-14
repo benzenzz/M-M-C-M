@@ -687,6 +687,12 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-4);
+  align-items: start; /* an error under one field must not stretch its neighbour */
+}
+
+.dialogForm .fieldError,
+.dialogForm .hint {
+  margin: 0;
 }
 
 /* Availability switch (shared with admin) */

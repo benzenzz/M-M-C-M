@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { VOUCHERS, XU_WELCOME, getKitchen, money, products } from '../data/demoData';
-import { useAccount } from '../context/AccountContext';
+import { XU_WELCOME, getKitchen, liveVouchers, money, products } from '../data/demoData';
+import { NOTE_MAX, NOTES_MAX, useAccount } from '../context/AccountContext';
 import { useFavorites } from '../hooks/useFavorites';
 import styles from '../styles/App.module.css';
 import a from '../styles/Account.module.css';
@@ -170,7 +170,7 @@ export function AccountPage() {
         <section className={a.card} aria-labelledby="voucher-heading">
           <h2 id="voucher-heading">Voucher đang có</h2>
           <ul className={a.vouchers}>
-            {VOUCHERS.map((v) => (
+            {liveVouchers().map((v) => (
               <li key={v.code}>
                 <strong>{v.code}</strong>
                 <span>{v.label}</span>
@@ -179,6 +179,8 @@ export function AccountPage() {
           </ul>
           <p className={a.note}>Chọn voucher ở bước xác nhận đơn, mỗi đơn dùng một voucher.</p>
         </section>
+
+        <TasteNotes />
 
         <section className={`${a.card} ${a.wide}`} aria-labelledby="fav-heading">
           <h2 id="fav-heading">Món yêu thích</h2>
@@ -227,6 +229,72 @@ export function AccountPage() {
         <button type="button" className={styles.secondaryButton} onClick={signOut}>Đăng xuất</button>
         <p className={a.note}>Gặp vấn đề với đơn? <Link to="/ho-tro">Gửi yêu cầu hỗ trợ</Link></p>
       </div>
+    </section>
+  );
+}
+
+/** Saved taste notes: the first one is filled in whenever the buyer picks a dish. */
+function TasteNotes() {
+  const { account, saveNote, removeNote, makeDefaultNote } = useAccount();
+  const [draft, setDraft] = useState('');
+  const [error, setError] = useState('');
+  const full = account.notes.length >= NOTES_MAX;
+
+  const submit = (event) => {
+    event.preventDefault();
+    if (!draft.trim()) return setError('Nhập khẩu vị hoặc điều bếp cần lưu ý, ví dụ: ít cay, dị ứng tôm.');
+    if (!saveNote(draft)) return setError(`Đã đủ ${NOTES_MAX} ghi chú. Xóa bớt một ghi chú để lưu thêm.`);
+    setDraft('');
+    setError('');
+  };
+
+  return (
+    <section className={`${a.card} ${a.wide}`} aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Ghi chú khẩu vị</h2>
+      <p className={a.note}>
+        Lưu sẵn khẩu vị, món kiêng hay dị ứng của bạn. Ghi chú đầu tiên được điền sẵn mỗi khi bạn chọn món, bạn vẫn
+        thêm được lưu ý riêng cho từng đơn.
+      </p>
+      {account.notes.length > 0 && (
+        <ul className={a.orders}>
+          {account.notes.map((n, i) => (
+            <li key={n}>
+              <div>
+                <strong>{n}</strong>
+                {i === 0 && <span>Điền sẵn khi chọn món</span>}
+              </div>
+              <span className={a.noteActions}>
+                {i > 0 && (
+                  <button type="button" className={`${styles.removeBtn} ${a.setDefault}`} onClick={() => makeDefaultNote(n)}>
+                    Điền sẵn
+                  </button>
+                )}
+                <button type="button" className={styles.removeBtn} onClick={() => removeNote(n)} aria-label={`Xóa ghi chú ${n}`}>
+                  Xóa
+                </button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!full && (
+        <form className={a.noteForm} onSubmit={submit} noValidate>
+          <div className={styles.formField}>
+            <label htmlFor="taste-note">Ghi chú mới</label>
+            <textarea
+              id="taste-note"
+              value={draft}
+              maxLength={NOTE_MAX}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder="Ví dụ: không hành, dị ứng đậu phộng, cơm mềm"
+              aria-invalid={error ? 'true' : undefined}
+              aria-describedby={error ? 'taste-note-error' : undefined}
+            />
+            {error && <p id="taste-note-error" className={styles.fieldError}>{error}</p>}
+          </div>
+          <button type="submit" className={styles.secondaryButton}>Lưu ghi chú</button>
+        </form>
+      )}
     </section>
   );
 }

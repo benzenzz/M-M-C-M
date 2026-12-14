@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { getKitchen, getProduct, money, weeklyCombos } from '../data/demoData';
+import { getKitchen, weeklyCombos } from '../data/demoData';
+import { ComboCard } from '../components/ComboCard';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { Breadcrumbs } from '../components/DesignSystem';
 import { DishVisual } from '../components/DishVisual';
@@ -16,8 +17,8 @@ export function WeeklyComboPage() {
       <div className={styles.pageIntro}>
         <h1 id="combo-heading">Combo tuần</h1>
         <p className={styles.lead}>
-          Chọn một lần, an tâm cả tuần: bếp giao cơm trưa từ Thứ 2 đến Thứ 6, rẻ hơn 10% so với đặt lẻ từng ngày.
-          Chọn ngày bắt đầu ở bước xác nhận đơn.
+          Mỗi ngày một suất cơm trưa từ Thứ 2 đến Thứ 6: bạn chọn món chính, bếp lo rau và canh. Rẻ hơn 10% so với
+          đặt lẻ từng ngày. Chọn ngày bắt đầu ở bước xác nhận đơn.
         </p>
       </div>
 
@@ -25,34 +26,20 @@ export function WeeklyComboPage() {
         {weeklyCombos.map((combo) => {
           const kitchen = getKitchen(combo.kitchenId);
           return (
-            <article className={c.card} key={combo.id} id={combo.id} aria-labelledby={`${combo.id}-title`}>
-              <div className={c.head}>
-                <DishVisual product={combo} size="sm" />
-                <div>
-                  <h2 id={`${combo.id}-title`}>{kitchen?.name}</h2>
-                  <Link to={`/bep/${combo.kitchenId}`}>{kitchen?.cuisineStyle} →</Link>
+            <ComboCard
+              key={combo.id}
+              combo={combo}
+              onAdd={(item, note) => add(item, 1, note)}
+              head={
+                <div className={c.head}>
+                  <DishVisual product={combo} size="sm" />
+                  <div>
+                    <h2 id={`${combo.id}-title`}>{kitchen?.name}</h2>
+                    <Link to={`/bep/${combo.kitchenId}`}>{kitchen?.cuisineStyle} →</Link>
+                  </div>
                 </div>
-              </div>
-
-              <ol className={c.days}>
-                {combo.days.map((day) => (
-                  <li key={day.label}>
-                    <strong>{day.label}</strong>
-                    <span>{day.productIds.map((id) => getProduct(id)?.name).join(' + ')}</span>
-                  </li>
-                ))}
-              </ol>
-
-              <p className={c.price}>
-                <strong>{money(combo.priceVnd)}</strong>
-                <s aria-label={`Giá đặt lẻ ${money(combo.fullPriceVnd)}`}>{money(combo.fullPriceVnd)}</s>
-                <span>/ 5 bữa trưa</span>
-              </p>
-
-              <button type="button" className={styles.primaryButton} onClick={() => add(combo, 1, '')}>
-                Đặt combo tuần này
-              </button>
-            </article>
+              }
+            />
           );
         })}
       </div>

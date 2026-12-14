@@ -1,4 +1,4 @@
-import { getProductsForKitchen, kitchens, products } from './demoData';
+import { applySellerMenus, getProductsForKitchen, kitchens, products } from './demoData';
 import { ORDERS_LOG, readLog } from './localLog';
 
 /** Order flow a kitchen walks each order through. `next` is the one action offered for it. */
@@ -157,12 +157,25 @@ export function readSeller(kitchen) {
   return { store, dishes };
 }
 
+/** Pushes every saved menu into the buyer-side catalog. */
+function syncMenus(all) {
+  applySellerMenus(
+    Object.fromEntries(
+      Object.entries(all)
+        .filter(([, v]) => Array.isArray(v?.dishes) && v.dishes.every(isDish))
+        .map(([id, v]) => [id, v.dishes])
+    )
+  );
+}
+syncMenus(readAll());
+
 /** Saves one part ('store' or 'dishes'); returns false when the browser refuses (full or blocked). */
 export function saveSeller(kitchenId, part, value) {
   const all = readAll();
   all[kitchenId] = { ...all[kitchenId], [part]: value };
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(all));
+    syncMenus(all);
     return true;
   } catch {
     return false;

@@ -15,10 +15,10 @@ export function useAddFlow() {
   const [conflict, setConflict] = useState(null);
   const [choosing, setChoosing] = useState(null);
 
-  const add = (product, quantity = 1, note = '') => {
-    const result = addProduct(product.id, quantity, note);
+  const add = (product, quantity = 1, note = '', addOns = []) => {
+    const result = addProduct(product.id, quantity, note, addOns);
     if (result.status === 'conflict') {
-      setConflict({ product, quantity, note });
+      setConflict({ product, quantity, note, addOns });
       return false;
     }
     if (result.status === 'added' || result.status === 'updated') {
@@ -36,8 +36,8 @@ export function useAddFlow() {
 
   const confirmReplace = () => {
     if (!conflict) return;
-    const { product, quantity, note } = conflict;
-    if (replaceWith(product.id, quantity, note)) {
+    const { product, quantity, note, addOns } = conflict;
+    if (replaceWith(product.id, quantity, note, addOns)) {
       const kitchen = getKitchen(product.kitchenId);
       showToast(`Đã bắt đầu mâm mới từ ${kitchen?.name ?? 'bếp mới'} với ${product.name}.`);
     }
@@ -55,10 +55,10 @@ export function useAddFlow() {
             <DishOptions
               product={choosing}
               idPrefix="dish-options"
-              onSubmit={(quantity, note) => {
+              onSubmit={(quantity, note, addOns) => {
                 const product = choosing;
                 setChoosing(null);
-                add(product, quantity, note);
+                add(product, quantity, note, addOns);
               }}
             />
           </>

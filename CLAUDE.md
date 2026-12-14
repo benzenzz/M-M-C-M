@@ -44,7 +44,7 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 | `/bep-quan-ly` | Kênh người bán: `?muc=` tong-quan / don-hang / thuc-don / gian-hang (sections in `src/components/seller/`; store info + menu edits in localStorage `mam-nha-seller-v1`, orders page state) | `src/pages/SellerDashboardPage.jsx` |
 | `/tai-khoan` | Đăng nhập / đăng ký (`?che-do=dang-ky`; phone + password, SHA-256 hash in localStorage `mam-nha-users-v1`), tài khoản (Mâm Xu, voucher, đơn đã đặt) | `src/pages/AccountPage.jsx` |
 | `/ho-tro` | Hỗ trợ khách hàng (FAQ + yêu cầu hỗ trợ, `?don=` prefills order) | `src/pages/SupportPage.jsx` |
-| `/quan-tri` | Quản trị toàn sàn (đơn, bếp, món, đánh giá, hỗ trợ, voucher; page state only, not linked publicly) | `src/pages/AdminPage.jsx` |
+| `/quan-tri` | Quản trị toàn sàn (đơn, bếp, món, đánh giá, hỗ trợ, voucher; page state only except vouchers: created and stopped codes in localStorage `mam-nha-vouchers-v1`, read by checkout and account via `liveVouchers()`; not linked publicly) | `src/pages/AdminPage.jsx` |
 | `*` | 404 | `src/pages/NotFoundPage.jsx` |
 
 ## Mock Data (`src/data/demoData.js`)
@@ -61,6 +61,7 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 - Persisted in `localStorage` key `mam-nha-demo-cart-v1`.
 - Validated on load: drops invalid/unavailable items.
 - Max quantity per item: 99. Note max length: 240 chars.
+- A cart line = dish + paid add-ons (`ADD_ONS` in demoData: thêm cơm/trứng/rau, priced per portion); same dish with other add-ons is a separate line, keyed by `lineKey()`. Taste presets stay free.
 
 ## Design & UX Rules
 

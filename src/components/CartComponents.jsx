@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { DEMO_DELIVERY_FEE_TEXT, getKitchen, getProduct, money } from '../data/demoData';
+import { addOnsLabel, addOnsVnd, DEMO_DELIVERY_FEE_TEXT, getKitchen, getProduct, lineKey, money } from '../data/demoData';
 import { useCart } from '../context/CartContext';
 import { ConfirmDialog } from './DesignSystem';
 import { DishVisual } from './DishVisual';
@@ -72,11 +72,13 @@ export function CartLines() {
         const product = getProduct(item.productId);
         if (!product) return null;
         const kitchen = getKitchen(product.kitchenId);
-        const lineTotal = product.priceVnd * item.quantity;
+        const key = lineKey(item);
+        const extras = addOnsLabel(item.addOns);
+        const lineTotal = (product.priceVnd + addOnsVnd(item.addOns)) * item.quantity;
         const href = product.days ? `/combo-tuan#${product.id}` : `/mon/${product.id}`;
 
         return (
-          <article className={styles.cartLine} key={item.productId}>
+          <article className={styles.cartLine} key={key}>
             <Link to={href} className={styles.cartLineThumb} aria-hidden="true" tabIndex={-1}>
               <DishVisual product={product} size="sm" />
             </Link>
@@ -89,6 +91,11 @@ export function CartLines() {
                   <p className={styles.cartLineMeta}>
                     {money(product.priceVnd)} / {product.days ? 'tuần (5 bữa trưa)' : 'phần'}, từ {kitchen?.name}
                   </p>
+                  {extras && (
+                    <p className={styles.cartLineMeta}>
+                      {extras}: +{money(addOnsVnd(item.addOns))} / phần
+                    </p>
+                  )}
                 </div>
                 <strong className={styles.cartLinePrice}>{money(lineTotal)}</strong>
               </div>
@@ -106,10 +113,10 @@ export function CartLines() {
                     aria-label={`Giảm số lượng ${product.name}`}
                     onClick={() => {
                       if (item.quantity === 1) {
-                        updateQuantity(product.id, 0);
+                        updateQuantity(key, 0);
                         showToast(`Đã xóa ${product.name} khỏi mâm.`);
                       } else {
-                        updateQuantity(product.id, item.quantity - 1);
+                        updateQuantity(key, item.quantity - 1);
                       }
                     }}
                   >
@@ -119,7 +126,7 @@ export function CartLines() {
                   <button
                     type="button"
                     aria-label={`Tăng số lượng ${product.name}`}
-                    onClick={() => updateQuantity(product.id, item.quantity + 1)}
+                    onClick={() => updateQuantity(key, item.quantity + 1)}
                   >
                     +
                   </button>
@@ -128,7 +135,7 @@ export function CartLines() {
                   type="button"
                   className={styles.removeBtn}
                   onClick={() => {
-                    updateQuantity(product.id, 0);
+                    updateQuantity(key, 0);
                     showToast(`Đã xóa ${product.name} khỏi mâm.`);
                   }}
                 >

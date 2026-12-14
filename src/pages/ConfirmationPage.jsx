@@ -164,8 +164,8 @@ export function ConfirmationPage() {
           <div className={styles.orderItemsSection}>
             <h2>Các món đã chọn</h2>
             <ul className={styles.orderItemsList}>
-              {order.items?.map((item) => (
-                <li key={item.productId}>
+              {order.items?.map((item, i) => (
+                <li key={i}>
                   <div>
                     <strong>
                       {item.quantity} × {item.name}

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getCategory, getKitchen, getProduct, getProductsForKitchen, money, weeklyCombos } from '../data/demoData';
+import { getCategory, getKitchen, getProductsForKitchen, money, weeklyCombos } from '../data/demoData';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { Breadcrumbs, EmptyState } from '../components/DesignSystem';
 import { DishCard } from '../components/CatalogCards';
 import { DishStage } from '../components/DishVisual';
+import { ComboCard } from '../components/ComboCard';
 import { NotFoundPage } from './NotFoundPage';
 import styles from '../styles/App.module.css';
 import c from '../styles/Combo.module.css';
@@ -96,24 +97,12 @@ export function KitchenProfilePage() {
               <h2 id="kitchen-combo-heading">Combo tuần của {kitchen.name}</h2>
             </div>
           </div>
-          <article className={`${c.card} ${c.kitchenCombo}`}>
-            <ol className={c.days}>
-              {combo.days.map((day) => (
-                <li key={day.label}>
-                  <strong>{day.label}</strong>
-                  <span>{day.productIds.map((id) => getProduct(id)?.name).join(' + ')}</span>
-                </li>
-              ))}
-            </ol>
-            <p className={c.price}>
-              <strong>{money(combo.priceVnd)}</strong>
-              <s aria-label={`Giá đặt lẻ ${money(combo.fullPriceVnd)}`}>{money(combo.fullPriceVnd)}</s>
-              <span>/ 5 bữa trưa</span>
-            </p>
-            <button type="button" className={styles.primaryButton} onClick={() => add(combo, 1, '')}>
-              Đặt combo tuần này
-            </button>
-          </article>
+          <ComboCard
+            combo={combo}
+            className={c.kitchenCombo}
+            onAdd={(item, note) => add(item, 1, note)}
+            labelId="kitchen-combo-heading"
+          />
         </section>
       )}
 

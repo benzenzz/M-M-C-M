@@ -19,6 +19,8 @@ import { AccountPage } from './pages/AccountPage';
 import { AdminPage } from './pages/AdminPage';
 import { SupportPage } from './pages/SupportPage';
 import { BrandDefs } from './components/BrandArt';
+// Loads menus saved in Kênh người bán into the catalog before any page renders.
+import './data/sellerData';
 import styles from './styles/App.module.css';
 
 function ScrollToTop() {

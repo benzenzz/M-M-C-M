@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { getKitchen, getProduct } from '../data/demoData';
+import { addOnsVnd, cleanAddOns, getKitchen, getProduct, lineKey } from '../data/demoData';
 
 const CartContext = createContext(null);
 const STORAGE_KEY = 'mam-nha-demo-cart-v1';
@@ -38,6 +38,7 @@ function readValidatedCart() {
         kitchenId: product.kitchenId,
         quantity: Math.min(qty, 99),
         note: typeof item.note === 'string' ? item.note.slice(0, 240) : '',
+        addOns: product.days ? [] : cleanAddOns(item.addOns),
       });
     }
 
@@ -86,9 +87,11 @@ export function CartProvider({ children }) {
     setToastMessage('');
   }, []);
 
-  const addProduct = useCallback((productId, quantity = 1, note = '') => {
+  const addProduct = useCallback((productId, quantity = 1, note = '', addOns = []) => {
     const product = getProduct(productId);
     if (!product || !product.isAvailable) return { status: 'unavailable', product };
+    const line = { productId, addOns: product.days ? [] : cleanAddOns(addOns) };
+    const key = lineKey(line);
 
     const safeQty = Math.max(1, Math.min(99, Number(quantity) || 1));
     const cleanNote = typeof note === 'string' ? note.trim().slice(0, 240) : '';
@@ -101,12 +104,12 @@ export function CartProvider({ children }) {
       };
     }
 
-    const hadExisting = cart.items.some((item) => item.productId === productId);
+    const hadExisting = cart.items.some((item) => lineKey(item) === key);
     setCart((current) => {
-      const existing = current.items.find((item) => item.productId === productId);
+      const existing = current.items.find((item) => lineKey(item) === key);
       const items = existing
         ? current.items.map((item) =>
-            item.productId === productId
+            lineKey(item) === key
               ? {
                   ...item,
                   quantity: Math.min(99, item.quantity + safeQty),
@@ -116,7 +119,7 @@ export function CartProvider({ children }) {
           )
         : [
             ...current.items,
-            { productId, kitchenId: product.kitchenId, quantity: safeQty, note: cleanNote },
+            { ...line, kitchenId: product.kitchenId, quantity: safeQty, note: cleanNote },
           ];
       return { kitchenId: product.kitchenId, items };
     });
@@ -128,36 +131,45 @@ export function CartProvider({ children }) {
     };
   }, [cart.items, cart.kitchenId]);
 
-  const replaceWith = useCallback((productId, quantity = 1, note = '') => {
+  const replaceWith = useCallback((productId, quantity = 1, note = '', addOns = []) => {
     const product = getProduct(productId);
     if (!product || !product.isAvailable) return false;
     const safeQty = Math.max(1, Math.min(99, Number(quantity) || 1));
     const cleanNote = typeof note === 'string' ? note.trim().slice(0, 240) : '';
     setCart({
       kitchenId: product.kitchenId,
-      items: [{ productId, kitchenId: product.kitchenId, quantity: safeQty, note: cleanNote }],
+      items: [
+        {
+          productId,
+          addOns: product.days ? [] : cleanAddOns(addOns),
+          kitchenId: product.kitchenId,
+          quantity: safeQty,
+          note: cleanNote,
+        },
+      ],
     });
     return true;
   }, []);
 
-  const updateQuantity = useCallback((productId, quantity) => {
+  /** `key` is the line's lineKey(): dish + add-ons. */
+  const updateQuantity = useCallback((key, quantity) => {
     setCart((current) => {
       const items =
         quantity < 1
-          ? current.items.filter((item) => item.productId !== productId)
+          ? current.items.filter((item) => lineKey(item) !== key)
           : current.items.map((item) =>
-              item.productId === productId ? { ...item, quantity: Math.min(99, quantity) } : item
+              lineKey(item) === key ? { ...item, quantity: Math.min(99, quantity) } : item
             );
       return { kitchenId: items[0]?.kitchenId ?? null, items };
     });
   }, []);
 
-  const updateNote = useCallback((productId, note) => {
+  const updateNote = useCallback((key, note) => {
     const cleanNote = typeof note === 'string' ? note.slice(0, 240) : '';
     setCart((current) => ({
       ...current,
       items: current.items.map((item) =>
-        item.productId === productId ? { ...item, note: cleanNote } : item
+        lineKey(item) === key ? { ...item, note: cleanNote } : item
       ),
     }));
   }, []);
@@ -169,7 +181,8 @@ export function CartProvider({ children }) {
   const subtotal = useMemo(
     () =>
       cart.items.reduce(
-        (total, item) => total + (getProduct(item.productId)?.priceVnd ?? 0) * item.quantity,
+        (total, item) =>
+          total + ((getProduct(item.productId)?.priceVnd ?? 0) + addOnsVnd(item.addOns)) * item.quantity,
         0
       ),
     [cart.items]

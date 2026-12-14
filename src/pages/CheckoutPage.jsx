@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import {
-  PAYMENT_METHODS, VOUCHERS, getProduct, money, voucherBlocker, voucherDiscount, xuEarned, xuUsable,
+  PAYMENT_METHODS, addOnsLabel, addOnsVnd, getProduct, lineKey, liveVouchers, money, voucherBlocker, voucherDiscount, xuEarned, xuUsable,
 } from '../data/demoData';
 import { appendLog, ORDERS_LOG } from '../data/localLog';
 import { useAccount } from '../context/AccountContext';
@@ -33,7 +33,7 @@ export function CheckoutPage() {
   const hasCombo = cart.items.some((item) => getProduct(item.productId)?.days);
   const scheduled = hasCombo || form.when === 'later';
   const groupSize = form.isGroup ? Number(form.groupSize) || 0 : 1;
-  const voucher = VOUCHERS.find((v) => v.code === form.voucher);
+  const voucher = liveVouchers().find((v) => v.code === form.voucher);
   const discount = voucherDiscount(voucher, subtotal, groupSize);
   const afterVoucher = subtotal - discount;
   const usableXu = account ? xuUsable(account.xu, afterVoucher) : 0;
@@ -104,10 +104,11 @@ export function CheckoutPage() {
       .map((item) => {
         const product = getProduct(item.productId);
         if (!product) return null;
+        const extras = addOnsLabel(item.addOns);
         return {
           productId: product.id,
-          name: product.name,
-          priceVnd: product.priceVnd,
+          name: extras ? `${product.name} (${extras})` : product.name,
+          priceVnd: product.priceVnd + addOnsVnd(item.addOns),
           quantity: item.quantity,
           note: item.note,
         };
@@ -369,7 +370,7 @@ export function CheckoutPage() {
                 <input type="radio" name="voucher" checked={!form.voucher} onChange={() => handleFieldChange('voucher', '')} />
                 <span>Không dùng voucher</span>
               </label>
-              {VOUCHERS.map((v) => {
+              {liveVouchers().map((v) => {
                 const blocker = voucherBlocker(v, subtotal, groupSize);
                 return (
                   <label key={v.code} className={blocker ? c.blocked : undefined}>
@@ -444,11 +445,12 @@ export function CheckoutPage() {
                 const product = getProduct(item.productId);
                 if (!product) return null;
                 return (
-                  <li key={item.productId}>
+                  <li key={lineKey(item)}>
                     <span>
                       {item.quantity} × {product.name}
+                      {item.addOns.length > 0 && ` (${addOnsLabel(item.addOns)})`}
                     </span>
-                    <strong>{money(product.priceVnd * item.quantity)}</strong>
+                    <strong>{money((product.priceVnd + addOnsVnd(item.addOns)) * item.quantity)}</strong>
                   </li>
                 );
               })}

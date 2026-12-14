@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { SEED_REVIEWS, VOUCHERS, getKitchen, getProductsForKitchen, kitchens, money, products } from '../data/demoData';
+import { SEED_REVIEWS, VOUCHERS, getKitchen, readVoucherStore, saveVoucherStore, validVoucher, voucherLabel, getProductsForKitchen, kitchens, money, products } from '../data/demoData';
 import { ORDERS_LOG, TICKETS_LOG, readLog } from '../data/localLog';
-import { ConfirmDialog } from '../components/DesignSystem';
+import { ConfirmDialog, Dialog } from '../components/DesignSystem';
 import styles from '../styles/App.module.css';
 import s from '../styles/Seller.module.css';
 import ad from '../styles/Admin.module.css';
@@ -177,6 +177,99 @@ function Switch({ on, label, onLabel, offLabel, onToggle }) {
   );
 }
 
+const toInt = (text) => (text.trim() === '' ? NaN : Number(text));
+
+function VoucherForm({ onSave, onClose }) {
+  const [form, setForm] = useState({ code: '', kind: 'rate', amount: '', maxVnd: '', minVnd: '0' });
+  const [errors, setErrors] = useState({});
+  const set = (key) => (event) => {
+    setForm((f) => ({ ...f, [key]: event.target.value }));
+    setErrors((e) => ({ ...e, [key]: undefined }));
+  };
+  const isRate = form.kind === 'rate';
+
+  const build = () => {
+    const amount = toInt(form.amount);
+    return {
+      code: form.code.toUpperCase().replace(/[^A-Z0-9]/g, ''),
+      minVnd: toInt(form.minVnd),
+      ...(isRate ? { rate: amount / 100, maxVnd: toInt(form.maxVnd) } : { flatVnd: amount }),
+    };
+  };
+  const draft = build();
+
+  const submit = (event) => {
+    event.preventDefault();
+    const found = {};
+    if (!/^[A-Z0-9]{4,12}$/.test(draft.code)) found.code = 'Mã dài 4 đến 12 ký tự, chỉ gồm chữ và số.';
+    else if (VOUCHERS.some((v) => v.code === draft.code)) found.code = `Đã có mã ${draft.code}. Chọn mã khác.`;
+    if (isRate ? !(Number.isInteger(draft.rate * 100) && draft.rate >= 0.01 && draft.rate <= 0.5) : !(Number.isInteger(draft.flatVnd) && draft.flatVnd >= 1000 && draft.flatVnd <= 200000))
+      found.amount = isRate ? 'Giảm từ 1% đến 50%, số nguyên.' : 'Giảm từ 1.000 ₫ đến 200.000 ₫.';
+    if (isRate && !(Number.isInteger(draft.maxVnd) && draft.maxVnd >= 1000 && draft.maxVnd <= 200000)) found.maxVnd = 'Mức tối đa từ 1.000 ₫ đến 200.000 ₫.';
+    if (!(Number.isInteger(draft.minVnd) && draft.minVnd >= 0 && draft.minVnd <= 1000000)) found.minVnd = 'Nhập từ 0 đến 1.000.000 ₫. Nhập 0 nếu đơn nào cũng dùng được.';
+    setErrors(found);
+    if (Object.keys(found).length || !validVoucher(draft)) {
+      document.getElementById(`voucher-${Object.keys(found)[0] ?? 'code'}`)?.focus();
+      return;
+    }
+    onSave({ ...draft, label: voucherLabel(draft) });
+  };
+
+  const aria = (key, hint) => ({
+    id: `voucher-${key}`,
+    'aria-invalid': Boolean(errors[key]),
+    'aria-describedby': [errors[key] && `voucher-${key}-error`, hint].filter(Boolean).join(' ') || undefined,
+  });
+  const error = (key) => errors[key] && <p id={`voucher-${key}-error`} className={styles.fieldError}>{errors[key]}</p>;
+  const amountOk = isRate ? draft.rate > 0 && draft.maxVnd > 0 : draft.flatVnd > 0;
+
+  return (
+    <form className={s.dialogForm} onSubmit={submit} noValidate>
+      <div className={styles.formField}>
+        <label htmlFor="voucher-code">Mã voucher</label>
+        <input {...aria('code', 'voucher-code-hint')} value={form.code} onChange={set('code')} maxLength={16} autoCapitalize="characters" autoComplete="off" spellCheck={false} />
+        <p id="voucher-code-hint" className={s.hint}>Khách nhìn thấy mã này. Chữ thường tự đổi thành chữ in hoa.</p>
+        {error('code')}
+      </div>
+      <div className={s.fieldPair}>
+        <div className={styles.formField}>
+          <label htmlFor="voucher-kind">Kiểu giảm</label>
+          <select id="voucher-kind" value={form.kind} onChange={set('kind')}>
+            <option value="rate">Theo phần trăm</option>
+            <option value="flat">Số tiền cố định</option>
+          </select>
+        </div>
+        <div className={styles.formField}>
+          <label htmlFor="voucher-amount">{isRate ? 'Mức giảm (%)' : 'Mức giảm (₫)'}</label>
+          <input {...aria('amount')} type="number" inputMode="numeric" value={form.amount} onChange={set('amount')} />
+          {error('amount')}
+        </div>
+      </div>
+      <div className={s.fieldPair}>
+        {isRate && (
+          <div className={styles.formField}>
+            <label htmlFor="voucher-maxVnd">Giảm tối đa (₫)</label>
+            <input {...aria('maxVnd')} type="number" inputMode="numeric" value={form.maxVnd} onChange={set('maxVnd')} />
+            {error('maxVnd')}
+          </div>
+        )}
+        <div className={styles.formField}>
+          <label htmlFor="voucher-minVnd">Đơn tối thiểu (₫)</label>
+          <input {...aria('minVnd')} type="number" inputMode="numeric" value={form.minVnd} onChange={set('minVnd')} />
+          {error('minVnd')}
+        </div>
+      </div>
+      <p className={s.hint} aria-live="polite">
+        Khách thấy: <strong>{amountOk && draft.minVnd >= 0 ? `${draft.code || 'MÃ'} · ${voucherLabel(draft)}` : 'điền mức giảm để xem trước'}</strong>
+      </p>
+      <div className={styles.modalActions}>
+        <button type="button" className={styles.secondaryButton} onClick={onClose}>Huỷ</button>
+        <button type="submit" className={styles.primaryButton}>Tạo voucher</button>
+      </div>
+    </form>
+  );
+}
+
 function AdminConsole({ onSignOut }) {
   const { showToast } = useCart();
   const [tab, setTab] = useState('overview');
@@ -189,7 +282,8 @@ function AdminConsole({ onSignOut }) {
   const [reviews] = useState(readReviews);
   const [hiddenReviews, setHiddenReviews] = useState({});
   const [tickets, setTickets] = useState(() => [...readLog(TICKETS_LOG), ...SEED_TICKETS]);
-  const [vouchersOff, setVouchersOff] = useState({});
+  const [voucherStore, setVoucherStore] = useState(readVoucherStore);
+  const [creatingVoucher, setCreatingVoucher] = useState(false);
   const [confirm, setConfirm] = useState(null);
 
   const live = orders.filter((o) => o.status !== 'cancelled');
@@ -212,6 +306,37 @@ function AdminConsole({ onSignOut }) {
     setter((map) => ({ ...map, [id]: !map[id] }));
     showToast(message);
   };
+
+  const saveVouchers = (next, message) => {
+    if (!saveVoucherStore(next)) return showToast('Trình duyệt không lưu được. Thử lại sau.');
+    setVoucherStore(next);
+    showToast(message);
+  };
+
+  const toggleVoucher = (code) => {
+    const stopped = voucherStore.off.includes(code);
+    saveVouchers(
+      { ...voucherStore, off: stopped ? voucherStore.off.filter((c) => c !== code) : [...voucherStore.off, code] },
+      stopped ? `${code} chạy lại.` : `Đã dừng ${code}. Khách không chọn được mã này nữa.`,
+    );
+  };
+
+  const createVoucher = (voucher) => {
+    saveVouchers({ ...voucherStore, added: [...voucherStore.added, voucher] }, `Đã tạo ${voucher.code}. Khách chọn được ở bước xác nhận đơn.`);
+    setCreatingVoucher(false);
+  };
+
+  const askDeleteVoucher = (code) =>
+    setConfirm({
+      title: `Xoá voucher ${code}?`,
+      description: 'Khách không còn thấy mã này. Không hoàn tác được.',
+      confirmLabel: 'Xoá voucher',
+      cancelLabel: 'Giữ voucher',
+      run: () => saveVouchers(
+        { added: voucherStore.added.filter((v) => v.code !== code), off: voucherStore.off.filter((c) => c !== code) },
+        `Đã xoá ${code}.`,
+      ),
+    });
 
   const askCancel = (order) =>
     setConfirm({
@@ -517,6 +642,11 @@ function AdminConsole({ onSignOut }) {
         )}
 
         {tab === 'vouchers' && (
+          <>
+          <div className={ad.panelHead}>
+            <p className={ad.meta}>Mã đang chạy hiện ở bước xác nhận đơn và trang tài khoản của khách.</p>
+            <button type="button" className={styles.primaryButton} onClick={() => setCreatingVoucher(true)}>Tạo voucher</button>
+          </div>
           <div className={ad.scroll}>
             <table className={ad.table}>
               <thead>
@@ -528,16 +658,25 @@ function AdminConsole({ onSignOut }) {
                     <th scope="row">{v.code}</th>
                     <td>{v.label}</td>
                     <td>
-                      <Switch on={!vouchersOff[v.code]} label={`${v.code}: đang chạy`} onLabel="Đang chạy" offLabel="Đã dừng"
-                        onToggle={() => toggle(setVouchersOff, v.code, vouchersOff[v.code] ? `${v.code} chạy lại.` : `Đã dừng ${v.code}.`)} />
+                      <div className={ad.cellActions}>
+                        <Switch on={!v.off} label={`${v.code}: đang chạy`} onLabel="Đang chạy" offLabel="Đã dừng" onToggle={() => toggleVoucher(v.code)} />
+                        {voucherStore.added.some((x) => x.code === v.code) && (
+                          <button type="button" className={styles.smallButton} onClick={() => askDeleteVoucher(v.code)} aria-label={`Xoá voucher ${v.code}`}>Xoá</button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
+
+      <Dialog open={creatingVoucher} id="voucher-dialog" title="Tạo voucher" onClose={() => setCreatingVoucher(false)}>
+        {creatingVoucher && <VoucherForm onSave={createVoucher} onClose={() => setCreatingVoucher(false)} />}
+      </Dialog>
 
       <ConfirmDialog
         open={Boolean(confirm)}

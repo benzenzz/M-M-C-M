@@ -118,11 +118,12 @@ export function BrandSystemPage() {
       <section className={s.block} aria-labelledby="bs-food">
         <h2 id="bs-food"><span>06</span> Ảnh món</h2>
         <ul className={s.foodGrid}>
-          {products.map((p) => (
+          {products.filter((p) => DISH_PHOTOS[p.id]).map((p) => (
             <li key={p.id}>
               <img src={DISH_PHOTOS[p.id].src} alt="" loading="lazy" />
               <span>
-                {p.name} · {DISH_PHOTOS[p.id].credit}
+                {p.name}
+                {DISH_PHOTOS[p.id].credit && ` · ${DISH_PHOTOS[p.id].credit}`}
               </span>
             </li>
           ))}
