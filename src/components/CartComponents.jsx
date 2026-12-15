@@ -75,7 +75,7 @@ export function CartLines() {
         const key = lineKey(item);
         const extras = addOnsLabel(item.addOns);
         const lineTotal = (product.priceVnd + addOnsVnd(item.addOns)) * item.quantity;
-        const href = product.days ? `/combo-tuan#${product.id}` : `/mon/${product.id}`;
+        const href = product.days ? `/combo-tuan#${product.comboId}` : `/mon/${product.id}`;
 
         return (
           <article className={styles.cartLine} key={key}>
@@ -89,8 +89,13 @@ export function CartLines() {
                     <h3>{product.name}</h3>
                   </Link>
                   <p className={styles.cartLineMeta}>
-                    {money(product.priceVnd)} / {product.days ? 'tuần (5 bữa trưa)' : 'phần'}, từ {kitchen?.name}
+                    {money(product.priceVnd)} / {product.days ? `combo (${product.days.length} bữa trưa)` : 'phần'}, từ {kitchen?.name}
                   </p>
+                  {product.days && (
+                    <p className={styles.cartLineMeta}>
+                      Giảm 10% so với đặt lẻ <s>{money(product.fullPriceVnd)}</s>
+                    </p>
+                  )}
                   {extras && (
                     <p className={styles.cartLineMeta}>
                       {extras}: +{money(addOnsVnd(item.addOns))} / phần

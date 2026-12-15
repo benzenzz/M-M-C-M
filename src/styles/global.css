@@ -1,5 +1,9 @@
-/* Montserrat (headings, dish names) + Be Vietnam Pro (text), both with Vietnamese glyphs. */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+/* Montserrat for headings and text: the design team's font files, self-hosted (src/assets/fonts), with Vietnamese glyphs. */
+@font-face { font-family: 'Montserrat'; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/fonts/montserrat-regular.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 500; font-style: normal; font-display: swap; src: url('../assets/fonts/montserrat-medium.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600; font-style: normal; font-display: swap; src: url('../assets/fonts/montserrat-semibold.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/fonts/montserrat-bold.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; font-style: normal; font-display: swap; src: url('../assets/fonts/montserrat-extrabold.woff2') format('woff2'); }
 
 *,
 *::before,

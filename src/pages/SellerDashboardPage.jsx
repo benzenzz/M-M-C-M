@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useAccount } from '../context/AccountContext';
 import { useCart } from '../context/CartContext';
 import { kitchens } from '../data/demoData';
-import { buildOrders, readSeller, saveSeller } from '../data/sellerData';
+import { baseImage, buildOrders, readSeller, saveSeller } from '../data/sellerData';
 import { Overview } from '../components/seller/Overview';
 import { StoreInfo } from '../components/seller/StoreInfo';
 import { MenuManager } from '../components/seller/MenuManager';
 import { OrderManager } from '../components/seller/OrderManager';
+import { SellerSupport } from '../components/seller/SellerSupport';
 import styles from '../styles/App.module.css';
 import s from '../styles/Seller.module.css';
 
@@ -15,14 +17,34 @@ const SECTIONS = [
   ['don-hang', 'Đơn hàng'],
   ['thuc-don', 'Thực đơn'],
   ['gian-hang', 'Thông tin gian hàng'],
+  ['ho-tro', 'Hỗ trợ'],
 ];
 
 /** Link target for a section, with optional filters for it. */
 const href = (muc, extra = {}) => `?${new URLSearchParams({ muc, ...extra })}`;
 
+/** The seller channel is for signed-in accounts only; everyone else is sent to sign in and comes back here. */
+function SellerGate() {
+  return (
+    <div className={`${styles.page} ${s.page}`}>
+      <div className={styles.emptyState}>
+        <h2>Đăng nhập để vào kênh người bán</h2>
+        <p>Kênh người bán quản lý đơn hàng, thực đơn và thông tin gian hàng, nên cần đăng nhập trước.</p>
+        <div className={styles.emptyActions}>
+          <Link className={styles.primaryButton} to="/tai-khoan?tiep=/bep-quan-ly">Đăng nhập</Link>
+          <Link className={styles.secondaryButton} to="/mo-bep">Đăng ký mở bếp</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function SellerDashboardPage() {
+  const { account } = useAccount();
   const [kitchenId, setKitchenId] = useState(kitchens[0].id);
   const kitchen = kitchens.find((k) => k.id === kitchenId);
+
+  if (!account) return <SellerGate />;
 
   return (
     <div className={`${styles.page} ${s.page}`}>
@@ -87,10 +109,11 @@ function SellerCenter({ kitchen, onKitchen }) {
             <StoreInfo
               kitchenId={kitchen.id}
               store={store}
-              firstDishId={dishes[0]?.id}
-              onSave={(value) => update('store', value, 'Đã lưu thông tin gian hàng.')}
+              defaultCover={baseImage(kitchen.id)}
+              onSave={(value, message) => update('store', value, message ?? 'Đã lưu thông tin gian hàng.')}
             />
           )}
+          {section === 'ho-tro' && <SellerSupport kitchen={kitchen} phone={store.phone} showToast={showToast} />}
         </section>
       </div>
     </>

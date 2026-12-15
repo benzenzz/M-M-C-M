@@ -67,7 +67,6 @@ export function HomePage() {
     )
     .slice(0, 4);
   const story = kitchens[storyIndex];
-  const storyDish = products.find((p) => p.kitchenId === story.id && p.isAvailable);
   const stepStory = (delta) => setStoryIndex((i) => (i + delta + kitchens.length) % kitchens.length);
 
   return (
@@ -177,36 +176,6 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Weekly combo: order once, lunch Mon–Fri */}
-        <section className={h.sectionTint} aria-labelledby="combo-heading">
-          <div className={h.inner}>
-            <header className={h.head} data-reveal>
-              <p className={h.pill}>Combo tuần</p>
-              <h2 id="combo-heading" className={h.h2}>
-                Chọn một lần, an tâm cả tuần
-              </h2>
-              <p className={h.lead}>
-                Thứ 2 – Thứ 6, rẻ hơn 10% so với đặt lẻ.
-              </p>
-            </header>
-            <ul className={h.kitchenGrid}>
-              {weeklyCombos.slice(0, 3).map((combo, i) => (
-                <li key={combo.id} data-reveal style={{ '--d': `${i * 90}ms` }}>
-                  <ComboCard combo={combo} />
-                </li>
-              ))}
-            </ul>
-            <div className={h.center}>
-              <Link className={h.primaryDark} to="/combo-tuan">
-                Xem các combo tuần
-                <span className={h.primaryIcon}>
-                  <Icon name="arrow" size={18} />
-                </span>
-              </Link>
-            </div>
-          </div>
-        </section>
-
         {/* Kitchens */}
         <section className={h.section} aria-labelledby="kitchens-heading">
           <header className={h.head} data-reveal>
@@ -229,6 +198,36 @@ export function HomePage() {
           </div>
         </section>
 
+        {/* Weekly combo: order once, lunch Mon–Fri */}
+        <section className={h.sectionTint} aria-labelledby="combo-heading">
+          <div className={h.inner}>
+            <header className={h.head} data-reveal>
+              <p className={h.pill}>Combo tuần</p>
+              <h2 id="combo-heading" className={h.h2}>
+                Chọn một lần, an tâm cả tuần
+              </h2>
+              <p className={h.lead}>
+                Tự chọn ngày từ Thứ 2 – Thứ 7, rẻ hơn 10% so với đặt lẻ.
+              </p>
+            </header>
+            <ul className={h.kitchenGrid}>
+              {weeklyCombos.slice(0, 3).map((combo, i) => (
+                <li key={combo.id} data-reveal style={{ '--d': `${i * 90}ms` }}>
+                  <ComboCard combo={combo} />
+                </li>
+              ))}
+            </ul>
+            <div className={h.center}>
+              <Link className={h.primaryDark} to="/combo-tuan">
+                Xem các combo tuần
+                <span className={h.primaryIcon}>
+                  <Icon name="arrow" size={18} />
+                </span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Kitchen voices (replaces the ref's testimonial; no invented customers) */}
         <section className={h.section} aria-labelledby="voice-heading">
           <header className={h.head} data-reveal>
@@ -240,7 +239,7 @@ export function HomePage() {
           <div className={h.voice}>
             <div className={h.voiceArt} aria-hidden="true">
               <div className={h.blob} />
-              {storyDish && <DishVisual product={storyDish} size="lg" />}
+              <DishVisual product={{ photo: story.image }} size="lg" />
             </div>
             <figure className={h.voiceCopy} aria-live="polite">
               <svg className={h.quoteMark} width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">

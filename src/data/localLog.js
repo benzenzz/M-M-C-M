@@ -20,3 +20,38 @@ export function appendLog(key, item) {
     // storage full or blocked: the customer flow still continues
   }
 }
+
+export const TICKET_STATUS = 'mam-nha-ticket-status-v1';
+/** How a kitchen is handling a customer's support request. */
+export const HANDLING = { new: 'Chưa nhận', handling: 'Đang xử lý', done: 'Đã xử lý' };
+
+/** Support requests that exist before anyone writes one; `kitchenId` routes them to that kitchen's seller channel. */
+export const SEED_TICKETS = [
+  { id: 'HT-10231', topic: 'Đơn hàng đang giao', orderId: 'MN-1038', kitchenId: 'bep-nang', phone: '0901 234 567', message: 'Đã quá giờ hẹn 15 phút mà chưa thấy shipper gọi.', createdAt: 'Hôm nay 11:52' },
+  { id: 'HT-10233', topic: 'Món có vấn đề', orderId: 'MN-1041', kitchenId: 'bep-nang', phone: '0912 345 678', message: 'Canh chua giao thiếu phần rau ăn kèm.', createdAt: 'Hôm nay 12:20' },
+  { id: 'HT-10228', topic: 'Thanh toán, Mâm Xu, voucher', orderId: '', phone: '0987 654 321', message: 'Đơn trước không thấy cộng xu vào tài khoản.', createdAt: 'Hôm qua 13:05', resolved: true },
+];
+
+export const allTickets = () => [...readLog(TICKETS_LOG), ...SEED_TICKETS];
+
+/** Kitchen handling state per ticket id: `{ status: 'handling' | 'done', reply, at }`. Missing = not yet taken. */
+export function readTicketStatus() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(TICKET_STATUS));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    // unreadable storage: every ticket shows as not yet taken
+    return {};
+  }
+}
+
+/** Saves one ticket's handling state; returns the new map, or null when the browser refuses. */
+export function saveTicketStatus(id, entry) {
+  const next = { ...readTicketStatus(), [id]: entry };
+  try {
+    localStorage.setItem(TICKET_STATUS, JSON.stringify(next));
+    return next;
+  } catch {
+    return null;
+  }
+}

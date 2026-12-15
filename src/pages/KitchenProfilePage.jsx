@@ -60,8 +60,8 @@ export function KitchenProfilePage() {
       {/* Kitchen-level identity (strictly distinct from dish list) */}
       <div className={styles.kitchenHero}>
         <DishStage
-          product={allKitchenDishes.find((p) => p.isAvailable) ?? allKitchenDishes[0]}
-          caption="Món tiêu biểu của bếp"
+          product={{ photo: kitchen.image }}
+          caption="Mâm tiêu biểu của bếp"
         />
 
         <div className={styles.kitchenHeroInfo}>

@@ -17,8 +17,8 @@ export function WeeklyComboPage() {
       <div className={styles.pageIntro}>
         <h1 id="combo-heading">Combo tuần</h1>
         <p className={styles.lead}>
-          Mỗi ngày một suất cơm trưa từ Thứ 2 đến Thứ 6: bạn chọn món chính, bếp lo rau và canh. Rẻ hơn 10% so với
-          đặt lẻ từng ngày. Chọn ngày bắt đầu ở bước xác nhận đơn.
+          Chọn từ 3 đến 6 bữa trưa trong tuần, từ Thứ 2 đến Thứ 7: bạn chọn ngày và món chính, bếp lo rau và canh.
+          Rẻ hơn 10% so với đặt lẻ từng ngày. Chọn ngày bắt đầu ở bước xác nhận đơn.
         </p>
       </div>
 
@@ -35,7 +35,7 @@ export function WeeklyComboPage() {
                   <DishVisual product={combo} size="sm" />
                   <div>
                     <h2 id={`${combo.id}-title`}>{kitchen?.name}</h2>
-                    <Link to={`/bep/${combo.kitchenId}`}>{kitchen?.cuisineStyle} →</Link>
+                    <Link to={`/bep/${combo.kitchenId}`}>{kitchen?.cuisineStyle}&nbsp;→</Link>
                   </div>
                 </div>
               }

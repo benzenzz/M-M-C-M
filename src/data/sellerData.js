@@ -157,8 +157,16 @@ export function readSeller(kitchen) {
   return { store, dishes };
 }
 
-/** Pushes every saved menu into the buyer-side catalog. */
+const BASE_IMAGE = Object.fromEntries(kitchens.map((k) => [k.id, k.image]));
+/** The kitchen's built-in tray photo, shown until the seller uploads a cover. */
+export const baseImage = (kitchenId) => BASE_IMAGE[kitchenId];
+
+/** Pushes every saved menu and cover photo into the buyer-side catalog. */
 function syncMenus(all) {
+  for (const k of kitchens) {
+    const cover = all[k.id]?.store?.cover;
+    k.image = typeof cover === 'string' && cover.startsWith('data:image/') ? cover : BASE_IMAGE[k.id];
+  }
   applySellerMenus(
     Object.fromEntries(
       Object.entries(all)

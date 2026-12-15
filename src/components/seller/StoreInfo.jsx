@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { OPEN_DAYS } from '../../data/sellerData';
-import { DISH_PHOTOS } from '../DishVisual';
+import { readPhoto } from '../../data/photo';
 import styles from '../../styles/App.module.css';
 import s from '../../styles/Seller.module.css';
-
-const MAX_PHOTO = 1024 * 1024;
 
 function validate(form) {
   const errors = {};
@@ -18,30 +16,27 @@ function validate(form) {
   return errors;
 }
 
-export function StoreInfo({ kitchenId, store, firstDishId, onSave }) {
+export function StoreInfo({ kitchenId, store, defaultCover, onSave }) {
   const [form, setForm] = useState(store);
   const [errors, setErrors] = useState({});
   const [photoError, setPhotoError] = useState('');
   const dirty = JSON.stringify(form) !== JSON.stringify(store);
-  const cover = form.cover || DISH_PHOTOS[firstDishId]?.src;
+  const cover = form.cover || defaultCover;
 
   const set = (key) => (event) => setForm((f) => ({ ...f, [key]: event.target.value }));
   const toggleDay = (day) =>
     setForm((f) => ({ ...f, days: f.days.includes(day) ? f.days.filter((d) => d !== day) : OPEN_DAYS.filter((d) => d === day || f.days.includes(d)) }));
 
-  const pickPhoto = (event) => {
+  // The cover goes live as soon as it is picked; the other fields still wait for "Lưu thông tin".
+  const pickPhoto = async (event) => {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-    if (!file.type.startsWith('image/')) return setPhotoError('Chọn tệp ảnh JPG, PNG hoặc WebP.');
-    if (file.size > MAX_PHOTO) return setPhotoError('Ảnh lớn hơn 1 MB. Chọn ảnh nhỏ hơn.');
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPhotoError('');
-      setForm((f) => ({ ...f, cover: String(reader.result) }));
-    };
-    reader.onerror = () => setPhotoError('Không đọc được ảnh này. Thử ảnh khác.');
-    reader.readAsDataURL(file);
+    const { photo, error } = await readPhoto(file, 1200);
+    if (error) return setPhotoError(error);
+    setPhotoError('');
+    setForm((f) => ({ ...f, cover: photo }));
+    onSave({ ...store, cover: photo }, 'Đã đổi ảnh bìa. Khách thấy ngay ở trang bếp.');
   };
 
   const submit = (event) => {
@@ -74,7 +69,7 @@ export function StoreInfo({ kitchenId, store, firstDishId, onSave }) {
           <div className={s.coverPick}>
             <input id="store-cover" type="file" accept="image/jpeg,image/png,image/webp" className={styles.visuallyHidden} onChange={pickPhoto} aria-describedby="store-cover-hint" />
             <label htmlFor="store-cover" className={styles.secondaryButton}>Đổi ảnh bìa</label>
-            <p id="store-cover-hint" className={s.hint}>Ảnh ngang, tối đa 1 MB. Khách thấy ảnh này đầu trang bếp.</p>
+            <p id="store-cover-hint" className={s.hint}>Ảnh vuông hoặc ngang, tối đa 5 MB. Đổi xong khách thấy ngay ở thẻ bếp và đầu trang bếp.</p>
             {photoError && <p role="alert" className={styles.fieldError}>{photoError}</p>}
           </div>
         </div>

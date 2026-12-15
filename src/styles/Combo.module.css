@@ -63,7 +63,7 @@
 
 .day {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
+  grid-template-columns: 5.5rem minmax(0, 1fr);
   align-items: center;
   column-gap: var(--space-3);
   row-gap: 0.25rem;
@@ -71,6 +71,33 @@
 
 .day > label {
   color: var(--color-brown-muted);
+}
+
+/* the day's tick box: at least 44px tall to tap */
+.dayTick {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.dayTick input {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--color-brick-red);
+}
+
+.day.dayOff .sides {
+  opacity: 0.55;
+}
+
+.legendHint {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--color-brown-muted);
+  font-size: 0.8125rem;
 }
 
 .sides {

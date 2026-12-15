@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { SEED_REVIEWS, VOUCHERS, getKitchen, readVoucherStore, saveVoucherStore, validVoucher, voucherLabel, getProductsForKitchen, kitchens, money, products } from '../data/demoData';
-import { ORDERS_LOG, TICKETS_LOG, readLog } from '../data/localLog';
+import { ORDERS_LOG, HANDLING, allTickets, readLog, readTicketStatus } from '../data/localLog';
+import { PhotoStrip } from '../components/PhotoPicker';
 import { ConfirmDialog, Dialog } from '../components/DesignSystem';
 import styles from '../styles/App.module.css';
 import s from '../styles/Seller.module.css';
@@ -137,11 +138,6 @@ function loggedOrders() {
 const SEED_APPLICATIONS = [
   { id: 'app-1', name: 'Bếp Cô Ba', area: 'Quận 10 · TP. HCM', style: 'Cơm nhà miền Tây', phone: '0903 112 233' },
   { id: 'app-2', name: 'Bếp Nhà Sen', area: 'Bình Thạnh · TP. HCM', style: 'Món chay thanh đạm', phone: '0938 445 566' },
-];
-
-const SEED_TICKETS = [
-  { id: 'HT-10231', topic: 'Đơn hàng đang giao', orderId: 'MN-1038', phone: '0901 234 567', message: 'Đã quá giờ hẹn 15 phút mà chưa thấy shipper gọi.', createdAt: 'Hôm nay 11:52' },
-  { id: 'HT-10228', topic: 'Thanh toán, Mâm Xu, voucher', orderId: '', phone: '0987 654 321', message: 'Đơn trước không thấy cộng xu vào tài khoản.', createdAt: 'Hôm qua 13:05', resolved: true },
 ];
 
 function readReviews() {
@@ -281,7 +277,8 @@ function AdminConsole({ onSignOut }) {
   const [dishKitchen, setDishKitchen] = useState('all');
   const [reviews] = useState(readReviews);
   const [hiddenReviews, setHiddenReviews] = useState({});
-  const [tickets, setTickets] = useState(() => [...readLog(TICKETS_LOG), ...SEED_TICKETS]);
+  const [tickets, setTickets] = useState(allTickets);
+  const [handling] = useState(readTicketStatus);
   const [voucherStore, setVoucherStore] = useState(readVoucherStore);
   const [creatingVoucher, setCreatingVoucher] = useState(false);
   const [confirm, setConfirm] = useState(null);
@@ -292,6 +289,7 @@ function AdminConsole({ onSignOut }) {
   const openTickets = tickets.filter((t) => !t.resolved).length;
   const openKitchens = kitchens.filter((k) => !paused[k.id]).length;
   const kitchenName = (id) => getKitchen(id)?.name ?? 'Bếp khác';
+  const sellerState = (t) => handling[t.id] ?? {};
 
   const shownOrders = orders.filter(
     (o) => (orderFilter.kitchen === 'all' || o.kitchenId === orderFilter.kitchen) && (orderFilter.status === 'all' || o.status === orderFilter.status),
@@ -606,6 +604,7 @@ function AdminConsole({ onSignOut }) {
                 </div>
                 <p className={ad.meta}>{products.find((p) => p.id === r.productId)?.name ?? 'Món đã gỡ'} · {r.date}</p>
                 <p>{r.text}</p>
+                <PhotoStrip photos={r.photos} />
                 <div className={ad.cardFoot}>
                   {hiddenReviews[i] && <Status tone="off">Đã ẩn</Status>}
                   <button type="button" className={styles.textLinkBtn}
@@ -628,6 +627,15 @@ function AdminConsole({ onSignOut }) {
                 </div>
                 <p className={ad.meta}>{t.createdAt} · {t.phone}{t.orderId ? ` · Đơn ${t.orderId}` : ''}</p>
                 <p>{t.message}</p>
+                <PhotoStrip photos={t.photos} />
+                {t.from === 'seller' && <p className={ad.meta}>Gửi từ kênh người bán: {kitchenName(t.kitchenId)}</p>}
+                {t.from !== 'seller' && t.kitchenId && (
+                  <p className={ad.meta}>
+                    {kitchenName(t.kitchenId)}:{' '}
+                    <Status tone={sellerState(t).status === 'done' ? 'ok' : sellerState(t).status ? 'warn' : 'off'}>{HANDLING[sellerState(t).status ?? 'new']}</Status>
+                    {sellerState(t).reply ? ` · Bếp trả lời: “${sellerState(t).reply}”` : ''}
+                  </p>
+                )}
                 {!t.resolved && (
                   <div className={ad.cardFoot}>
                     <button type="button" className={styles.smallButton}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { appendLog, TICKETS_LOG } from '../data/localLog';
+import { appendLog, ORDERS_LOG, readLog, TICKETS_LOG } from '../data/localLog';
+import { PhotoPicker } from '../components/PhotoPicker';
 import { useAccount } from '../context/AccountContext';
 import styles from '../styles/App.module.css';
 import a from '../styles/Account.module.css';
@@ -10,7 +11,7 @@ const FAQ = [
   ['Tôi muốn huỷ hoặc đổi đơn thì làm sao?', 'Gửi yêu cầu bên dưới kèm mã đơn trước khi bếp bắt đầu nấu. Khi trạng thái đã là "Đang nấu", bếp không nhận huỷ.'],
   ['Thanh toán thế nào?', 'Chọn tiền mặt, chuyển khoản hoặc ví MoMo/ZaloPay ở bước xác nhận đơn. Với chuyển khoản và ví, bếp gửi thông tin khi gọi xác nhận. MÂM NHÀ không bao giờ hỏi mã OTP hay thông tin thẻ.'],
   ['Mâm Xu dùng như thế nào?', 'Mỗi đơn hoàn 1% số tiền thanh toán thành xu. 1 xu = 1 ₫, dùng trừ tối đa một nửa giá trị đơn sau voucher. Cần đăng nhập để tích và dùng xu.'],
-  ['Combo tuần giao ra sao?', 'Bếp giao 5 bữa trưa liên tiếp từ Thứ 2 đến Thứ 6, cùng khung giờ bạn chọn. Muốn bỏ một ngày, gửi yêu cầu trước 9:00 sáng hôm đó.'],
+  ['Combo tuần giao ra sao?', 'Bạn chọn từ 3 đến 6 bữa trưa trong tuần (Thứ 2 đến Thứ 7), bếp giao cùng khung giờ bạn chọn. Muốn bỏ một ngày, gửi yêu cầu trước 9:00 sáng hôm đó.'],
   ['Món giao tới không đúng hoặc có vấn đề?', 'Chụp ảnh món và gửi yêu cầu chủ đề "Món có vấn đề" kèm mã đơn. Bếp sẽ đổi món hoặc hoàn tiền trong ngày.'],
 ];
 
@@ -25,6 +26,7 @@ export function SupportPage() {
     phone: account?.phone ?? '',
     message: '',
   });
+  const [photos, setPhotos] = useState([]);
   const [errors, setErrors] = useState({});
   const [ticket, setTicket] = useState(null);
   const successRef = useRef(null);
@@ -53,7 +55,13 @@ export function SupportPage() {
       return;
     }
     const id = `HT-${Date.now().toString().slice(-5)}`;
-    appendLog(TICKETS_LOG, { id, topic: form.topic, orderId: form.orderId.trim(), phone: form.phone.trim(), message: form.message.trim(), createdAt: new Date().toLocaleString('vi-VN') });
+    const orderId = form.orderId.trim();
+    // an order placed in this browser routes the request to its kitchen's seller channel
+    const kitchenId = readLog(ORDERS_LOG).find((o) => o.id.toLowerCase() === orderId.toLowerCase())?.kitchenId;
+    appendLog(TICKETS_LOG, {
+      id, topic: form.topic, orderId, phone: form.phone.trim(), message: form.message.trim(), createdAt: new Date().toLocaleString('vi-VN'),
+      ...(kitchenId && { kitchenId }), ...(photos.length && { photos }),
+    });
     setTicket({ id, phone: form.phone.trim() });
   };
 
@@ -84,7 +92,7 @@ export function SupportPage() {
               <p>
                 <strong>Đã nhận yêu cầu {ticket.id}.</strong> Đội hỗ trợ sẽ gọi số {ticket.phone} trong 15 phút (7:00–20:00 hằng ngày).
               </p>
-              <button type="button" className={styles.secondaryButton} onClick={() => { setTicket(null); setForm((p) => ({ ...p, message: '' })); }}>
+              <button type="button" className={styles.secondaryButton} onClick={() => { setTicket(null); setPhotos([]); setForm((p) => ({ ...p, message: '' })); }}>
                 Gửi yêu cầu khác
               </button>
             </div>
@@ -129,6 +137,7 @@ export function SupportPage() {
                 />
                 {errors.message && <span id="err-support-message" className={styles.fieldError}>{errors.message}</span>}
               </div>
+              <PhotoPicker id="support-photos" photos={photos} onChange={setPhotos} max={3} />
               <button type="submit" className={styles.primaryButton}>Gửi yêu cầu</button>
             </form>
           )}

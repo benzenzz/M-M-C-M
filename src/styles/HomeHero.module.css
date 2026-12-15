@@ -73,6 +73,7 @@
 
 /* The tray: on phones only the round tray shows, cut out of the board photo. */
 .board {
+  position: relative;
   order: 2;
   align-self: center;
   width: min(100%, 26rem);
@@ -80,6 +81,24 @@
   border-radius: 50%;
   overflow: hidden;
   filter: drop-shadow(0 0.75rem 1.25rem rgba(58, 31, 14, 0.22));
+}
+
+/* The picked kitchen's tray, laid over the tray photo (circle = the tray's rim). */
+.pick {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* object-fit keeps a seller's own (non-square) cover from stretching */
+.pick img {
+  display: block;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  max-width: none;
+  margin: -4% 0 0 -4%;
 }
 
 .board img {
@@ -91,62 +110,9 @@
   margin: -1.28% 0 0 -6.75%;
 }
 
-/* Search bar */
+/* Filters form */
 .form {
   display: contents;
-}
-
-.search {
-  order: 3;
-  display: flex;
-  align-items: center;
-  gap: calc(16 * var(--u));
-  min-height: max(2.75rem, calc(87 * var(--u)));
-  padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u)) calc(30 * var(--u));
-  border-radius: 62.5rem;
-  background: var(--hero-panel);
-  box-shadow: var(--hero-shadow), inset 0 0 0 0.0625rem rgba(58, 31, 14, 0.06);
-}
-
-.searchIcon {
-  display: flex;
-  color: var(--hero-muted);
-}
-
-.search input {
-  flex: 1;
-  min-width: 0;
-  min-height: 2.75rem;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-size: 1rem;
-  color: var(--hero-ink);
-}
-
-.search input::placeholder {
-  color: var(--hero-muted);
-}
-
-.search input:focus {
-  outline: none;
-}
-
-.search:focus-within {
-  box-shadow: var(--hero-shadow), 0 0 0 0.1875rem var(--focus-ring);
-}
-
-.searchGo {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: max(2.75rem, calc(75 * var(--u)));
-  aspect-ratio: 1;
-  border: 0;
-  border-radius: 50%;
-  background: var(--hero-green);
-  color: var(--hero-on);
-  cursor: pointer;
 }
 
 /* Filter panel */
@@ -169,7 +135,7 @@
 
 .pills {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); /* one column when the panel is narrow */
   gap: calc(16 * var(--u));
 }
 
@@ -611,9 +577,17 @@
     margin: 0;
   }
 
-  .search { --x: 162; --y: 250; --w: 598; z-index: 5; }
+  /* tray circle: 1096px wide, centred at 622,562 of the 1238 × 1166 board photo */
+  .pick {
+    inset: auto;
+    left: 5.98%;
+    top: 1.2%;
+    width: 88.5%;
+    aspect-ratio: 1;
+  }
 
-  .filters { --x: 162; --y: 390; --w: 506; z-index: 4; min-height: calc(655 * var(--u)); }
+
+  .filters { --x: 162; --y: 250; --w: 506; z-index: 4; min-height: calc(655 * var(--u)); }
 
   .blockTall { --x: 512; --y: 908; --w: 180; --h: 407; z-index: 3; }
 
@@ -649,27 +623,26 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .stage [data-place],
-  .stage .search,
   .stage .filters {
     animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   .board { animation-duration: 0.9s !important; }
-  .search, .blockRed { animation-delay: 0.08s !important; }
+  .blockRed { animation-delay: 0.08s !important; }
   .filters, .blockGreen, .blockTall { animation-delay: 0.16s !important; }
   .allKitchens, .message { animation-delay: 0.12s !important; }
   .picker, .bars { animation-delay: 0.2s !important; }
   .combo, .calendar { animation-delay: 0.28s !important; }
 
-  .messageInner {
+  .messageInner,
+  .pick {
     animation: fade 0.35s ease-out both;
   }
 
   .picker button,
   .group a,
   .allKitchens,
-  .calCta,
-  .searchGo {
+  .calCta {
     transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
 }
@@ -688,7 +661,6 @@
   .group a:hover { color: var(--hero-red); }
   .allKitchens:hover { transform: translateY(-0.125rem); }
   .calCta:hover { background: var(--hero-red-deep); }
-  .searchGo:hover { background: var(--hero-green-deep); }
   .cta:hover { text-decoration-thickness: 0.125rem; }
   .pill select:hover { border-color: var(--hero-muted); }
 }

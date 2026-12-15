@@ -23,9 +23,9 @@ const TYPE = [
   { cls: s.tH1, spec: 'Space Grotesk 700 · 56/64 · −1.5%', text: 'Bữa ăn tiện lợi, MÂM NHÀ chẳng vơi.' },
   { cls: s.tH2, spec: 'Space Grotesk 600 · 40/46 · −1.5%', text: 'Chọn mâm theo vị hôm nay' },
   { cls: s.tH3, spec: 'Space Grotesk 600 · 22/28', text: 'Cá kho tiêu · Bếp Nắng' },
-  { cls: s.tLead, spec: 'Be Vietnam Pro 400 · 19/30', text: 'Chọn bữa cơm quen thuộc từ những căn bếp riêng, món nào cũng ghi rõ bếp nấu.' },
-  { cls: s.tBody, spec: 'Be Vietnam Pro 400 · 16/26', text: 'Phần cá kho tiêu thơm nhẹ dùng kèm cơm nóng. Ỷ, ữ, ộ, ẫ, ặ — đủ dấu tiếng Việt.' },
-  { cls: s.tLabel, spec: 'Be Vietnam Pro 600 · 14/20', text: '4 món · từ 46.000đ' },
+  { cls: s.tLead, spec: 'Montserrat 400 · 19/30', text: 'Chọn bữa cơm quen thuộc từ những căn bếp riêng, món nào cũng ghi rõ bếp nấu.' },
+  { cls: s.tBody, spec: 'Montserrat 400 · 16/26', text: 'Phần cá kho tiêu thơm nhẹ dùng kèm cơm nóng. Ỷ, ữ, ộ, ẫ, ặ — đủ dấu tiếng Việt.' },
+  { cls: s.tLabel, spec: 'Montserrat 600 · 14/20', text: '4 món · từ 46.000đ' },
 ];
 
 const UI_ICONS = ['search', 'account', 'cart', 'kitchen', 'favorite', 'delivery', 'menu', 'arrow'];

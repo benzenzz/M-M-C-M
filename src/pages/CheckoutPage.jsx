@@ -298,7 +298,7 @@ export function CheckoutPage() {
                 </div>
               </div>
             )}
-            {hasCombo && <p className={c.hint}>Bếp giao 5 bữa trưa liên tiếp các ngày làm việc, cùng khung giờ.</p>}
+            {hasCombo && <p className={c.hint}>Bếp giao các bữa trưa theo ngày bạn đã chọn trong tuần, cùng khung giờ.</p>}
           </fieldset>
 
           <fieldset className={c.group}>

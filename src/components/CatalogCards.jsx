@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { getCategory, getKitchen, getProductsForKitchen, money } from '../data/demoData';
+import { getCategory, getKitchen, money } from '../data/demoData';
 import { useCart } from '../context/CartContext';
 import { toggleFavorite, useFavorites } from '../hooks/useFavorites';
-import { DISH_PHOTOS, DishVisual } from './DishVisual';
+import { DishVisual } from './DishVisual';
 import { Icon } from './BrandIcons';
 import { RatingBadge } from './ProductReviews';
 import s from '../styles/Cards.module.css';
@@ -30,11 +30,9 @@ export function FavoriteButton({ product, withLabel = false, className = withLab
 }
 
 export function KitchenCard({ kitchen, poster = false }) {
-  const dishes = getProductsForKitchen(kitchen.id);
-  const signature = dishes.find((d) => d.isAvailable) ?? dishes[0];
 
   if (poster) {
-    const photo = signature && (signature.photo || DISH_PHOTOS[signature.id]?.src);
+    const photo = kitchen.image;
     return (
       <article className={s.poster}>
         <h3 className={s.posterTitle}>
@@ -60,7 +58,7 @@ export function KitchenCard({ kitchen, poster = false }) {
   return (
     <article className={s.card}>
       <Link to={`/bep/${kitchen.id}`} className={s.media} tabIndex={-1} aria-hidden="true">
-        <DishVisual product={signature} />
+        <DishVisual product={{ photo: kitchen.image }} />
       </Link>
       <h3 className={s.title}>
         <Link to={`/bep/${kitchen.id}`}>{kitchen.name}</Link>

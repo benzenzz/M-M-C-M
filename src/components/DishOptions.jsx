@@ -12,9 +12,9 @@ import styles from '../styles/App.module.css';
  */
 export function DishOptions({ product, onSubmit, idPrefix = 'dish', children }) {
   const [quantity, setQuantity] = useState(1);
-  const [presets, setPresets] = useState([]);
-  const [note, setNote] = useState('');
   const { account, saveNote } = useAccount();
+  const [presets, setPresets] = useState(() => account?.tastes ?? []);
+  const [note, setNote] = useState('');
   const savedNotes = account?.notes ?? [];
   const [picked, setPicked] = useState(() => savedNotes.slice(0, 1));
   const [remember, setRemember] = useState(false);

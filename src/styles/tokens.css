@@ -44,8 +44,8 @@
   --focus-ring: #B07A0C;                /* deep turmeric: 3.7:1 on white, visible on yellow too */
 
   /* Type: one family, Vietnamese subset */
-  --font-heading: 'Montserrat', 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: var(--font-heading);
   --font-display: var(--font-heading);
   --font-hero: var(--font-heading);
   --font-ink: var(--font-heading);

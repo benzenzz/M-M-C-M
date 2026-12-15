@@ -1,3 +1,8 @@
+import imgBepNang from '../assets/kitchens/bep-nang.webp';
+import imgBepXanh from '../assets/kitchens/bep-xanh.webp';
+import imgBepPho from '../assets/kitchens/bep-pho.webp';
+import imgBepMaNau from '../assets/kitchens/bep-ma-nau.webp';
+import imgBepHue from '../assets/kitchens/bep-hue.webp';
 /**
  * @typedef {'demo'} SourceType
  * @typedef {'terracotta' | 'green' | 'yellow' | 'brown'} AccentTone
@@ -62,6 +67,7 @@ export const kitchens = [
     categories: ['mon-kho', 'mon-canh', 'mon-rau'],
     accent: 'terracotta',
     motif: 'kitchen-nang',
+    image: imgBepNang,
     imageAlt: 'Gian bếp Bếp Nắng với mâm cơm món kho và canh',
     sourceType: 'demo',
     demoDisclosure: 'Dữ liệu minh họa — chưa đại diện cho đối tác đã xác minh',
@@ -79,6 +85,7 @@ export const kitchens = [
     categories: ['mon-rau', 'mon-canh', 'mon-chien'],
     accent: 'green',
     motif: 'kitchen-xanh',
+    image: imgBepXanh,
     imageAlt: 'Gian bếp Bếp Xanh với mâm rau củ và đậu hũ',
     sourceType: 'demo',
     demoDisclosure: 'Dữ liệu minh họa — chưa đại diện cho đối tác đã xác minh',
@@ -96,6 +103,7 @@ export const kitchens = [
     categories: ['mon-chien', 'mon-canh', 'mon-kho'],
     accent: 'yellow',
     motif: 'kitchen-pho',
+    image: imgBepPho,
     imageAlt: 'Gian bếp Bếp Phố với món rim và canh nóng',
     sourceType: 'demo',
     demoDisclosure: 'Dữ liệu minh họa — chưa đại diện cho đối tác đã xác minh',
@@ -113,6 +121,7 @@ export const kitchens = [
     categories: ['mon-kho', 'mon-chien', 'mon-rau'],
     accent: 'brown',
     motif: 'kitchen-ma-nau',
+    image: imgBepMaNau,
     imageAlt: 'Gian bếp Bếp Má Nấu với nồi kho và chén cơm',
     sourceType: 'demo',
     demoDisclosure: 'Dữ liệu minh họa — chưa đại diện cho đối tác đã xác minh',
@@ -130,6 +139,7 @@ export const kitchens = [
     categories: ['mon-kho', 'mon-chien', 'mon-canh'],
     accent: 'terracotta',
     motif: 'kitchen-hue',
+    image: imgBepHue,
     imageAlt: 'Gian bếp Bếp Quê Xứ Huế với món rim đậm vị',
     sourceType: 'demo',
     demoDisclosure: 'Dữ liệu minh họa — chưa đại diện cho đối tác đã xác minh',
@@ -463,7 +473,10 @@ export const money = (value) =>
   }).format(value);
 
 export const getKitchen = (id) => kitchens.find((item) => item.id === id) ?? null;
-export const WEEK_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6'];
+export const WEEK_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+/** A weekly combo is at least this many lunches, picked from Thứ 2 – Thứ 7 (some buyers work Saturdays). */
+export const COMBO_MIN_DAYS = 3;
+export const COMBO_DEFAULT_DAYS = [0, 1, 2, 3, 4];
 export const NOTE_PRESETS = ['Ít cay', 'Cay nhiều', 'Không cay', 'Ít cơm', 'Không hành', 'Không ngò', 'Tách nước sốt'];
 
 /** Paid extras per portion (report: "Tùy chọn thêm"). Taste presets above are free; these change the price. */
@@ -479,7 +492,7 @@ export const addOnsLabel = (ids) => ADD_ONS.filter((a) => ids?.includes(a.id)).m
 /** A cart line is one dish with one set of add-ons: same dish, other add-ons = another line. */
 export const lineKey = (item) => [item.productId, ...(item.addOns ?? [])].join('+');
 
-// Weekly lunch menus, built like the team report: each day the buyer picks one of three mains;
+// Weekly lunch menus (Mon–Sat), built like the team report: each day the buyer picks one of three mains;
 // the vegetable and the soup are set by the kitchen for that day.
 const COMBO_MENUS = {
   'bep-nang': { mealVnd: 65000, days: [
@@ -488,6 +501,7 @@ const COMBO_MENUS = {
     [['Cá kho tộ', 'Thịt rim nước mắm', 'Nấm kho tiêu'], 'Cải thìa xào nấm', 'Canh chua cá'],
     [['Tôm rim', 'Sườn ram', 'Đậu hũ sốt cà'], 'Bắp cải xào', 'Canh rau ngót'],
     [['Cá kho tiêu', 'Gà rô ti', 'Nấm kho'], 'Rau theo mùa', 'Canh bí đỏ'],
+    [['Gà kho gừng', 'Cá lóc kho tộ', 'Đậu hũ sốt nấm'], 'Rau luộc', 'Canh chua cá'],
   ] },
   'bep-xanh': { mealVnd: 59000, days: [
     [['Đậu hũ sốt cà chua', 'Nấm kho tiêu', 'Cà tím kho'], 'Cải thìa luộc', 'Canh bí đỏ chay'],
@@ -495,6 +509,7 @@ const COMBO_MENUS = {
     [['Nấm rim tương', 'Đậu hũ sốt nấm', 'Rau củ kho'], 'Rau muống luộc', 'Canh bầu chay'],
     [['Đậu hũ kho nấm', 'Nấm xào sả', 'Cà tím sốt nấm'], 'Đậu que xào', 'Canh rau ngót chay'],
     [['Nấm kho gừng', 'Đậu hũ rim mè', 'Đậu hũ sốt rau củ'], 'Rau củ luộc', 'Canh cải xanh chay'],
+    [['Nấm kho tiêu', 'Đậu hũ sốt cà chua', 'Cà tím kho'], 'Rau muống luộc', 'Canh bí đỏ chay'],
   ] },
   'bep-pho': { mealVnd: 62000, days: [
     [['Gà rim gừng', 'Chả trứng hấp thịt bằm', 'Đậu hũ sốt cà'], 'Rau luộc', 'Canh bí đao'],
@@ -502,6 +517,7 @@ const COMBO_MENUS = {
     [['Thịt rim', 'Bò xào rau củ', 'Nấm kho tiêu'], 'Cải luộc', 'Canh chua'],
     [['Cá kho tộ', 'Gà rô ti', 'Đậu hũ sốt cà'], 'Bắp cải xào', 'Canh rau ngót'],
     [['Gà rim gừng', 'Trứng hấp', 'Nấm kho'], 'Rau theo mùa', 'Canh bí đỏ'],
+    [['Thịt kho trứng', 'Gà rim gừng', 'Đậu hũ sốt cà'], 'Rau luộc', 'Canh chua'],
   ] },
   'bep-ma-nau': { mealVnd: 69000, days: [
     [['Thịt kho trứng', 'Cá kho', 'Đậu hũ kho nấm'], 'Rau luộc chấm kho quẹt', 'Canh bí xanh'],
@@ -509,6 +525,7 @@ const COMBO_MENUS = {
     [['Gà kho gừng', 'Cá kho tiêu', 'Đậu hũ sốt cà'], 'Rau muống xào tỏi', 'Canh chua'],
     [['Tôm rim', 'Thịt kho trứng', 'Nấm kho tiêu'], 'Bông cải xào', 'Canh rau ngót'],
     [['Cá kho tộ', 'Sườn ram', 'Đậu hũ sốt nấm'], 'Rau củ luộc', 'Canh khổ qua'],
+    [['Thịt kho trứng', 'Sườn ram', 'Đậu hũ kho nấm'], 'Rau luộc chấm kho quẹt', 'Canh bí xanh'],
   ] },
   'bep-hue': { mealVnd: 75000, days: [
     [['Cá kho tộ sả ớt', 'Gà kho rô ti', 'Đậu hũ kho lá quế'], 'Rau muống xào tỏi', 'Canh măng'],
@@ -516,8 +533,12 @@ const COMBO_MENUS = {
     [['Bò kho', 'Gà kho rô ti', 'Đậu hũ kho lá quế'], 'Rau luộc kho quẹt', 'Canh khế nấu hến'],
     [['Cá kho tộ sả ớt', 'Thịt heo ram', 'Đậu hũ sốt sả'], 'Rau muống xào tỏi', 'Canh bầu nấu tôm'],
     [['Cá lóc chiên', 'Tôm rim ba rọi', 'Đậu hũ sốt me'], 'Rau củ luộc', 'Canh chua cá'],
+    [['Cá kho tộ sả ớt', 'Thịt heo ram', 'Đậu hũ kho lá quế'], 'Rau muống xào tỏi', 'Canh chua cá'],
   ] },
 };
+
+/** Price of `n` lunches: 10% off the single-meal price, to the nearest 1.000 ₫. */
+export const comboPrice = (mealVnd, n) => Math.round((mealVnd * n * 0.9) / 1000) * 1000;
 
 /**
  * One weekly combo per kitchen: lunch Mon–Fri, one meal a day (a main of the buyer's choice + vegetable + soup),
@@ -526,7 +547,7 @@ const COMBO_MENUS = {
  */
 export const weeklyCombos = kitchens.map((kitchen) => {
   const menu = COMBO_MENUS[kitchen.id];
-  const fullPrice = menu.mealVnd * WEEK_DAYS.length;
+  const fullPrice = menu.mealVnd * COMBO_DEFAULT_DAYS.length;
   return {
     id: `combo-tuan-${kitchen.id}`,
     kitchenId: kitchen.id,
@@ -537,15 +558,15 @@ export const weeklyCombos = kitchens.map((kitchen) => {
     }),
     mealVnd: menu.mealVnd,
     fullPriceVnd: fullPrice,
-    priceVnd: Math.round((fullPrice * 0.9) / 1000) * 1000,
+    priceVnd: comboPrice(menu.mealVnd, COMBO_DEFAULT_DAYS.length),
     isAvailable: true,
     photoId: products.find((p) => p.kitchenId === kitchen.id && p.isAvailable).id,
   };
 });
 
-/** Cart note for a combo: the main picked for each day, e.g. "Thứ 2: Cá kho tiêu; Thứ 3: …". */
-export const comboNote = (combo, picks) =>
-  combo.days.map((day, i) => `${day.label}: ${day.mains[picks[i]] ?? day.mains[0]}`).join('; ');
+/** Cart note for a combo: the main picked for each chosen day, e.g. "Thứ 2: Cá kho tiêu; Thứ 3: …". */
+export const comboNote = (combo, picks, chosen = COMBO_DEFAULT_DAYS) =>
+  chosen.map((i) => `${combo.days[i].label}: ${combo.days[i].mains[picks[i]] ?? combo.days[i].mains[0]}`).join('; ');
 
 const BUILT_IN_PRODUCTS = products.slice();
 
@@ -574,8 +595,29 @@ export function applySellerMenus(menus) {
   products.splice(0, products.length, ...next);
 }
 
+/** Cart id of a combo with the chosen days, e.g. `combo-tuan-bep-nang~01245` (day numbers 0 = Thứ 2 … 5 = Thứ 7). */
+export const comboVariantId = (combo, chosen) => `${combo.id}~${[...chosen].sort().join('')}`;
+
+/** The combo as bought: only the chosen days, priced for that many lunches. Null when the id is not a valid choice. */
+function comboVariant(id) {
+  const [baseId, code = COMBO_DEFAULT_DAYS.join('')] = id.split('~');
+  const base = weeklyCombos.find((item) => item.id === baseId);
+  const chosen = [...code].map(Number);
+  const valid = chosen.length >= COMBO_MIN_DAYS && chosen.every((d, i) => d >= 0 && d < WEEK_DAYS.length && (i === 0 || d > chosen[i - 1]));
+  if (!base || !valid) return null;
+  return {
+    ...base,
+    id: `${base.id}~${code}`,
+    comboId: base.id,
+    days: chosen.map((d) => base.days[d]),
+    name: `${base.name} · ${chosen.length} bữa`,
+    priceVnd: comboPrice(base.mealVnd, chosen.length),
+    fullPriceVnd: base.mealVnd * chosen.length,
+  };
+}
+
 export const getProduct = (id) =>
-  products.find((item) => item.id === id) ?? weeklyCombos.find((item) => item.id === id) ?? null;
+  products.find((item) => item.id === id) ?? (typeof id === 'string' ? comboVariant(id) : null);
 export const getCategory = (id) => categories.find((item) => item.id === id) ?? null;
 export const getProductsForKitchen = (id) => products.filter((item) => item.kitchenId === id);
 export const getProductsForCategory = (id) =>

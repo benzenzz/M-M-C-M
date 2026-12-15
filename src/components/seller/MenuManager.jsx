@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { categories as allCategories, money } from '../../data/demoData';
+import { shrinkPhoto } from '../../data/photo';
 import { Dialog } from '../DesignSystem';
 import { DISH_PHOTOS, DishVisual } from '../DishVisual';
 import styles from '../../styles/App.module.css';
@@ -10,19 +11,6 @@ import ad from '../../styles/Admin.module.css';
 const categories = allCategories.filter((c) => c.id !== 'all');
 const categoryLabel = (id) => categories.find((c) => c.id === id)?.label ?? 'Chưa phân loại';
 const MAX_PHOTO = 5 * 1024 * 1024;
-const PHOTO_EDGE = 480;
-
-/** Shrinks a picked photo to a 480 px JPEG data URL (~50 KB), so several dishes fit in browser storage. */
-async function shrinkPhoto(file) {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, PHOTO_EDGE / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  return canvas.toDataURL('image/jpeg', 0.85);
-}
 
 const fold = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
 

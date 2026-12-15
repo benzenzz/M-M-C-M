@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { XU_WELCOME, getKitchen, liveVouchers, money, products } from '../data/demoData';
+import { NOTE_PRESETS, XU_WELCOME, getKitchen, liveVouchers, money, products } from '../data/demoData';
 import { NOTE_MAX, NOTES_MAX, useAccount } from '../context/AccountContext';
 import { useFavorites } from '../hooks/useFavorites';
 import styles from '../styles/App.module.css';
@@ -235,7 +235,7 @@ export function AccountPage() {
 
 /** Saved taste notes: the first one is filled in whenever the buyer picks a dish. */
 function TasteNotes() {
-  const { account, saveNote, removeNote, makeDefaultNote } = useAccount();
+  const { account, saveNote, removeNote, makeDefaultNote, toggleTaste } = useAccount();
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
   const full = account.notes.length >= NOTES_MAX;
@@ -250,10 +250,24 @@ function TasteNotes() {
 
   return (
     <section className={`${a.card} ${a.wide}`} aria-labelledby="notes-heading">
-      <h2 id="notes-heading">Ghi chú khẩu vị</h2>
+      <h2 id="notes-heading">Khẩu vị của tôi</h2>
       <p className={a.note}>
-        Lưu sẵn khẩu vị, món kiêng hay dị ứng của bạn. Ghi chú đầu tiên được điền sẵn mỗi khi bạn chọn món, bạn vẫn
-        thêm được lưu ý riêng cho từng đơn.
+        Chọn bộ khẩu vị quen dùng: các lựa chọn này được chọn sẵn mỗi khi bạn đặt món, bạn vẫn đổi được cho từng đơn.
+        Khẩu vị lưu theo tài khoản, đăng xuất rồi đăng nhập lại vẫn còn.
+      </p>
+      <div className={styles.chips} role="group" aria-label="Bộ khẩu vị">
+        {NOTE_PRESETS.map((t) => {
+          const on = account.tastes.includes(t);
+          return (
+            <button type="button" key={t} aria-pressed={on} className={on ? styles.activeChip : styles.chip} onClick={() => toggleTaste(t)}>
+              {t}
+            </button>
+          );
+        })}
+      </div>
+      <h3>Ghi chú riêng</h3>
+      <p className={a.note}>
+        Món kiêng hay dị ứng của bạn. Ghi chú đầu tiên được điền sẵn mỗi khi bạn chọn món.
       </p>
       {account.notes.length > 0 && (
         <ul className={a.orders}>

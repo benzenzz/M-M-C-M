@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { categories, kitchens } from '../data/demoData';
 import { SORT_OPTIONS } from '../pages/DiscoveryPage';
@@ -79,17 +79,29 @@ function ComboCalendar() {
 
 /**
  * Homepage hero, laid out like the team's reference board: a bamboo tray on a wooden board in the
- * middle, search and filters on the left, the kitchen picker and the weekly combo on the right.
+ * middle, filters on the left, the kitchen picker and the weekly combo on the right.
  * Wide screens place every piece on a 2320 × 1210 grid measured from the reference (--u = one
  * reference pixel); narrower screens stack them.
  */
 export function HomeHero() {
   const navigate = useNavigate();
   const [kitchenId, setKitchenId] = useState(null);
+  const boardRef = useRef(null);
   const picked = kitchens.find((k) => k.id === kitchenId);
   const card = picked
     ? { kicker: picked.cuisineStyle, title: picked.name, cta: { to: `/bep/${picked.id}`, label: `Ghé ${picked.name}` } }
     : DEFAULT_CARD;
+
+  // On phones the tray sits above the kitchen list: bring it into view so the tap shows its photo.
+  const pickKitchen = (id) => {
+    setKitchenId(id);
+    const board = boardRef.current;
+    const r = board?.getBoundingClientRect();
+    if (id && r && (r.top < 0 || r.bottom > innerHeight)) {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      board.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    }
+  };
 
   const search = (event) => {
     event.preventDefault();
@@ -114,7 +126,7 @@ export function HomeHero() {
           <span className={s.blockRed} data-place aria-hidden="true" />
           <span className={s.blockGreen} data-place aria-hidden="true" />
 
-          <div className={s.board} data-place>
+          <div className={s.board} data-place ref={boardRef}>
             <img
               src={trayBoard}
               alt="Mâm cơm nhà trên nia tre: thịt kho trứng, canh rau, cơm trắng, rau muống xào và chén nước mắm"
@@ -123,28 +135,20 @@ export function HomeHero() {
               fetchPriority="high"
               decoding="async"
             />
+            {picked && (
+              <span className={s.pick} key={picked.id}>
+                <img src={picked.image} alt={picked.imageAlt} />
+              </span>
+            )}
           </div>
 
           <form className={s.form} role="search" onSubmit={search}>
-            <div className={s.search} data-place>
-              <span className={s.searchIcon}>
-                <Icon name="search" size={20} />
-              </span>
-              <label className={s.visuallyHidden} htmlFor="hero-q">
-                Tìm món hoặc căn bếp
-              </label>
-              <input id="hero-q" name="q" type="search" placeholder="Tìm món, tìm bếp" autoComplete="off" />
-              <button type="submit" className={s.searchGo} aria-label="Tìm">
-                <Icon name="search" size={22} />
-              </button>
-            </div>
-
             <div className={s.filters} data-place>
               <p className={s.panelTitle}>Bộ lọc</p>
               <div className={s.pills}>
                 <label className={s.pill}>
                   <span className={s.visuallyHidden}>Căn bếp</span>
-                  <select name="kitchen" defaultValue="all">
+                  <select name="kitchen" defaultValue="all" onChange={(e) => e.currentTarget.form.requestSubmit()}>
                     <option value="all">Tất cả bếp</option>
                     {kitchens.map((k) => (
                       <option key={k.id} value={k.id}>
@@ -155,7 +159,7 @@ export function HomeHero() {
                 </label>
                 <label className={s.pill}>
                   <span className={s.visuallyHidden}>Sắp xếp</span>
-                  <select name="sort" defaultValue="default">
+                  <select name="sort" defaultValue="default" onChange={(e) => e.currentTarget.form.requestSubmit()}>
                     {SORT_OPTIONS.map((o) => (
                       <option key={o.id} value={o.id}>
                         {o.id === 'default' ? 'Sắp xếp' : o.label}
@@ -215,7 +219,7 @@ export function HomeHero() {
               const on = k.id === kitchenId;
               return (
                 <li key={k.id}>
-                  <button type="button" aria-pressed={on} onClick={() => setKitchenId(on ? null : k.id)}>
+                  <button type="button" aria-pressed={on} onClick={() => pickKitchen(on ? null : k.id)}>
                     {k.name}
                     <Icon name={on ? 'close' : 'chevron'} size={16} />
                   </button>
@@ -236,7 +240,7 @@ export function HomeHero() {
 
           <div className={s.combo} data-place>
             <h2>Combo tuần</h2>
-            <p>Thứ 2 – Thứ 6, rẻ hơn 10% so với đặt lẻ.</p>
+            <p>Chọn ngày Thứ 2 – Thứ 7, rẻ hơn 10% so với đặt lẻ.</p>
           </div>
 
           <ComboCalendar />

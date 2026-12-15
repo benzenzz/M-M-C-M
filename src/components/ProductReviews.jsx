@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SEED_REVIEWS } from '../data/demoData';
 import { useAccount } from '../context/AccountContext';
+import { PhotoPicker, PhotoStrip } from './PhotoPicker';
 import styles from '../styles/App.module.css';
 import c from '../styles/Combo.module.css';
 import r from '../styles/Reviews.module.css';
@@ -46,11 +47,13 @@ export function ProductReviews({ product }) {
   const [saved, setSaved] = useState(readSaved);
   const [rating, setRating] = useState(0);
   const [text, setText] = useState('');
+  const [photos, setPhotos] = useState([]);
   const [error, setError] = useState('');
 
   useEffect(() => {
     setRating(0);
     setText('');
+    setPhotos([]);
     setError('');
   }, [product.id]);
 
@@ -62,7 +65,7 @@ export function ProductReviews({ product }) {
     if (!rating) return setError('Chọn số sao cho món này.');
     if (text.trim().length < 10) return setError('Viết ít nhất 10 ký tự để người khác dễ chọn món.');
     const next = [
-      { productId: product.id, author: account.name, rating, text: text.trim(), date: new Date().toLocaleDateString('vi-VN') },
+      { productId: product.id, author: account.name, rating, text: text.trim(), date: new Date().toLocaleDateString('vi-VN'), ...(photos.length && { photos }) },
       ...saved,
     ];
     try {
@@ -73,6 +76,7 @@ export function ProductReviews({ product }) {
     setSaved(next);
     setRating(0);
     setText('');
+    setPhotos([]);
     setError('');
   };
 
@@ -99,6 +103,7 @@ export function ProductReviews({ product }) {
                   <span>{x.date}</span>
                 </p>
                 <p>{x.text}</p>
+                <PhotoStrip photos={x.photos} />
               </li>
             ))}
           </ul>
@@ -134,6 +139,7 @@ export function ProductReviews({ product }) {
               />
               {error && <span id="err-review" className={styles.fieldError} role="alert">{error}</span>}
             </div>
+            <PhotoPicker id="review-photos" photos={photos} onChange={setPhotos} max={3} label="Ảnh món bạn nhận được (tùy chọn)" />
             <button type="submit" className={styles.primaryButton}>Gửi đánh giá</button>
           </form>
         ) : (

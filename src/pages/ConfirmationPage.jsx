@@ -138,7 +138,7 @@ export function ConfirmationPage() {
               <small>{order.schedule?.weekly ? 'Lịch giao combo' : 'Giao lúc'}</small>
               <strong>
                 {order.schedule
-                  ? `${order.schedule.weekly ? '5 trưa từ ' : ''}${order.schedule.date}, ${order.schedule.slot}`
+                  ? `${order.schedule.weekly ? 'Combo tuần từ ' : ''}${order.schedule.date}, ${order.schedule.slot}`
                   : 'Trưa nay'}
               </strong>
             </div>
