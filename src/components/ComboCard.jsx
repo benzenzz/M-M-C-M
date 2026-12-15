@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { COMBO_DEFAULT_DAYS, COMBO_MIN_DAYS, comboNote, comboPrice, comboVariantId, getProduct, money } from '../data/demoData';
+import { COMBO_DEFAULT_DAYS, COMBO_MIN_DAYS, comboNote, comboPrice, comboTotal, comboVariantId, getProduct, money } from '../data/demoData';
 import styles from '../styles/App.module.css';
 import c from '../styles/Combo.module.css';
 
@@ -11,7 +11,7 @@ import c from '../styles/Combo.module.css';
 export function ComboCard({ combo, head = null, onAdd, className = '', labelId = `${combo.id}-title` }) {
   const [picks, setPicks] = useState(() => combo.days.map(() => 0));
   const [chosen, setChosen] = useState(COMBO_DEFAULT_DAYS);
-  const full = combo.mealVnd * chosen.length;
+  const full = comboTotal(combo, chosen, picks);
   const atMin = chosen.length <= COMBO_MIN_DAYS;
 
   const toggle = (i) =>
@@ -44,7 +44,7 @@ export function ComboCard({ combo, head = null, onAdd, className = '', labelId =
                 >
                   {day.mains.map((main, k) => (
                     <option key={main} value={k}>
-                      {main}
+                      {main}{day.prices[k] !== combo.mealVnd && ` (${day.prices[k] > combo.mealVnd ? '+' : '−'}${money(Math.abs(day.prices[k] - combo.mealVnd))})`}
                     </option>
                   ))}
                 </select>
@@ -58,15 +58,15 @@ export function ComboCard({ combo, head = null, onAdd, className = '', labelId =
       </fieldset>
 
       <p className={c.price} aria-live="polite">
-        <strong>{money(comboPrice(combo.mealVnd, chosen.length))}</strong>
+        <strong>{money(comboPrice(full))}</strong>
         <s aria-label={`Giá đặt lẻ ${money(full)}`}>{money(full)}</s>
-        <span>/ {chosen.length} bữa trưa · suất lẻ {money(combo.mealVnd)}</span>
+        <span>/ {chosen.length} bữa trưa · suất {money(combo.mealVnd)}, giảm 10%</span>
       </p>
 
       <button
         type="button"
         className={styles.primaryButton}
-        onClick={() => onAdd(getProduct(comboVariantId(combo, chosen)), comboNote(combo, picks, chosen))}
+        onClick={() => onAdd(getProduct(comboVariantId(combo, chosen, picks)), comboNote(combo, picks, chosen))}
       >
         Đặt combo tuần này
       </button>

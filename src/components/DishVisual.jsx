@@ -5,7 +5,7 @@ import caKhoTieu from '../assets/food/ca-kho-tieu.jpg';
 import canhChua from '../assets/food/canh-chua.jpg';
 import caiThiaXaoNam from '../assets/food/cai-thia-xao-nam.jpg';
 import dauHuSotCa from '../assets/food/dau-hu-sot-ca.jpg';
-import rauMuongXao from '../assets/food/rau-muong-xao-toi.jpg';
+import rauRungXao from '../assets/food/rau-rung-xao-toi.jpg';
 import dauHuKho from '../assets/food/dau-hu-kho.jpg';
 import canhRongBien from '../assets/food/canh-rong-bien.jpg';
 import gaKho from '../assets/food/ga-kho.jpg';
@@ -24,7 +24,7 @@ export const DISH_PHOTOS = {
   'canh-chua': { src: canhChua },
   'cai-thia-nam': { src: caiThiaXaoNam },
   'dau-hu': { src: dauHuSotCa },
-  'rau-xao': { src: rauMuongXao },
+  'rau-xao': { src: rauRungXao },
   'nam-kho-tieu': { src: dauHuKho },
   'canh-rong-bien': { src: canhRongBien },
   'ga-rim': { src: gaKho },

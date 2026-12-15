@@ -537,8 +537,20 @@ const COMBO_MENUS = {
   ] },
 };
 
-/** Price of `n` lunches: 10% off the single-meal price, to the nearest 1.000 ₫. */
-export const comboPrice = (mealVnd, n) => Math.round((mealVnd * n * 0.9) / 1000) * 1000;
+/**
+ * Single-meal price of one main: the kitchen's meal price, +10.000 ₫ for prawn or beef, -8.000 ₫ for tofu or
+ * mushroom plates (Bếp Xanh is all vegetarian, so it keeps its base price).
+ */
+const mainPrice = (kitchenId, mealVnd, main) => {
+  if (/tôm|bò/i.test(main)) return mealVnd + 10000;
+  return kitchenId !== 'bep-xanh' && /đậu hũ|nấm|cà tím|rau củ/i.test(main) ? mealVnd - 8000 : mealVnd;
+};
+
+/** Price of lunches whose single meals add up to `totalVnd`: 10% off, to the nearest 1.000 ₫. */
+export const comboPrice = (totalVnd) => Math.round((totalVnd * 0.9) / 1000) * 1000;
+
+/** Single-meal total of the chosen days with the picked main (index 0-2) of each, before the 10% off. */
+export const comboTotal = (combo, chosen, picks) => chosen.reduce((sum, i) => sum + combo.days[i].prices[picks[i] ?? 0], 0);
 
 /**
  * One weekly combo per kitchen: lunch Mon–Fri, one meal a day (a main of the buyer's choice + vegetable + soup),
@@ -547,18 +559,20 @@ export const comboPrice = (mealVnd, n) => Math.round((mealVnd * n * 0.9) / 1000)
  */
 export const weeklyCombos = kitchens.map((kitchen) => {
   const menu = COMBO_MENUS[kitchen.id];
-  const fullPrice = menu.mealVnd * COMBO_DEFAULT_DAYS.length;
+  const days = WEEK_DAYS.map((label, i) => {
+    const [mains, side, soup] = menu.days[i];
+    return { label, mains, prices: mains.map((m) => mainPrice(kitchen.id, menu.mealVnd, m)), side, soup };
+  });
+  const combo = { days };
+  const fullPrice = comboTotal(combo, COMBO_DEFAULT_DAYS, []);
   return {
     id: `combo-tuan-${kitchen.id}`,
     kitchenId: kitchen.id,
     name: `Combo tuần ${kitchen.name}`,
-    days: WEEK_DAYS.map((label, i) => {
-      const [mains, side, soup] = menu.days[i];
-      return { label, mains, side, soup };
-    }),
+    days,
     mealVnd: menu.mealVnd,
     fullPriceVnd: fullPrice,
-    priceVnd: comboPrice(menu.mealVnd, COMBO_DEFAULT_DAYS.length),
+    priceVnd: comboPrice(fullPrice),
     isAvailable: true,
     photoId: products.find((p) => p.kitchenId === kitchen.id && p.isAvailable).id,
   };
@@ -595,24 +609,33 @@ export function applySellerMenus(menus) {
   products.splice(0, products.length, ...next);
 }
 
-/** Cart id of a combo with the chosen days, e.g. `combo-tuan-bep-nang~01245` (day numbers 0 = Thứ 2 … 5 = Thứ 7). */
-export const comboVariantId = (combo, chosen) => `${combo.id}~${[...chosen].sort().join('')}`;
+/**
+ * Cart id of a combo: chosen days (0 = Thứ 2 … 5 = Thứ 7) and the main picked on each, e.g.
+ * `combo-tuan-bep-nang~01245~01020` is Thứ 2, 3, 5, 6, 7 with mains 0, 1, 0, 2, 0. The picks are in the id because they set the price.
+ */
+export const comboVariantId = (combo, chosen, picks) => {
+  const days = [...chosen].sort();
+  return `${combo.id}~${days.join('')}~${days.map((d) => picks[d] ?? 0).join('')}`;
+};
 
 /** The combo as bought: only the chosen days, priced for that many lunches. Null when the id is not a valid choice. */
 function comboVariant(id) {
-  const [baseId, code = COMBO_DEFAULT_DAYS.join('')] = id.split('~');
+  const [baseId, code = COMBO_DEFAULT_DAYS.join(''), pcode = '0'.repeat(code.length)] = id.split('~');
   const base = weeklyCombos.find((item) => item.id === baseId);
   const chosen = [...code].map(Number);
   const valid = chosen.length >= COMBO_MIN_DAYS && chosen.every((d, i) => d >= 0 && d < WEEK_DAYS.length && (i === 0 || d > chosen[i - 1]));
-  if (!base || !valid) return null;
+  if (!base || !valid || !/^[0-2]+$/.test(pcode) || pcode.length !== chosen.length) return null;
+  const picks = [];
+  chosen.forEach((d, i) => (picks[d] = Number(pcode[i])));
+  const full = comboTotal(base, chosen, picks);
   return {
     ...base,
-    id: `${base.id}~${code}`,
+    id: `${base.id}~${code}~${pcode}`,
     comboId: base.id,
     days: chosen.map((d) => base.days[d]),
     name: `${base.name} · ${chosen.length} bữa`,
-    priceVnd: comboPrice(base.mealVnd, chosen.length),
-    fullPriceVnd: base.mealVnd * chosen.length,
+    priceVnd: comboPrice(full),
+    fullPriceVnd: full,
   };
 }
 
