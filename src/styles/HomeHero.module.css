@@ -696,3 +696,9 @@
   .cta:hover { text-decoration-thickness: 0.125rem; }
   .pill select:hover { border-color: var(--hero-muted); }
 }
+
+/* stacked (phone/tablet) layout has room: day cells meet the 44px touch rule */
+@media (max-width: 75.99rem) {
+  .calGrid td { height: 2.75rem; }
+  .calDay { width: min(2.75rem, 100%); }
+}

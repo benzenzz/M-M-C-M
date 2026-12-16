@@ -314,7 +314,7 @@
   color: var(--mn-brown);
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .search input {
     width: 8.75rem;
   }
