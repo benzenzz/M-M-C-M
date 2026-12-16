@@ -100,8 +100,9 @@ export function HomePage() {
               <h3 className={h.meaningsTitle}>Ý nghĩa của MÂM</h3>
               <ul className={h.meanings}>
                 {BRAND_STORY.meanings.map((m) => (
-                  <li key={m.title}>
+                  <li key={m.title} tabIndex={0}>
                     <strong>{m.title}</strong>
+                    <p>{m.text}</p>
                   </li>
                 ))}
               </ul>

@@ -206,21 +206,81 @@
 
 .meanings {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
-  max-width: 34rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .meanings li {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--color-brown-muted);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.125rem 1.25rem;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-porcelain);
 }
 
 .meanings strong {
+  font-size: 1.0625rem;
+  line-height: 1.3;
   color: var(--color-deep-brown);
+}
+
+.meanings p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-brown-muted);
+}
+
+/* Mouse users see titles only; the brief drops down from the card on hover or keyboard focus.
+   Touch screens keep the brief always visible (no hover there). */
+@media (hover: hover) and (pointer: fine) {
+  .meanings li {
+    position: relative;
+    align-content: center;
+  }
+
+  .meanings p {
+    grid-column: auto; /* abs-positioned: otherwise the grid area, not the card, is its box */
+    position: absolute;
+    top: calc(100% - 0.0625rem);
+    left: -0.0625rem;
+    right: -0.0625rem;
+    z-index: 2;
+    padding: 0 1.25rem 1.125rem;
+    border: 0.0625rem solid var(--color-border);
+    border-top: 0;
+    border-radius: 0 0 0.75rem 0.75rem;
+    background-color: var(--color-porcelain);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .meanings li:hover,
+  .meanings li:focus-within,
+  .meanings li:focus-visible {
+    border-bottom-color: transparent;
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
+  .meanings li:hover p,
+  .meanings li:focus-within p,
+  .meanings li:focus-visible p {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .meanings p {
+    transition: opacity 0.2s ease-out;
+  }
 }
 
 /* Why */
@@ -880,6 +940,10 @@
 
   .aboutArt {
     padding: 1rem;
+  }
+
+  .meanings {
+    grid-template-columns: 1fr;
   }
 
   .voiceArt {

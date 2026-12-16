@@ -203,7 +203,7 @@ export function Footer() {
       </div>
       <div className={styles.footerBottom}>
         <p>
-          Nguồn ảnh (Wikimedia Commons): thịt kho trứng, HungryHuy, CC BY 2.0 · canh măng, Viethavvh, CC BY-SA 4.0.
+          Nguồn ảnh (Wikimedia Commons): thịt kho trứng, HungryHuy, CC BY 2.0.
         </p>
         <p>© 2026 MÂM NHÀ</p>
       </div>

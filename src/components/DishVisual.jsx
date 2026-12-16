@@ -1,5 +1,5 @@
 // Dish photos: 14 from the team's folder 04-WEBSITE-MATERIALS/food (2026-12-13);
-// thịt kho trứng and canh măng are still Wikimedia Commons, credited in the footer.
+// thịt kho trứng is still Wikimedia Commons, credited in the footer; canh măng was replaced by the team's own photo (2026-12-16).
 // Sources: docs/design/ASSET_MANIFEST.md.
 import caKhoTieu from '../assets/food/ca-kho-tieu.jpg';
 import canhChua from '../assets/food/canh-chua.jpg';
@@ -35,7 +35,7 @@ export const DISH_PHOTOS = {
   'rau-luoc-kho-quet': { src: khoQuet },
   'ca-loc-kho-to-hue': { src: caKhoTo },
   'tom-rim-thit': { src: tomRimThit },
-  'canh-rau-tap-tang': { src: canhMang, credit: 'Viethavvh, CC BY-SA 4.0' },
+  'canh-rau-tap-tang': { src: canhMang },
 };
 
 /** A dish served round, like a plate seen from above. Decorative; the card names the dish. */
