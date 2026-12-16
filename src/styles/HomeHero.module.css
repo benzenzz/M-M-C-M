@@ -612,9 +612,9 @@
   /* tray circle: 1096px wide, centred at 622,562 of the 1238 × 1166 board photo */
   .pick {
     inset: auto;
-    left: 5.98%;
-    top: 1.2%;
-    width: 88.5%;
+    left: 4.4%;
+    top: -0.3%;
+    width: 93.5%;
     aspect-ratio: 1;
   }
 

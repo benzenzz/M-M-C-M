@@ -32,24 +32,6 @@
   color: var(--color-brown-muted);
 }
 
-.kitchenPick {
-  display: grid;
-  gap: var(--space-2);
-  font-size: var(--mn-text-small);
-  font-weight: 600;
-}
-
-.kitchenPick select {
-  min-height: 2.75rem;
-  min-width: 14rem;
-  padding: 0 var(--space-4);
-  border: 0.09375rem solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-porcelain);
-  font-weight: 600;
-  cursor: pointer;
-}
-
 /* Headline figures: the queue waiting on the kitchen leads when there is one */
 .stats {
   display: grid;

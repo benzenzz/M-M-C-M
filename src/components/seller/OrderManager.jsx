@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { money } from '../../data/demoData';
-import { ORDER_STATUS, dayLabel } from '../../data/sellerData';
+import { ORDER_STATUS, dayLabel, saveOrderStatus } from '../../data/sellerData';
 import { ConfirmDialog, Dialog } from '../DesignSystem';
 import styles from '../../styles/App.module.css';
 import s from '../../styles/Seller.module.css';
@@ -86,11 +86,13 @@ export function OrderManager({ orders, setOrders, showToast }) {
   const advance = (order) => {
     const st = ORDER_STATUS[order.status];
     setOrders((list) => list.map((o) => (o.id === order.id ? { ...o, status: st.next } : o)));
+    saveOrderStatus(order.id, st.next);
     showToast(`${st.done} đơn ${order.id}.`);
   };
 
   const reject = () => {
     setOrders((list) => list.map((o) => (o.id === rejecting.id ? { ...o, status: 'cancelled' } : o)));
+    saveOrderStatus(rejecting.id, 'cancelled');
     showToast(`Đã từ chối đơn ${rejecting.id}. Khách được báo ngay.`);
     setRejecting(null);
   };

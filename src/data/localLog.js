@@ -1,6 +1,8 @@
 // shortcut: orders and support tickets live only in this browser's localStorage; replace with an API when a backend exists.
 export const ORDERS_LOG = 'mam-nha-orders-v1';
 export const TICKETS_LOG = 'mam-nha-tickets-v1';
+export const APPLICATIONS_LOG = 'mam-nha-applications-v1';
+const APPLICATION_DECISIONS = 'mam-nha-application-decisions-v1';
 const MAX = 50;
 
 export function readLog(key) {
@@ -18,6 +20,25 @@ export function appendLog(key, item) {
     localStorage.setItem(key, JSON.stringify([item, ...readLog(key)].slice(0, MAX)));
   } catch {
     // storage full or blocked: the customer flow still continues
+  }
+}
+
+/** Kitchen sign-up applications the admin has already decided: `{ [id]: 'approved' | 'rejected' }`. */
+export function readApplicationDecisions() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(APPLICATION_DECISIONS));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    // unreadable storage: every application shows as waiting
+    return {};
+  }
+}
+
+export function saveApplicationDecision(id, decision) {
+  try {
+    localStorage.setItem(APPLICATION_DECISIONS, JSON.stringify({ ...readApplicationDecisions(), [id]: decision }));
+  } catch {
+    // storage blocked: the decision lasts until the page reloads
   }
 }
 

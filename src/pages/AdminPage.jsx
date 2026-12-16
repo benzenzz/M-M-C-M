@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { SEED_REVIEWS, VOUCHERS, getKitchen, readVoucherStore, saveVoucherStore, validVoucher, voucherLabel, getProductsForKitchen, kitchens, money, products } from '../data/demoData';
-import { ORDERS_LOG, HANDLING, allTickets, readLog, readTicketStatus } from '../data/localLog';
+import { APPLICATIONS_LOG, HANDLING, allTickets, readApplicationDecisions, readLog, readTicketStatus, saveApplicationDecision } from '../data/localLog';
+import { platformOrders, saveOrderStatus } from '../data/sellerData';
 import { PhotoStrip } from '../components/PhotoPicker';
 import { ConfirmDialog, Dialog } from '../components/DesignSystem';
 import styles from '../styles/App.module.css';
@@ -100,45 +101,21 @@ function AdminSignIn({ onSuccess }) {
 const ORDER_STATUS = {
   new: { label: 'Chờ bếp nhận', tone: 'warn' },
   cooking: { label: 'Đang nấu', tone: 'info' },
-  shipping: { label: 'Đang giao', tone: 'info' },
+  ready: { label: 'Chờ giao', tone: 'info' },
   done: { label: 'Đã giao', tone: 'ok' },
   cancelled: { label: 'Đã huỷ', tone: 'off' },
 };
-
-const CUSTOMERS = ['Chị Lan', 'Anh Minh', 'Chị Thảo', 'Phòng Kế toán', 'Anh Quân', 'Chị Hà', 'Anh Tuấn', 'Chị Vy'];
-const SEED_STATUS = ['new', 'cooking', 'shipping', 'done', 'done', 'new', 'cooking', 'done', 'shipping', 'done', 'new', 'done'];
-
-function seedOrders() {
-  return SEED_STATUS.map((status, i) => {
-    const kitchen = kitchens[i % kitchens.length];
-    const dishes = getProductsForKitchen(kitchen.id);
-    const qty = (i % 3) + 1;
-    return {
-      id: `MN-${1040 - i}`,
-      kitchenId: kitchen.id,
-      customer: CUSTOMERS[i % CUSTOMERS.length],
-      time: `${10 + (i % 3)}:${i % 2 ? '30' : '15'}`,
-      total: dishes[i % dishes.length].priceVnd * qty,
-      status,
-    };
-  });
-}
-
-function loggedOrders() {
-  return readLog(ORDERS_LOG).map((o) => ({
-    id: o.id,
-    kitchenId: o.kitchenId,
-    customer: o.recipient?.name || 'Khách',
-    time: o.schedule ? `${o.schedule.date} · ${o.schedule.slot}` : String(o.createdAt ?? '').split(' ')[0],
-    total: Number(o.total ?? o.subtotal) || 0,
-    status: 'new',
-  }));
-}
 
 const SEED_APPLICATIONS = [
   { id: 'app-1', name: 'Bếp Cô Ba', area: 'Quận 10 · TP. HCM', style: 'Cơm nhà miền Tây', phone: '0903 112 233' },
   { id: 'app-2', name: 'Bếp Nhà Sen', area: 'Bình Thạnh · TP. HCM', style: 'Món chay thanh đạm', phone: '0938 445 566' },
 ];
+
+/** Applications sent from /mo-bep plus the built-in ones, minus those already approved or rejected. */
+function openApplications() {
+  const decided = readApplicationDecisions();
+  return [...readLog(APPLICATIONS_LOG), ...SEED_APPLICATIONS].filter((a) => !decided[a.id]);
+}
 
 function readReviews() {
   try {
@@ -269,10 +246,10 @@ function VoucherForm({ onSave, onClose }) {
 function AdminConsole({ onSignOut }) {
   const { showToast } = useCart();
   const [tab, setTab] = useState('overview');
-  const [orders, setOrders] = useState(() => [...loggedOrders(), ...seedOrders()]);
+  const [orders, setOrders] = useState(platformOrders);
   const [orderFilter, setOrderFilter] = useState({ kitchen: 'all', status: 'all' });
   const [paused, setPaused] = useState({});
-  const [applications, setApplications] = useState(SEED_APPLICATIONS);
+  const [applications, setApplications] = useState(openApplications);
   const [hiddenDishes, setHiddenDishes] = useState(() => Object.fromEntries(products.filter((p) => !p.isAvailable).map((p) => [p.id, true])));
   const [dishKitchen, setDishKitchen] = useState('all');
   const [reviews] = useState(readReviews);
@@ -344,6 +321,7 @@ function AdminConsole({ onSignOut }) {
       cancelLabel: 'Giữ đơn',
       run: () => {
         setOrders((list) => list.map((o) => (o.id === order.id ? { ...o, status: 'cancelled' } : o)));
+        saveOrderStatus(order.id, 'cancelled');
         showToast(`Đã huỷ đơn ${order.id}.`);
       },
     });
@@ -356,12 +334,14 @@ function AdminConsole({ onSignOut }) {
       cancelLabel: 'Giữ hồ sơ',
       run: () => {
         setApplications((list) => list.filter((a) => a.id !== app.id));
+        saveApplicationDecision(app.id, 'rejected');
         showToast(`Đã từ chối hồ sơ ${app.name}.`);
       },
     });
 
   const approve = (app) => {
     setApplications((list) => list.filter((a) => a.id !== app.id));
+    saveApplicationDecision(app.id, 'approved');
     showToast(`Đã duyệt ${app.name}. Bếp được báo để lên thực đơn.`);
   };
 
@@ -526,7 +506,7 @@ function AdminConsole({ onSignOut }) {
               <ul className={ad.todo}>
                 {applications.map((app) => (
                   <li key={app.id}>
-                    <span><strong>{app.name}</strong> · {app.style} · {app.area} · {app.phone}</span>
+                    <span><strong>{app.name}</strong> · {[app.style, app.area, app.owner, app.phone].filter(Boolean).join(' · ')}</span>
                     <span className={s.actions}>
                       <button type="button" className={`${styles.textLinkBtn} ${s.rejectLink}`} onClick={() => askReject(app)}>Từ chối</button>
                       <button type="button" className={styles.smallButton} onClick={() => approve(app)}>Duyệt bếp</button>

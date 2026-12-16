@@ -66,6 +66,29 @@ function makeOrder(kitchenId, dishes, n, day, [who, place, time, items, status, 
   };
 }
 
+const ORDER_STATUS_KEY = 'mam-nha-order-status-v1';
+
+/** Status a kitchen (or the admin) gave each order id: `{ 'MN-1031': 'cooking' }`. The seller channel and the admin page both read it. */
+function readOrderStatus() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(ORDER_STATUS_KEY));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    // unreadable storage: every order shows its starting status
+    return {};
+  }
+}
+
+/** Saves one order's status for both channels; false when the browser refuses. */
+export function saveOrderStatus(id, status) {
+  try {
+    localStorage.setItem(ORDER_STATUS_KEY, JSON.stringify({ ...readOrderStatus(), [id]: status }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Orders a buyer placed in this browser, so the kitchen sees them arrive. */
 function loggedOrders(kitchenId) {
   return readLog(ORDERS_LOG)
@@ -93,7 +116,7 @@ function loggedOrders(kitchenId) {
 export function buildOrders(kitchenId) {
   const k = kitchens.findIndex((x) => x.id === kitchenId);
   const dishes = getProductsForKitchen(kitchenId).filter((d) => d.isAvailable);
-  let n = 1031;
+  let n = 1031 - k * 50; // ids stay unique across kitchens so one status map can serve the admin page too
   const today = TODAY.map((seed) => makeOrder(kitchenId, dishes, n--, 0, seed));
   const past = [];
   for (let day = -1; day >= -6; day -= 1) {
@@ -109,7 +132,15 @@ export function buildOrders(kitchenId) {
       past.push(makeOrder(kitchenId, dishes, n--, day, seed));
     }
   }
-  return [...loggedOrders(kitchenId), ...today, ...past];
+  const saved = readOrderStatus();
+  return [...loggedOrders(kitchenId), ...today, ...past].map((o) => (saved[o.id] ? { ...o, status: saved[o.id] } : o));
+}
+
+/** Every kitchen's orders from today, newest ids first: what the admin page lists, with the same statuses the kitchens see. */
+export function platformOrders() {
+  return kitchens
+    .flatMap((k) => buildOrders(k.id).filter((o) => o.day === 0))
+    .sort((a, b) => Number(b.id.slice(3)) - Number(a.id.slice(3)));
 }
 
 /** Revenue counts orders the kitchen has accepted and not cancelled. */

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { categories, money } from '../data/demoData';
+import { APPLICATIONS_LOG, appendLog } from '../data/localLog';
 import styles from '../styles/App.module.css';
 import s from '../styles/SellerSignup.module.css';
 
@@ -68,6 +69,18 @@ export function SellerSignupPage() {
       document.getElementById(`ss-${first}`)?.focus();
       return;
     }
+    appendLog(APPLICATIONS_LOG, {
+      id: `HS-${Date.now().toString().slice(-6)}`,
+      name: form.kitchenName.trim(),
+      area: form.area,
+      style: form.style.trim(),
+      owner: form.owner.trim(),
+      phone: form.phone.trim(),
+      groups: form.groups,
+      dishName: form.dishName.trim(),
+      price: parsePrice(form.price),
+      createdAt: new Date().toLocaleString('vi-VN'),
+    });
     setSent(true);
   };
 
