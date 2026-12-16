@@ -324,6 +324,50 @@
   }
 }
 
+/* 1024-1240px: nav + full search + cart label do not fit, so search shrinks to an
+   icon that opens over the nav on focus, and the cart drops its label */
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .searchDesktop {
+    position: relative;
+    width: 2.875rem;
+    height: 2.875rem;
+  }
+
+  .search {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 5;
+    justify-content: center;
+    width: 2.875rem;
+    padding: 0;
+  }
+
+  .search input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .search:focus-within {
+    justify-content: flex-start;
+    width: 16rem;
+    padding: 0 1rem;
+  }
+
+  .search:focus-within input {
+    position: static;
+    opacity: 1;
+    cursor: text;
+  }
+
+  .cartLabel {
+    display: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .inner {
     gap: 1rem;
