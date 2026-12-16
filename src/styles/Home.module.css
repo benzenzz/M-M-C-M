@@ -902,6 +902,7 @@
   font-size: var(--mn-text-h2);
   font-weight: 700;
   line-height: var(--mn-leading-heading);
+  color: var(--color-porcelain);
 }
 
 .cta p {

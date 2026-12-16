@@ -34,7 +34,7 @@ All tokens are defined in `src/styles/tokens.css` as CSS custom properties.
 |---|---|---|
 | `/` | Trang chủ | `src/pages/HomePage.jsx` |
 | `/kham-pha` | Khám phá | `src/pages/DiscoveryPage.jsx` |
-| `/combo-tuan` | Combo tuần (3–6 bữa trưa tự chọn ngày T2–T7, mặc định T2–T6, -10%; cart id `combo-tuan-<bếp>~01234` encodes the days, see `comboVariantId`) | `src/pages/WeeklyComboPage.jsx` |
+| `/combo-tuan` | Combo tuần (3–6 bữa trưa tự chọn ngày T2–T7, mặc định T2–T7, -10%; cart id `combo-tuan-<bếp>~012345` encodes the days, see `comboVariantId`) | `src/pages/WeeklyComboPage.jsx` |
 | `/bep/:kitchenId` | Hồ sơ bếp | `src/pages/KitchenProfilePage.jsx` |
 | `/mon/:productId` | Chi tiết món | `src/pages/ProductDetailPage.jsx` |
 | `/gio-hang` | Giỏ hàng | `src/pages/CartPage.jsx` |

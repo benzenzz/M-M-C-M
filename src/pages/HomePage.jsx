@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   BRAND_STORY,
+  COMBO_DEFAULT_DAYS,
   categories,
   getKitchen,
   getProductsForCategory,
@@ -199,7 +200,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Weekly combo: order once, lunch Mon–Fri */}
+        {/* Weekly combo: order once, lunch Mon–Sat */}
         <section className={h.sectionTint} aria-labelledby="combo-heading">
           <div className={h.inner}>
             <header className={h.head} data-reveal>
@@ -303,7 +304,7 @@ function ComboCard({ combo }) {
     <article className={h.combo}>
       <DishVisual product={combo} />
       <h3>{kitchen?.name}</h3>
-      <p className={h.comboWeek}>5 bữa trưa · Thứ 2 – Thứ 6</p>
+      <p className={h.comboWeek}>{COMBO_DEFAULT_DAYS.length} bữa trưa · Thứ 2 – Thứ 7</p>
       <p className={h.comboPrice}>
         <strong>{money(combo.priceVnd)}</strong>
         <s aria-label={`Giá đặt lẻ ${money(combo.fullPriceVnd)}`}>{money(combo.fullPriceVnd)}</s>

@@ -476,7 +476,7 @@ export const getKitchen = (id) => kitchens.find((item) => item.id === id) ?? nul
 export const WEEK_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
 /** A weekly combo is at least this many lunches, picked from Thứ 2 – Thứ 7 (some buyers work Saturdays). */
 export const COMBO_MIN_DAYS = 3;
-export const COMBO_DEFAULT_DAYS = [0, 1, 2, 3, 4];
+export const COMBO_DEFAULT_DAYS = [0, 1, 2, 3, 4, 5]; // the whole week, Thứ 2 – Thứ 7
 export const NOTE_PRESETS = ['Ít cay', 'Cay nhiều', 'Không cay', 'Ít cơm', 'Không hành', 'Không ngò', 'Tách nước sốt'];
 
 /** Paid extras per portion (report: "Tùy chọn thêm"). Taste presets above are free; these change the price. */
@@ -553,8 +553,8 @@ export const comboPrice = (totalVnd) => Math.round((totalVnd * 0.9) / 1000) * 10
 export const comboTotal = (combo, chosen, picks) => chosen.reduce((sum, i) => sum + combo.days[i].prices[picks[i] ?? 0], 0);
 
 /**
- * One weekly combo per kitchen: lunch Mon–Fri, one meal a day (a main of the buyer's choice + vegetable + soup),
- * 10% off five single meals. Cart-compatible (id, kitchenId, name, priceVnd, isAvailable); the chosen mains
+ * One weekly combo per kitchen: lunch Mon–Sat, one meal a day (a main of the buyer's choice + vegetable + soup),
+ * 10% off six single meals. Cart-compatible (id, kitchenId, name, priceVnd, isAvailable); the chosen mains
  * travel in the cart line's note.
  */
 export const weeklyCombos = kitchens.map((kitchen) => {

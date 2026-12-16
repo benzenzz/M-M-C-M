@@ -287,7 +287,7 @@ export function HomeHero() {
 
           <div className={s.bars} data-place>
             <p className={s.bar}>
-              <span>Đặt lẻ 5 bữa</span>
+              <span>Đặt lẻ 6 bữa</span>
             </p>
             <p className={s.bar} data-track>
               <span>Combo tuần</span>
