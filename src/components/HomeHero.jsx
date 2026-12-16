@@ -1,10 +1,14 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { categories, kitchens } from '../data/demoData';
+import { COMBO_MIN_DAYS, categories, kitchens, products } from '../data/demoData';
 import { SORT_OPTIONS } from '../pages/DiscoveryPage';
 import { Icon } from './BrandIcons';
 import trayBoard from '../assets/hero/hero-tray-board.webp';
 import ornaments from '../assets/hero/hero-ornaments.png';
+import cornerTl from '../assets/hero/corner-tl.png';
+import cornerTr from '../assets/hero/corner-tr.png';
+import cornerBl from '../assets/hero/corner-bl.png';
+import cornerBr from '../assets/hero/corner-br.png';
 import s from '../styles/HomeHero.module.css';
 
 const CATEGORY_ICONS = { 'mon-kho': 'kho', 'mon-chien': 'chien', 'mon-rau': 'rau', 'mon-canh': 'canh' };
@@ -25,13 +29,34 @@ function monthWeeks(year, month) {
   return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
 }
 
+const dayOfWeek = (t) => (new Date(t).getDay() + 6) % 7; // 0 = Thứ 2 … 6 = CN
+const weekOf = (t) => {
+  const d = new Date(t);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() - dayOfWeek(t)).getTime();
+};
+
+/**
+ * Pick the lunch days of a weekly combo: Thứ 2 – Thứ 7 of one week, today or later (CN and past days are off).
+ * A day from another week starts a new pick. At least COMBO_MIN_DAYS opens /combo-tuan with those days ticked.
+ */
 function ComboCalendar() {
-  const today = new Date();
+  const navigate = useNavigate();
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const [offset, setOffset] = useState(0);
-  const shown = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+  const [picked, setPicked] = useState([]); // timestamps of the chosen days
+  const shown = new Date(now.getFullYear(), now.getMonth() + offset, 1);
   const year = shown.getFullYear();
   const month = shown.getMonth();
-  const isThisMonth = offset === 0;
+
+  const toggle = (t) =>
+    setPicked((list) =>
+      list.includes(t) ? list.filter((x) => x !== t) : list.length && weekOf(list[0]) !== weekOf(t) ? [t] : [...list, t]
+    );
+  const missing = COMBO_MIN_DAYS - picked.length;
+  const ready = picked.length >= COMBO_MIN_DAYS;
+  const order = () =>
+    navigate(picked.length ? `/combo-tuan?ngay=${picked.map(dayOfWeek).sort().join('')}` : '/combo-tuan');
 
   return (
     <div className={s.calendar} data-place>
@@ -61,18 +86,39 @@ function ComboCalendar() {
         <tbody>
           {monthWeeks(year, month).map((week, w) => (
             <tr key={w}>
-              {week.map((day, i) => (
-                <td key={i} aria-current={isThisMonth && day === today.getDate() ? 'date' : undefined}>
-                  {day && <span>{day}</span>}
-                </td>
-              ))}
+              {week.map((day, i) => {
+                const t = day && new Date(year, month, day).getTime();
+                const on = picked.includes(t);
+                return (
+                  <td key={i}>
+                    {day && (
+                      <button
+                        type="button"
+                        className={s.calDay}
+                        disabled={i === 6 || t < todayStart}
+                        aria-pressed={on}
+                        aria-current={t === todayStart ? 'date' : undefined}
+                        aria-label={`${i === 6 ? 'Chủ nhật' : `Thứ ${i + 2}`}, ${day} tháng ${month + 1}`}
+                        onClick={() => toggle(t)}
+                      >
+                        {day}
+                      </button>
+                    )}
+                  </td>
+                );
+              })}
             </tr>
           ))}
         </tbody>
       </table>
-      <Link className={s.calCta} to="/combo-tuan">
-        Đặt combo tuần
-      </Link>
+      <button
+        type="button"
+        className={s.calCta}
+        aria-disabled={picked.length > 0 && !ready}
+        onClick={() => (!picked.length || ready) && order()}
+      >
+        {!picked.length ? 'Đặt combo tuần' : ready ? `Đặt combo ${picked.length} bữa` : `Chọn thêm ${missing} ngày`}
+      </button>
     </div>
   );
 }
@@ -103,19 +149,22 @@ export function HomeHero() {
     }
   };
 
-  const search = (event) => {
-    event.preventDefault();
+  // Picking a kitchen here works like tapping its row on the right: its card and tray show at once.
+  // Sorting only makes sense on the full list, so that one opens Khám phá (for the kitchen picked, if any).
+  const sortBy = (sort) => {
     const params = new URLSearchParams();
-    new FormData(event.currentTarget).forEach((value, key) => {
-      const v = String(value).trim();
-      if (v && v !== 'all' && v !== 'default') params.set(key, v);
-    });
+    if (kitchenId) params.set('kitchen', kitchenId);
+    if (sort !== 'default') params.set('sort', sort);
     const qs = params.toString();
     navigate(qs ? `/kham-pha?${qs}` : '/kham-pha');
   };
 
   return (
     <div className={s.scene}>
+      {/* the four corner frames sit on the page edge, not on the (narrower) board */}
+      {[['tl', cornerTl], ['tr', cornerTr], ['bl', cornerBl], ['br', cornerBr]].map(([id, src]) => (
+        <img key={id} className={`${s.corner} ${s[`corner_${id}`]}`} src={src} alt="" aria-hidden="true" />
+      ))}
       <section className={s.hero} aria-labelledby="hero-heading">
         <h1 id="hero-heading" className={s.visuallyHidden}>
           MÂM NHÀ: ăn ngon khỏi nghĩ, gom đủ vị nhà
@@ -124,7 +173,7 @@ export function HomeHero() {
         <div className={s.stage}>
           <img className={s.ornaments} src={ornaments} alt="" aria-hidden="true" />
           <span className={s.blockRed} data-place aria-hidden="true" />
-          <span className={s.blockGreen} data-place aria-hidden="true" />
+          <span className={s.blockYellow} data-place aria-hidden="true" />
 
           <div className={s.board} data-place ref={boardRef}>
             <img
@@ -142,13 +191,13 @@ export function HomeHero() {
             )}
           </div>
 
-          <form className={s.form} role="search" onSubmit={search}>
+          <div className={s.form}>
             <div className={s.filters} data-place>
               <p className={s.panelTitle}>Bộ lọc</p>
               <div className={s.pills}>
                 <label className={s.pill}>
                   <span className={s.visuallyHidden}>Căn bếp</span>
-                  <select name="kitchen" defaultValue="all" onChange={(e) => e.currentTarget.form.requestSubmit()}>
+                  <select value={kitchenId ?? 'all'} onChange={(e) => pickKitchen(e.target.value === 'all' ? null : e.target.value)}>
                     <option value="all">Tất cả bếp</option>
                     {kitchens.map((k) => (
                       <option key={k.id} value={k.id}>
@@ -159,7 +208,7 @@ export function HomeHero() {
                 </label>
                 <label className={s.pill}>
                   <span className={s.visuallyHidden}>Sắp xếp</span>
-                  <select name="sort" defaultValue="default" onChange={(e) => e.currentTarget.form.requestSubmit()}>
+                  <select value="default" onChange={(e) => sortBy(e.target.value)}>
                     {SORT_OPTIONS.map((o) => (
                       <option key={o.id} value={o.id}>
                         {o.id === 'default' ? 'Sắp xếp' : o.label}
@@ -170,7 +219,7 @@ export function HomeHero() {
               </div>
               <details className={s.group} open>
                 <summary>
-                  Mâm
+                  {picked ? `Mâm của ${picked.name}` : 'Mâm'}
                   <span className={s.down}>
                     <Icon name="chevron" size={18} />
                   </span>
@@ -178,13 +227,20 @@ export function HomeHero() {
                 <ul>
                   {categories
                     .filter((c) => c.id !== 'all')
+                    .map((c) => ({
+                      ...c,
+                      // dishes on sale in this category, within the picked kitchen if there is one
+                      count: products.filter((p) => p.categoryId === c.id && p.isAvailable && (!kitchenId || p.kitchenId === kitchenId)).length,
+                    }))
+                    .filter((c) => c.count > 0)
                     .map((c) => (
                       <li key={c.id}>
-                        <Link to={`/kham-pha?category=${c.id}`}>
+                        <Link to={`/kham-pha?category=${c.id}${kitchenId ? `&kitchen=${kitchenId}` : ''}`}>
                           <span className={s.catIcon}>
                             <Icon name={CATEGORY_ICONS[c.id]} size={16} />
                           </span>
                           {c.label}
+                          <span className={s.count} aria-label={`${c.count} món`}>{c.count}</span>
                           <Icon name="chevron" size={16} />
                         </Link>
                       </li>
@@ -192,7 +248,7 @@ export function HomeHero() {
                 </ul>
               </details>
             </div>
-          </form>
+          </div>
 
           <span className={s.blockTall} data-place aria-hidden="true" />
 
@@ -236,11 +292,6 @@ export function HomeHero() {
               <span>Combo tuần</span>
               <b>−10%</b>
             </p>
-          </div>
-
-          <div className={s.combo} data-place>
-            <h2>Combo tuần</h2>
-            <p>Chọn ngày Thứ 2 – Thứ 7, rẻ hơn 10% so với đặt lẻ.</p>
           </div>
 
           <ComboCalendar />

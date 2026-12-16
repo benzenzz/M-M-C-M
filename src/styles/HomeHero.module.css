@@ -17,11 +17,11 @@
   --hero-cream: #FCF0DA;
   --hero-panel: #FBF2E1;
   --hero-red: #BB4330;    /* 5.3:1 with white */
-  --hero-green: #5A7843;  /* 5.0:1 with white */
+  --hero-yellow: #F2B544; /* Vàng nghệ; ink text on it is 8:1 */
   --hero-ink: #382717;
   --hero-on: #FFFFFF;
   --hero-red-deep: #9E3826;
-  --hero-green-deep: #4C6838;
+  --hero-yellow-deep: #E5A22D;
   --hero-ink-deep: #24180E;
   --hero-muted: #7A6550;  /* 5.0:1 on the panel */
   --hero-line: #DCCBB0;
@@ -34,6 +34,12 @@
     var(--hero-cream);
   color: var(--hero-ink);
   overflow-x: clip;
+  position: relative;
+}
+
+/* Corner frames: wide screens only, flush with the page edge. Sizes are the reference board's 2 × --u per image pixel. */
+.corner {
+  display: none;
 }
 
 .hero {
@@ -56,20 +62,20 @@
 .ornaments,
 .blockRed,
 .blockTall,
-.blockGreen {
+.blockYellow {
   display: none;
 }
 
 .blockRed,
 .blockTall,
-.blockGreen {
+.blockYellow {
   border-radius: calc(20 * var(--u));
   box-shadow: var(--hero-shadow);
 }
 
 .blockRed,
 .blockTall { background: var(--hero-red); }
-.blockGreen { background: var(--hero-green); }
+.blockYellow { background: var(--hero-yellow); }
 
 /* The tray: on phones only the round tray shows, cut out of the board photo. */
 .board {
@@ -213,7 +219,14 @@
 }
 
 .group a > svg {
+  color: var(--hero-muted);
+}
+
+.count {
   margin-left: auto;
+  margin-right: -0.5rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   color: var(--hero-muted);
 }
 
@@ -252,8 +265,8 @@
   width: max(2.25rem, calc(72 * var(--u)));
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--hero-green);
-  color: var(--hero-on);
+  background: var(--hero-yellow);
+  color: var(--hero-ink);
 }
 
 /* Red message card: the brand line, or the picked kitchen */
@@ -306,7 +319,7 @@
   text-underline-offset: 0.25em;
 }
 
-/* Green kitchen rows */
+/* Yellow kitchen rows */
 .picker {
   order: 6;
   display: flex;
@@ -327,12 +340,12 @@
   padding: 0 calc(16 * var(--u)) 0 calc(20 * var(--u));
   border: 0;
   border-radius: calc(12 * var(--u));
-  background: var(--hero-green);
+  background: var(--hero-yellow);
   box-shadow: var(--hero-shadow);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--hero-on);
+  color: var(--hero-ink);
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
@@ -340,6 +353,7 @@
 
 .picker button[aria-pressed='true'] {
   background: var(--hero-ink);
+  color: var(--hero-on);
 }
 
 .picker svg {
@@ -360,11 +374,11 @@
   margin: 0;
   min-height: max(1.75rem, calc(46 * var(--u)));
   border-radius: calc(12 * var(--u));
-  background: var(--hero-green);
+  background: var(--hero-yellow);
   box-shadow: var(--hero-shadow);
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--hero-on);
+  color: var(--hero-ink);
 }
 
 .bar span {
@@ -382,7 +396,7 @@
 .bar[data-track] span {
   width: 90%;
   border-radius: calc(12 * var(--u));
-  background: var(--hero-green);
+  background: var(--hero-yellow);
   box-shadow: var(--hero-shadow);
 }
 
@@ -390,33 +404,6 @@
   margin-inline: auto;
   font-weight: 700;
   color: var(--hero-ink);
-}
-
-/* Green combo card */
-.combo {
-  order: 8;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: calc(10 * var(--u));
-  min-height: 9rem;
-  padding: calc(32 * var(--u));
-  border-radius: calc(20 * var(--u));
-  background: var(--hero-green);
-  box-shadow: var(--hero-shadow);
-  color: var(--hero-on);
-}
-
-.combo h2 {
-  margin: 0;
-  font-size: 1.125rem;
-  color: var(--hero-on);
-}
-
-.combo p {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.45;
 }
 
 /* Calendar */
@@ -441,7 +428,7 @@
 .calHead p {
   margin: 0;
   white-space: nowrap;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -478,7 +465,7 @@
   border-collapse: collapse;
   table-layout: fixed;
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -494,22 +481,49 @@
   padding: 0;
 }
 
-.calGrid td span {
+.calDay {
   display: inline-grid;
   place-items: center;
-  width: max(1.25rem, calc(32 * var(--u)));
+  width: max(1.5rem, calc(36 * var(--u)));
   aspect-ratio: 1;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
-.calGrid td[aria-current='date'] span {
+.calDay:disabled {
+  color: var(--hero-muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.calDay[aria-pressed='true'] {
+  background: var(--hero-yellow);
+  box-shadow: 0 0 0 0.125rem var(--hero-ink);
+  font-weight: 700;
+}
+
+/* today stays red, so a ringed red dot is today picked */
+.calDay[aria-current='date'] {
   background: var(--hero-red);
   color: var(--hero-on);
   font-weight: 700;
 }
 
+.calDay:focus-visible {
+  outline: 0.125rem solid var(--hero-ink);
+  outline-offset: 0.125rem;
+}
+
 .calCta {
   display: grid;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
   place-items: center;
   min-height: max(2.75rem, calc(52 * var(--u)));
   margin-top: auto;
@@ -519,6 +533,12 @@
   font-weight: 600;
   color: var(--hero-on);
   text-decoration: none;
+}
+
+.calCta[aria-disabled='true'] {
+  background: var(--hero-track);
+  color: var(--hero-muted);
+  cursor: default;
 }
 
 /* ---------- Wide screens: the reference layout ---------- */
@@ -544,6 +564,18 @@
     width: calc(var(--w) * var(--u));
   }
 
+  .corner {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .corner_tl { top: 0; left: 0; width: calc(210 * var(--u)); }
+  .corner_tr { top: 0; right: 0; width: calc(152 * var(--u)); }
+  .corner_bl { bottom: 0; left: 0; width: calc(180 * var(--u)); }
+  .corner_br { bottom: 0; right: 0; width: calc(152 * var(--u)); }
+
   .ornaments {
     display: block;
     position: absolute;
@@ -555,13 +587,13 @@
 
   .blockRed,
   .blockTall,
-  .blockGreen {
+  .blockYellow {
     display: block;
     height: calc(var(--h) * var(--u));
   }
 
   .blockRed { --x: 460; --y: 143; --w: 323; --h: 297; z-index: 2; }
-  .blockGreen { --x: 360; --y: 980; --w: 155; --h: 310; z-index: 1; }
+  .blockYellow { --x: 360; --y: 980; --w: 155; --h: 310; z-index: 1; }
 
   .board {
     --x: 660; --y: 150; --w: 1238;
@@ -609,14 +641,13 @@
     left: calc(2290 * var(--u) - max(10rem, calc(225 * var(--u))));
   }
 
-  .bars { --x: 1898; --y: 790; --w: 502; z-index: 3; }
+  .bars { --x: 1898; --y: 735; --w: 502; z-index: 3; }
 
-  .combo { --x: 1730; --y: 908; --w: 307; z-index: 3; height: calc(408 * var(--u)); }
 
   /* the arrow keeps a 44px hit area through ::before */
   .calNav { width: calc(40 * var(--u)); }
 
-  .calendar { --x: 2090; --y: 905; --w: 308; z-index: 4; min-height: calc(398 * var(--u)); }
+  .calendar { --x: 1730; --y: 850; --w: 668; z-index: 4; min-height: calc(478 * var(--u)); }
 }
 
 /* ---------- Motion and hover ---------- */
@@ -629,10 +660,10 @@
 
   .board { animation-duration: 0.9s !important; }
   .blockRed { animation-delay: 0.08s !important; }
-  .filters, .blockGreen, .blockTall { animation-delay: 0.16s !important; }
+  .filters, .blockYellow, .blockTall { animation-delay: 0.16s !important; }
   .allKitchens, .message { animation-delay: 0.12s !important; }
   .picker, .bars { animation-delay: 0.2s !important; }
-  .combo, .calendar { animation-delay: 0.28s !important; }
+  .calendar { animation-delay: 0.28s !important; }
 
   .messageInner,
   .pick {
@@ -656,11 +687,12 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .picker button:hover { background: var(--hero-green-deep); }
+  .picker button:hover { background: var(--hero-yellow-deep); }
   .picker button[aria-pressed='true']:hover { background: var(--hero-ink-deep); }
   .group a:hover { color: var(--hero-red); }
   .allKitchens:hover { transform: translateY(-0.125rem); }
-  .calCta:hover { background: var(--hero-red-deep); }
+  .calCta:not([aria-disabled='true']):hover { background: var(--hero-red-deep); }
+  .calDay:not(:disabled):not([aria-pressed='true']):not([aria-current='date']):hover { background: var(--hero-track); }
   .cta:hover { text-decoration-thickness: 0.125rem; }
   .pill select:hover { border-color: var(--hero-muted); }
 }

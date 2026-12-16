@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import { getKitchen, weeklyCombos } from '../data/demoData';
+import { Link, useSearchParams } from 'react-router-dom';
+import { COMBO_DEFAULT_DAYS, COMBO_MIN_DAYS, getKitchen, weeklyCombos } from '../data/demoData';
 import { ComboCard } from '../components/ComboCard';
 import { useAddFlow } from '../hooks/useAddFlow';
 import { Breadcrumbs } from '../components/DesignSystem';
@@ -9,6 +9,10 @@ import c from '../styles/Combo.module.css';
 
 export function WeeklyComboPage() {
   const { add, dialog } = useAddFlow();
+  // ?ngay=024: the days ticked on the home calendar (0 = Thứ 2 … 5 = Thứ 7); anything else falls back to the default week.
+  const code = useSearchParams()[0].get('ngay') ?? '';
+  const picked = [...code].map(Number);
+  const days = picked.length >= COMBO_MIN_DAYS && picked.every((d, i) => d >= 0 && d <= 5 && (i === 0 || d > picked[i - 1])) ? picked : COMBO_DEFAULT_DAYS;
 
   return (
     <section className={styles.page} aria-labelledby="combo-heading">
@@ -29,6 +33,7 @@ export function WeeklyComboPage() {
             <ComboCard
               key={combo.id}
               combo={combo}
+              initialDays={days}
               onAdd={(item, note) => add(item, 1, note)}
               head={
                 <div className={c.head}>

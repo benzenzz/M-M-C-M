@@ -8,9 +8,9 @@ import c from '../styles/Combo.module.css';
  * out of three; the day's vegetable and soup come with it, and the price follows the number of days.
  * `head` is the card's top (kitchen name, photo) holding the `labelId` heading; `onAdd(product, note)` puts it in the cart.
  */
-export function ComboCard({ combo, head = null, onAdd, className = '', labelId = `${combo.id}-title` }) {
+export function ComboCard({ combo, head = null, onAdd, className = '', labelId = `${combo.id}-title`, initialDays = COMBO_DEFAULT_DAYS }) {
   const [picks, setPicks] = useState(() => combo.days.map(() => 0));
-  const [chosen, setChosen] = useState(COMBO_DEFAULT_DAYS);
+  const [chosen, setChosen] = useState(initialDays);
   const full = comboTotal(combo, chosen, picks);
   const atMin = chosen.length <= COMBO_MIN_DAYS;
 
