@@ -95,6 +95,12 @@
   inset: 0;
   overflow: hidden;
   border-radius: 50%;
+  visibility: hidden;
+}
+
+.pickOn {
+  z-index: 1;
+  visibility: visible;
 }
 
 /* object-fit keeps a seller's own (non-square) cover from stretching */
@@ -279,6 +285,11 @@
   background: var(--hero-red);
   box-shadow: var(--hero-shadow);
   color: var(--hero-on);
+}
+
+/* the picked kitchen's card is just its line and link, so it shrinks */
+.messagePicked {
+  min-height: 9rem;
 }
 
 .messageInner {
@@ -633,6 +644,8 @@
     left: calc(2290 * var(--u) - max(10rem, calc(225 * var(--u))) - 324 * var(--u));
   }
 
+  .stage .messagePicked { min-height: calc(230 * var(--u)); }
+
   /* right edge pinned at 2410; grows leftwards when the names need room */
   .stage .picker {
     --y: 318;
@@ -665,9 +678,27 @@
   .picker, .bars { animation-delay: 0.2s !important; }
   .calendar { animation-delay: 0.28s !important; }
 
-  .messageInner,
-  .pick {
+  .messageInner {
     animation: fade 0.35s ease-out both;
+  }
+
+  /* A new tray fades in over the one before it, which stays put until it is covered; going back to the home tray just fades out. */
+  .pick {
+    opacity: 0;
+    transition: opacity 0s 0.35s, visibility 0s 0.35s;
+  }
+
+  .pickOn {
+    opacity: 1;
+    transition: opacity 0.35s ease-out;
+  }
+
+  .boardHome .pick {
+    transition: opacity 0.35s ease-out, visibility 0s 0.35s;
+  }
+
+  .message {
+    transition: min-height 0.3s ease-out;
   }
 
   .picker button,

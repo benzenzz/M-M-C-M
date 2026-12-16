@@ -135,7 +135,7 @@ export function HomeHero() {
   const boardRef = useRef(null);
   const picked = kitchens.find((k) => k.id === kitchenId);
   const card = picked
-    ? { kicker: picked.cuisineStyle, title: picked.name, cta: { to: `/bep/${picked.id}`, label: `Ghé ${picked.name}` } }
+    ? { kicker: picked.cuisineStyle, cta: { to: `/bep/${picked.id}`, label: `Ghé ${picked.name}` } }
     : DEFAULT_CARD;
 
   // On phones the tray sits above the kitchen list: bring it into view so the tap shows its photo.
@@ -175,7 +175,7 @@ export function HomeHero() {
           <span className={s.blockRed} data-place aria-hidden="true" />
           <span className={s.blockYellow} data-place aria-hidden="true" />
 
-          <div className={s.board} data-place ref={boardRef}>
+          <div className={picked ? s.board : `${s.board} ${s.boardHome}`} data-place ref={boardRef}>
             <img
               src={trayBoard}
               alt="Mâm cơm nhà trên nia tre: thịt kho trứng, canh rau, cơm trắng, rau muống xào và chén nước mắm"
@@ -184,11 +184,12 @@ export function HomeHero() {
               fetchPriority="high"
               decoding="async"
             />
-            {picked && (
-              <span className={s.pick} key={picked.id}>
-                <img src={picked.image} alt={picked.imageAlt} />
+            {/* every tray stays mounted (hidden) so switching kitchens swaps photos at once instead of flashing the home tray while a new image decodes */}
+            {kitchens.map((k) => (
+              <span key={k.id} className={k.id === kitchenId ? `${s.pick} ${s.pickOn}` : s.pick}>
+                <img src={k.image} alt={k.id === kitchenId ? k.imageAlt : ''} />
               </span>
-            )}
+            ))}
           </div>
 
           <div className={s.form}>
@@ -259,10 +260,10 @@ export function HomeHero() {
             </span>
           </Link>
 
-          <div className={s.message} data-place>
+          <div className={picked ? `${s.message} ${s.messagePicked}` : s.message} data-place>
             <div className={s.messageInner} key={kitchenId ?? 'mam'} aria-live="polite">
               <p className={s.kicker}>{card.kicker}</p>
-              <h2 className={s.title}>{card.title}</h2>
+              {card.title && <h2 className={s.title}>{card.title}</h2>}
               <Link className={s.cta} to={card.cta.to}>
                 {card.cta.label}
                 <Icon name="arrow" size={18} />
