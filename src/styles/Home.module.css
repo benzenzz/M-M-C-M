@@ -238,48 +238,32 @@
   color: var(--color-brown-muted);
 }
 
-/* Mouse users see titles only; the brief drops down from the card on hover or keyboard focus.
-   Touch screens keep the brief always visible (no hover there). */
+/* Mouse users see titles only; the brief unfolds inside the card on hover or keyboard focus (it pushes the
+   content below instead of covering it). Touch screens keep the brief always visible (no hover there). */
 @media (hover: hover) and (pointer: fine) {
   .meanings li {
-    position: relative;
-    align-content: center;
+    row-gap: 0;
   }
 
   .meanings p {
-    grid-column: auto; /* abs-positioned: otherwise the grid area, not the card, is its box */
-    position: absolute;
-    top: calc(100% - 0.0625rem);
-    left: -0.0625rem;
-    right: -0.0625rem;
-    z-index: 2;
-    padding: 0 1.25rem 1.125rem;
-    border: 0.0625rem solid var(--color-border);
-    border-top: 0;
-    border-radius: 0 0 0.75rem 0.75rem;
-    background-color: var(--color-porcelain);
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
     opacity: 0;
-    pointer-events: none;
-  }
-
-  .meanings li:hover,
-  .meanings li:focus-within,
-  .meanings li:focus-visible {
-    border-bottom-color: transparent;
-    border-radius: 0.75rem 0.75rem 0 0;
   }
 
   .meanings li:hover p,
   .meanings li:focus-within p,
   .meanings li:focus-visible p {
+    max-height: 14rem;
+    margin-top: 0.5rem;
     opacity: 1;
-    pointer-events: auto;
   }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .meanings p {
-    transition: opacity 0.2s ease-out;
+    transition: max-height 0.3s ease-out, margin-top 0.3s ease-out, opacity 0.2s ease-out;
   }
 }
 
